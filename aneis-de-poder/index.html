@@ -1884,6 +1884,12 @@
       return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
     }
 
+    // Trocar só o #lang= na barra de endereço não recarrega a página: aplica aqui.
+    window.addEventListener('hashchange', () => {
+      const fromHash = (location.hash.match(/lang=(\w+)/) || [])[1];
+      if (fromHash && LANGS[fromHash] && fromHash !== state.lang) setLanguage(fromHash);
+    });
+
     function setLanguage(lang, { persist = true } = {}) {
       if (!LANGS[lang]) return;
       state.lang = lang;
