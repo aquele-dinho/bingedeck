@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BingeDeck</title>
+  <meta name="description" content="Guias interativos de séries: linhas do tempo, mapas, personagens e cartas, com controle de spoilers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BingeDeck" />
+  <meta property="og:title" content="BingeDeck — guias interativos de séries" />
+  <meta property="og:description" content="Linhas do tempo, mapas, personagens e cartas, com controle de spoilers." />
+  <meta property="og:url" content="https://aquele-dinho.github.io/bingedeck/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e7; --surface: #fffaf0; --text: #2a2418; --muted: #6b604c;
+      --border: #d9cdb5; --accent: #8a5a12; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(60,40,10,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #14120e; --surface: #1d1a14; --text: #eee6d6; --muted: #a89c84;
+        --border: #3a3326; --accent: #e0b25c; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 18px/1.55 "EB Garamond", Georgia, serif; }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 16px 64px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    h1 { font-family: Cinzel, serif; font-size: 2.2rem; margin: 0; letter-spacing: .02em; }
+    .tagline { color: var(--muted); margin: 4px 0 0; }
+    .lang { display: flex; gap: 4px; }
+    .lang button { font: 600 .8rem Cinzel, serif; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--muted); }
+    .lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    h2 { font-family: Cinzel, serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin: 40px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { display: block; text-decoration: none; color: inherit; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow);
+      transition: transform .15s, border-color .15s; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card:focus-visible, .lang button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card h3 { font-family: Cinzel, serif; font-size: 1.2rem; margin: 0 0 4px; }
+    .card .meta { color: var(--accent); font-size: .9rem; margin: 0 0 10px; }
+    .card p { margin: 0; color: var(--muted); }
+    .card.soon { box-shadow: none; border-style: dashed; background: transparent; pointer-events: none; }
+    footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>BingeDeck</h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <h2 data-i18n="guides"></h2>
+  <div class="grid" id="guides"></div>
+
+  <footer data-i18n="footer"></footer>
+</main>
+<script>
+  // Para adicionar um guia: crie a pasta <slug>/index.html e acrescente uma entrada aqui.
+  const GUIDES = [
+    {
+      slug: 'aneis-de-poder',
+      title: { pt: 'Os Anéis de Poder', en: 'The Rings of Power' },
+      meta: { pt: 'Temporadas 1–3 · Prime Video', en: 'Seasons 1–3 · Prime Video' },
+      text: {
+        pt: 'Rede cronológica de eventos, mapa da Terra-média, arcos de personagens e cartas Super Trunfo.',
+        en: 'Chronological event network, map of Middle-earth, character arcs and trump cards.'
+      }
+    }
+  ];
+  const UI = {
+    pt: { tagline: 'Guias interativos de séries, com controle de spoilers.', guides: 'Guias',
+          soon: 'Próximo guia', soonText: 'Em breve.', footer: 'Projeto de fã, sem vínculo com os estúdios.' },
+    en: { tagline: 'Interactive TV series guides, with spoiler control.', guides: 'Guides',
+          soon: 'Next guide', soonText: 'Coming soon.', footer: 'Fan project, not affiliated with the studios.' }
+  };
+  function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function render(lang) {
+    const u = UI[lang];
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = u[el.dataset.i18n]; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.getElementById('guides').innerHTML = GUIDES.map(g => `
+      <a class="card" href="${g.slug}/#lang=${lang}">
+        <h3>${esc(g.title[lang])}</h3>
+        <p class="meta">${esc(g.meta[lang])}</p>
+        <p>${esc(g.text[lang])}</p>
+      </a>`).join('') + `
+      <div class="card soon" aria-hidden="true"><h3>${esc(u.soon)}</h3><p>${esc(u.soonText)}</p></div>`;
+  }
+  function setLang(lang, persist) {
+    render(lang);
+    if (persist) { try { localStorage.setItem('aneis-lang', lang); } catch (e) {} }
+    history.replaceState(null, '', '#lang=' + lang);
+  }
+  function initialLang() {
+    const m = location.hash.match(/lang=(pt|en)/); if (m) return m[1];
+    try { const s = localStorage.getItem('aneis-lang'); if (s === 'pt' || s === 'en') return s; } catch (e) {}
+    return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  render(initialLang());
+</script>
+</body>
+</html>
