@@ -4,6 +4,10 @@ Guias interativos de séries — linhas do tempo, mapas, personagens e cartas, c
 
 Site: https://aquele-dinho.github.io/bingedeck/
 
+## QR codes
+
+[`qrcodes/`](qrcodes/) — `bingedeck.*` (página inicial) e `aneis-de-poder.*` (guia), em PNG e SVG.
+
 ## Guias
 
 | Guia | Pasta |
