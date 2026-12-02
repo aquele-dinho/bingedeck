@@ -23,3 +23,9 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+    # Logs com rodízio (o nível debug escreve bastante).
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
