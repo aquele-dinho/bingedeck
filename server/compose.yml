@@ -29,6 +29,11 @@ services:
       BINGEDECK_ALLOWED_ORIGINS: aquele-dinho.github.io
       BINGEDECK_PUBLIC_URL: https://bingedeck.tiodati.dev/
       BINGEDECK_LOG_LEVEL: ${BINGEDECK_LOG_LEVEL:-info}
+      # /metrics (Prometheus) só na rede interna "proxy", em http://bingedeck:9090/metrics.
+      # A porta não é publicada nem roteada pelo nginx-proxy (VIRTUAL_PORT é 8080).
+      # Veja docs/observabilidade.md.
+      BINGEDECK_METRICS_ADDR: ":9090"
+      BINGEDECK_METRICS_TOKEN: ${BINGEDECK_METRICS_TOKEN:-}
     volumes:
       - ../site:/site:ro
     read_only: true
