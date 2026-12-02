@@ -12,7 +12,7 @@
   'use strict';
 
   const TOKENS = {
-    'bingedeck.tiodati.dev': '',
+    'bingedeck.tiodati.dev': 'ae1899ba0aad4bb396b9437d44964824',
     'aquele-dinho.github.io': ''
   };
 
