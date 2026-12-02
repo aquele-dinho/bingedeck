@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacidade · BingeDeck</title>
+  <meta name="description" content="O que o BingeDeck mede, o que não mede e o que fica no seu navegador. Sem cookies." />
+  <link rel="canonical" href="https://bingedeck.tiodati.dev/privacidade/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e7; --surface: #fffaf0; --text: #2a2418; --muted: #6b604c;
+      --border: #d9cdb5; --accent: #8a5a12;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #14120e; --surface: #1d1a14; --text: #eee6d6; --muted: #a89c84;
+        --border: #3a3326; --accent: #e0b25c; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 18px/1.55 "EB Garamond", Georgia, serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    h1 { font-family: Cinzel, serif; font-size: 2rem; margin: 0; letter-spacing: .02em; }
+    h2 { font-family: Cinzel, serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin: 36px 0 8px; }
+    a { color: var(--accent); }
+    a:focus-visible, .lang button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .lead { color: var(--muted); margin: 4px 0 0; }
+    .lang { display: flex; gap: 4px; }
+    .lang button { font: 600 .8rem Cinzel, serif; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--muted); }
+    .lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    ul { padding-left: 1.2em; margin: 0; }
+    li { margin: 4px 0; }
+    code { font-size: .85em; overflow-wrap: anywhere; }
+    footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-i18n="title">Privacidade</h1>
+      <p class="lead" data-i18n="lead">Sem conta, sem cookies, nada guardado sobre jogadores depois da partida.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <!-- Português -->
+  <div lang="pt-BR" data-only="pt">
+    <h2>O que medimos</h2>
+    <ul>
+      <li>Contamos visitas com o <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">Cloudflare Web Analytics</a>, que não usa cookies nem identifica visitantes.</li>
+      <li>Vemos apenas totais: páginas visitadas, de qual site você veio (por exemplo, X ou LinkedIn), país, tipo de aparelho, navegador e o tempo de carregamento da página.</li>
+      <li>Se o seu navegador pede para não ser rastreado (Global Privacy Control ou Do Not Track), a contagem nem é carregada.</li>
+    </ul>
+
+    <h2>O que não medimos</h2>
+    <ul>
+      <li>Nada de cookies, nada de anúncios, nada de perfil de visitante ou rastreamento entre sites.</li>
+      <li>Nomes, códigos de sala, convites e atributos escolhidos no jogo não entram em nenhuma estatística.</li>
+    </ul>
+
+    <h2>O que fica no seu navegador</h2>
+    <ul>
+      <li>O idioma escolhido e o último nome digitado no jogo, para você não precisar repetir.</li>
+      <li>Uma chave da sala em que você está jogando, para voltar a ela se a página recarregar. Ela expira em 24 horas.</li>
+      <li>Isso fica só no seu aparelho (armazenamento local, não cookies). Para apagar, limpe os dados do site no navegador.</li>
+    </ul>
+
+    <h2>No servidor do jogo</h2>
+    <ul>
+      <li>As salas existem só na memória e somem quando a sala fecha.</li>
+      <li>Os registros técnicos dizem só que uma sala abriu, que alguém ocupou um assento e quantas rodadas teve a partida, sem nomes e sem endereços IP. Eles são descartados automaticamente com o tempo.</li>
+    </ul>
+
+    <h2>Outros serviços</h2>
+    <ul>
+      <li>As fontes do site vêm do Google Fonts, que recebe o pedido do seu navegador ao carregar a página.</li>
+      <li><code>bingedeck.tiodati.dev</code> passa pela rede da Cloudflare; o espelho <code>aquele-dinho.github.io</code> é hospedado pelo GitHub Pages.</li>
+    </ul>
+
+    <h2>Dúvidas</h2>
+    <p>Abra uma <a href="https://github.com/aquele-dinho/bingedeck/issues" rel="noopener">issue no GitHub</a>. O código do site e do servidor é aberto.</p>
+  </div>
+
+  <!-- English -->
+  <div lang="en" data-only="en" hidden>
+    <h2>What we measure</h2>
+    <ul>
+      <li>We count visits with <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">Cloudflare Web Analytics</a>, which uses no cookies and does not identify visitors.</li>
+      <li>We only see totals: pages visited, which site you came from (for example X or LinkedIn), country, device type, browser and how long the page took to load.</li>
+      <li>If your browser asks not to be tracked (Global Privacy Control or Do Not Track), the counter is not even loaded.</li>
+    </ul>
+
+    <h2>What we don't measure</h2>
+    <ul>
+      <li>No cookies, no ads, no visitor profiles, no cross-site tracking.</li>
+      <li>Names, room codes, invites and the attributes you pick in the game never go into any statistics.</li>
+    </ul>
+
+    <h2>What stays in your browser</h2>
+    <ul>
+      <li>The language you chose and the last name you typed in the game, so you don't have to type it again.</li>
+      <li>A key for the room you are playing in, so you can get back in if the page reloads. It expires after 24 hours.</li>
+      <li>This stays on your device only (local storage, not cookies). To remove it, clear the site's data in your browser.</li>
+    </ul>
+
+    <h2>On the game server</h2>
+    <ul>
+      <li>Rooms live only in memory and disappear when the room closes.</li>
+      <li>Technical logs only say that a room opened, that someone took a seat and how many rounds a game had, with no names and no IP addresses. They are discarded automatically over time.</li>
+    </ul>
+
+    <h2>Other services</h2>
+    <ul>
+      <li>The site's fonts come from Google Fonts, which receives your browser's request when the page loads.</li>
+      <li><code>bingedeck.tiodati.dev</code> goes through Cloudflare's network; the <code>aquele-dinho.github.io</code> mirror is hosted by GitHub Pages.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p>Open an <a href="https://github.com/aquele-dinho/bingedeck/issues" rel="noopener">issue on GitHub</a>. The site and server code are open source.</p>
+  </div>
+
+  <footer><a href="../" data-i18n="back">← Voltar ao BingeDeck</a></footer>
+</main>
+<script>
+  const UI = {
+    pt: { title: 'Privacidade', lead: 'Sem conta, sem cookies, nada guardado sobre jogadores depois da partida.', back: '← Voltar ao BingeDeck' },
+    en: { title: 'Privacy', lead: 'No accounts, no cookies, nothing kept about players after a game.', back: '← Back to BingeDeck' }
+  };
+  function render(lang) {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = UI[lang].title + ' · BingeDeck';
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = UI[lang][el.dataset.i18n]; });
+    document.querySelectorAll('[data-only]').forEach(el => { el.hidden = el.dataset.only !== lang; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelector('footer a').href = '../#lang=' + lang;
+  }
+  function setLang(lang) {
+    render(lang);
+    try { localStorage.setItem('aneis-lang', lang); } catch (e) {}
+    history.replaceState(null, '', '#lang=' + lang);
+  }
+  function initialLang() {
+    const m = location.hash.match(/lang=(pt|en)/); if (m) return m[1];
+    try { const s = localStorage.getItem('aneis-lang'); if (s === 'pt' || s === 'en') return s; } catch (e) {}
+    return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  window.addEventListener('hashchange', () => { const m = location.hash.match(/lang=(pt|en)/); if (m) render(m[1]); });
+  render(initialLang());
+</script>
+<script src="../assets/analytics.js" defer></script>
+</body>
+</html>

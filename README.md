@@ -15,6 +15,8 @@ site/                      publicado no GitHub Pages (por Actions)
   guides.json              catálogo de guias — lido também pelo servidor do jogo
   game.json                endereço do servidor do jogo (wss://…)
   assets/bingedeck-client.js  cliente do jogo online (conexão, reconexão, sessão)
+  assets/analytics.js      contagem de visitas sem cookies (Cloudflare Web Analytics)
+  privacidade/             nota de privacidade (PT/EN)
   schemas/                 JSON Schema de cada formato (catálogo, manifesto, guia, baralho)
   <guia>/
     index.html             interface do guia (sem dados)
@@ -27,6 +29,7 @@ server/                    Go: site, motor de regras, salas, WebSocket, convites
   compose.dev.yml          desenvolvimento: site + jogo em http://localhost:8080
 docs/regras.md             regras do Super Trunfo implementadas pelo motor
 docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
+docs/analytics.md          analytics do site: decisão, o que mede, como ligar
 qrcodes/                   QR codes da página inicial e do guia
 ```
 
@@ -74,7 +77,8 @@ python3 -m http.server 8765 --directory site
    go run ./cmd/bingedeck validate -site ../site
    ```
 
-3. Para um guia novo, acrescente a entrada em `site/guides.json` (`"playable": true` se tiver baralho).
+3. Para um guia novo, acrescente a entrada em `site/guides.json` (`"playable": true` se tiver baralho),
+   inclua `<script src="../assets/analytics.js" defer></script>` e um link para `../privacidade/`.
 4. `git push` — o GitHub Actions valida e publica. O servidor do jogo passa a aceitar o guia sem ser reiniciado.
 
 Para checar o equilíbrio de um baralho, jogue milhares de partidas simuladas:
