@@ -119,6 +119,7 @@ type Room struct {
 	closed chan struct{}
 	onEnd  func(*Room)
 	log    *slog.Logger
+	obs    Observer
 	to     Timeouts
 	now    func() time.Time
 
@@ -133,6 +134,7 @@ type Room struct {
 	lastActivity time.Time
 	emptySince   time.Time
 	endReason    string // EndFinished, EndForfeit ou EndAbandoned quando phase == PhaseOver
+	startedAt    time.Time
 }
 
 func randomString(nBytes int) string {
@@ -145,7 +147,7 @@ func randomString(nBytes int) string {
 
 func hash(s string) [32]byte { return sha256.Sum256([]byte(s)) }
 
-func newRoom(id, code, secret string, d *deck.Loaded, players int, to Timeouts, log *slog.Logger, onEnd func(*Room)) *Room {
+func newRoom(id, code, secret string, d *deck.Loaded, players int, to Timeouts, log *slog.Logger, obs Observer, onEnd func(*Room)) *Room {
 	var seed [16]byte
 	rand.Read(seed[:])
 	r := &Room{
@@ -157,6 +159,7 @@ func newRoom(id, code, secret string, d *deck.Loaded, players int, to Timeouts, 
 		cmds:       make(chan func(), 64),
 		closed:     make(chan struct{}),
 		onEnd:      onEnd,
+		obs:        obs,
 		log:        log.With("room", id, "guide", d.GuideID),
 		to:         to.withDefaults(),
 		now:        time.Now,
@@ -226,7 +229,8 @@ func (r *Room) shutdown(reason string) {
 		}
 	}
 	close(r.closed)
-	r.log.Info("sala encerrada", "motivo", reason)
+	r.log.Info("sala encerrada", "motivo", reason, "fase", r.phase)
+	r.obs.RoomClosed(r.Guide, r.phase)
 	if r.onEnd != nil {
 		r.onEnd(r)
 	}
@@ -512,6 +516,7 @@ func (r *Room) startGame() {
 		r.shutdown("erro ao iniciar a partida")
 		return
 	}
+	rematch := r.game != nil
 	r.game = g
 	r.phase = PhasePlaying
 	r.endReason = ""
@@ -526,7 +531,9 @@ func (r *Room) startGame() {
 		}
 	}
 	r.lastActivity = r.now()
-	r.log.Info("partida iniciada", "jogadores", len(r.seats), "deck", r.Deck.Version)
+	r.startedAt = now
+	r.log.Info("partida iniciada", "jogadores", len(r.seats), "deck", r.Deck.Version, "revanche", rematch)
+	r.obs.GameStarted(r.Guide, r.Deck.Version, rematch)
 	r.rescheduleTurn()
 }
 
@@ -571,7 +578,10 @@ func (r *Room) finish(reason string) {
 		r.turnTimer.Stop()
 		r.turnTimer = nil
 	}
-	r.log.Info("partida terminou", "motivo", reason, "rodadas", r.game.Round(), "vencedores", r.game.Winners())
+	d := r.now().Sub(r.startedAt)
+	r.log.Info("partida terminou", "motivo", reason, "rodadas", r.game.Round(), "vencedores", r.game.Winners(),
+		"duracao_s", int(d.Seconds()))
+	r.obs.GameEnded(r.Guide, reason, r.game.Round(), d)
 }
 
 // participating diz se o assento ainda participa da partida: tem cartas, não
@@ -667,6 +677,7 @@ func (r *Room) autoChoose(round int) {
 	attrs := r.Deck.Deck.Attributes
 	attr := attrs[r.rng.IntN(len(attrs))].Key
 	r.log.Info("prazo esgotado, atributo sorteado", "assento", r.game.Chooser(), "atributo", attr)
+	r.obs.AutoPick(r.Guide)
 	_ = r.play(r.game.Chooser(), attr, true)
 }
 

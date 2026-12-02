@@ -48,6 +48,9 @@ A resposta é `joined`:
 | `GET /healthz` | `{"ok":true,"rooms":N}` |
 | `GET /…` | Arquivos do site (pasta `site/`), sem listagem de diretório nem arquivos ocultos |
 
+`GET /metrics` (Prometheus) não fica nestas rotas públicas: é servido num endereço
+separado (`BINGEDECK_METRICS_ADDR`). Veja [observabilidade.md](observabilidade.md).
+
 ## Durante a partida
 
 | Mensagem do navegador | Efeito |

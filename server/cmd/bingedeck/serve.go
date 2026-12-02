@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/aquele-dinho/bingedeck/server/internal/deck"
+	"github.com/aquele-dinho/bingedeck/server/internal/metrics"
 	"github.com/aquele-dinho/bingedeck/server/internal/room"
 	"github.com/aquele-dinho/bingedeck/server/internal/server"
 )
@@ -42,6 +43,9 @@ import (
 //	BINGEDECK_AUTO_PICKS       jogadas automáticas seguidas que tornam um jogador
 //	                           conectado inativo (padrão 3)
 //	BINGEDECK_LOG_LEVEL        debug | info | warn             (padrão info)
+//	BINGEDECK_METRICS_ADDR     endereço de escuta só para GET /metrics (Prometheus),
+//	                           separado do público, ex.: :9090 (padrão vazio: desligado)
+//	BINGEDECK_METRICS_TOKEN    se definido, /metrics exige "Authorization: Bearer <token>"
 func cmdServe(args []string) error {
 	if len(args) > 0 {
 		return errors.New("serve não aceita argumentos; use variáveis de ambiente (veja bingedeck help)")
@@ -88,6 +92,14 @@ func cmdServe(args []string) error {
 
 	cache := &deck.Cache{Source: src, TTL: ttl, Options: deck.Options{ArtHosts: list(env("BINGEDECK_ART_HOSTS", defaultArtHost))}}
 	rooms := &room.Manager{Decks: cache, MaxRooms: maxRooms, Timeouts: room.Timeouts{Turn: turn, Grace: grace, AutoPicks: autoPicks}, Log: log}
+
+	// Métricas: sempre contadas (custo desprezível), mas só expostas num
+	// endereço separado, que não passa pelo proxy público.
+	reg := metrics.NewRegistry()
+	met := server.NewMetrics(reg, rooms)
+	cache.Observe = met.DeckCache
+	rooms.Observer = met
+	metricsAddr := os.Getenv("BINGEDECK_METRICS_ADDR")
 	siteURL := env("BINGEDECK_SITE_URL", "https://aquele-dinho.github.io/bingedeck/")
 	staticDir := ""
 	if env("BINGEDECK_SERVE_SITE", "false") == "true" {
@@ -103,6 +115,7 @@ func cmdServe(args []string) error {
 		SiteURL:        env("BINGEDECK_PUBLIC_SITE_URL", siteURL),
 		StaticDir:      staticDir,
 		PublicURL:      os.Getenv("BINGEDECK_PUBLIC_URL"),
+		Metrics:        met,
 	}, rooms, log)
 
 	handler, err := srv.Handler()
@@ -119,11 +132,23 @@ func cmdServe(args []string) error {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	errc := make(chan error, 1)
+	errc := make(chan error, 2)
 	go func() {
 		log.Info("servidor no ar", "addr", httpSrv.Addr, "fonte", src.String())
 		errc <- httpSrv.ListenAndServe()
 	}()
+	var metricsSrv *http.Server
+	if metricsAddr != "" {
+		mux := http.NewServeMux()
+		mux.Handle("GET /metrics", metrics.Handler(reg, os.Getenv("BINGEDECK_METRICS_TOKEN")))
+		metricsSrv = &http.Server{Addr: metricsAddr, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
+		go func() {
+			log.Info("métricas no ar", "addr", metricsAddr, "token", os.Getenv("BINGEDECK_METRICS_TOKEN") != "")
+			if err := metricsSrv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+				errc <- fmt.Errorf("métricas: %w", err)
+			}
+		}()
+	}
 	select {
 	case err := <-errc:
 		return err
@@ -134,6 +159,9 @@ func cmdServe(args []string) error {
 	sctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	err = httpSrv.Shutdown(sctx)
+	if metricsSrv != nil {
+		metricsSrv.Shutdown(sctx)
+	}
 	srv.Wait()
 	return err
 }

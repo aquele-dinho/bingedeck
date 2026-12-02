@@ -27,6 +27,7 @@ server/                    Go: site, motor de regras, salas, WebSocket, convites
   compose.dev.yml          desenvolvimento: site + jogo em http://localhost:8080
 docs/regras.md             regras do Super Trunfo implementadas pelo motor
 docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
+docs/observabilidade.md    métricas (/metrics, Prometheus) e revisão dos logs do servidor
 qrcodes/                   QR codes da página inicial e do guia
 ```
 
