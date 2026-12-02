@@ -2,6 +2,9 @@
 # do repositório. Mudanças nos arquivos aparecem ao recarregar a página.
 #
 #   docker compose -f compose.dev.yml up --build
+# Nome de projeto próprio: sem ele, "down" no outro compose desta pasta
+# derrubaria este também (mesmo projeto "server", mesmo serviço).
+name: bingedeck-dev
 services:
   bingedeck:
     build: .

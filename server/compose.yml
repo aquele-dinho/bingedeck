@@ -9,6 +9,9 @@
 # O container serve a pasta site/ do repositório (somente leitura) e lê os
 # baralhos dela: site e servidor sempre na mesma versão. Uma mudança em site/
 # aparece na hora, sem reiniciar. Nada é gravado em disco.
+# Nome de projeto próprio: sem ele, "down" no outro compose desta pasta
+# derrubaria este também (mesmo projeto "server", mesmo serviço).
+name: bingedeck
 services:
   bingedeck:
     build: .
