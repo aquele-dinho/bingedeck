@@ -2,7 +2,9 @@ package room
 
 import (
 	"context"
+	crand "crypto/rand"
 	"log/slog"
+	"math/big"
 	"math/rand/v2" // a semente global de math/rand/v2 já vem de crypto/rand
 	"strings"
 	"sync"
@@ -25,6 +27,7 @@ type Manager struct {
 
 	mu    sync.Mutex
 	rooms map[string]*Room
+	codes map[string]*Room
 }
 
 // Count devolve o número de salas abertas.
@@ -58,6 +61,7 @@ func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Roo
 	defer m.mu.Unlock()
 	if m.rooms == nil {
 		m.rooms = map[string]*Room{}
+		m.codes = map[string]*Room{}
 	}
 	if m.MaxRooms > 0 && len(m.rooms) >= m.MaxRooms {
 		return nil, "", coded(ErrServerFull, "servidor cheio, tente em alguns minutos")
@@ -69,9 +73,17 @@ func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Roo
 			break
 		}
 	}
+	var code string
+	for {
+		code = newCode()
+		if _, taken := m.codes[code]; !taken {
+			break
+		}
+	}
 	secret := randomString(16)
-	r := newRoom(id, secret, d, players, m.Timeouts, m.Log, m.remove)
+	r := newRoom(id, code, secret, d, players, m.Timeouts, m.Log, m.remove)
 	m.rooms[id] = r
+	m.codes[code] = r
 	m.Log.Info("sala criada", "room", id, "guide", guideID, "jogadores", players, "deck", d.Version)
 	return r, secret, nil
 }
@@ -90,6 +102,9 @@ func (m *Manager) remove(r *Room) {
 	if m.rooms[r.ID] == r {
 		delete(m.rooms, r.ID)
 	}
+	if m.codes[r.Code] == r {
+		delete(m.codes, r.Code)
+	}
 }
 
 // Shutdown encerra todas as salas (desligamento do servidor).
@@ -103,6 +118,47 @@ func (m *Manager) Shutdown() {
 	for _, r := range rooms {
 		_ = r.do(func() { r.shutdown("servidor reiniciando") })
 	}
+}
+
+// ByCode encontra uma sala pelo código curto (já normalizado).
+func (m *Manager) ByCode(code string) (*Room, bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	r, ok := m.codes[code]
+	return r, ok
+}
+
+// Códigos de convite: 8 caracteres, maiúsculos, sem os ambíguos 0 O 1 I L.
+// Exibidos como XXXX-XXXX; ao digitar, hífen, espaços e caixa não importam.
+const codeAlphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
+const CodeLen = 8
+
+func newCode() string {
+	// crypto/rand: o código é a credencial do convite.
+	b := make([]byte, CodeLen)
+	for i := range b {
+		n, err := crand.Int(crand.Reader, big.NewInt(int64(len(codeAlphabet))))
+		if err != nil {
+			panic(err)
+		}
+		b[i] = codeAlphabet[n.Int64()]
+	}
+	return string(b)
+}
+
+// NormalizeCode aceita "k7p3-xq9m", " K7P3 XQ9M " etc. e devolve "K7P3XQ9M",
+// ou "" se não for um código válido.
+func NormalizeCode(s string) string {
+	s = strings.ToUpper(strings.NewReplacer("-", "", " ", "", "_", "", ".", "").Replace(s))
+	if len(s) != CodeLen {
+		return ""
+	}
+	for i := 0; i < len(s); i++ {
+		if !strings.ContainsRune(codeAlphabet, rune(s[i])) {
+			return ""
+		}
+	}
+	return s
 }
 
 // IDs de sala: 10 caracteres sem letras ambíguas (fáceis de ditar).

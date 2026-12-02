@@ -61,12 +61,19 @@
       return all.sort((a, b) => b.at - a.at)[0] || null;
     }
     static forget(room) { const all = loadSessions(); delete all[room]; saveSessions(all); }
+    static sessionByCode(code) { return Object.values(loadSessions()).find(s => s.code === code) || null; }
+
+    // Endereço http(s) do servidor (link curto e QR code), a partir do ws(s)://…/v1/ws.
+    static httpBase(serverUrl) { return serverUrl.replace(/^ws/, 'http').replace(/\/v1\/ws$/, '/'); }
+    // Código no formato de exibição: K7P3-XQ9M.
+    static prettyCode(code) { return code && code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : code || ''; }
 
     _emit(name, arg) { try { this.on[name] && this.on[name](arg); } catch (e) { console.error(e); } }
     _setStatus(s) { this.status = s; this._emit('status', s); }
 
     create(name, players) { this._start({ t: 'create', v: PROTOCOL, guide: this.guide, players, name }); }
     join(room, secret, name) { this._start({ t: 'join', v: PROTOCOL, room, secret, name }); }
+    joinByCode(code, name) { this._start({ t: 'join', v: PROTOCOL, code, name }); }
     resume(session) { this.session = session; this._start({ t: 'resume', v: PROTOCOL, room: session.room, token: session.token }); }
 
     choose(attr) { this._send({ t: 'choose', attr }); }
@@ -114,7 +121,7 @@
         if (m.t === 'joined') {
           this.retry = 0;
           this.session = {
-            room: m.room, seat: m.seat, token: m.token, guide: m.guide,
+            room: m.room, seat: m.seat, token: m.token, guide: m.guide, code: m.code,
             secret: m.secret || (this.session && this.session.secret) || '', at: Date.now()
           };
           const all = loadSessions(); all[m.room] = this.session; saveSessions(all);

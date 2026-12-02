@@ -1,10 +1,7 @@
-# Desenvolvimento: servidor em ws://localhost:8080, lendo os baralhos da pasta
-# site/ do repositório (sem depender do GitHub Pages).
+# Desenvolvimento: site + jogo em http://localhost:8080, lendo a pasta site/
+# do repositório. Mudanças nos arquivos aparecem ao recarregar a página.
 #
 #   docker compose -f compose.dev.yml up --build
-#
-# O site local (python3 -m http.server 8765 --directory site) usa este
-# servidor automaticamente quando aberto em localhost.
 services:
   bingedeck:
     build: .
@@ -12,6 +9,7 @@ services:
     container_name: bingedeck-dev
     environment:
       BINGEDECK_SITE_DIR: /site
+      BINGEDECK_SERVE_SITE: "true"
       BINGEDECK_ALLOWED_ORIGINS: "localhost:*,127.0.0.1:*"
       BINGEDECK_DECK_TTL: 5s
       BINGEDECK_LOG_LEVEL: debug

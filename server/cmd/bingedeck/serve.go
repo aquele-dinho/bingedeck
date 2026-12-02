@@ -27,6 +27,12 @@ import (
 //	BINGEDECK_ALLOWED_ORIGINS  hosts aceitos no Origin, separados por vírgula
 //	                           (padrão aquele-dinho.github.io,localhost:*,127.0.0.1:*)
 //	BINGEDECK_TRUST_PROXY      true atrás de um proxy (nginx-proxy) que envia X-Real-IP
+//	BINGEDECK_SERVE_SITE       true: serve também a pasta BINGEDECK_SITE_DIR na raiz
+//	                           (site e jogo no mesmo endereço)
+//	BINGEDECK_PUBLIC_SITE_URL  site para onde o link curto leva
+//	                           (padrão "/" com BINGEDECK_SERVE_SITE, senão BINGEDECK_SITE_URL)
+//	BINGEDECK_PUBLIC_URL       endereço público deste servidor, usado no QR code
+//	                           (padrão: deduzido da requisição)
 //	BINGEDECK_ART_HOSTS        domínios permitidos para imagens das cartas (padrão aquele-dinho.github.io)
 //	BINGEDECK_DECK_TTL         validade do baralho em cache    (padrão 5m)
 //	BINGEDECK_MAX_ROOMS        salas simultâneas               (padrão 500)
@@ -70,14 +76,30 @@ func cmdServe(args []string) error {
 
 	cache := &deck.Cache{Source: src, TTL: ttl, Options: deck.Options{ArtHosts: list(env("BINGEDECK_ART_HOSTS", defaultArtHost))}}
 	rooms := &room.Manager{Decks: cache, MaxRooms: maxRooms, Timeouts: room.Timeouts{Turn: turn}, Log: log}
+	siteURL := env("BINGEDECK_SITE_URL", "https://aquele-dinho.github.io/bingedeck/")
+	staticDir := ""
+	if env("BINGEDECK_SERVE_SITE", "false") == "true" {
+		staticDir = os.Getenv("BINGEDECK_SITE_DIR")
+		if staticDir == "" {
+			return errors.New("BINGEDECK_SERVE_SITE=true exige BINGEDECK_SITE_DIR")
+		}
+		siteURL = "/"
+	}
 	srv := server.New(server.Config{
 		AllowedOrigins: list(env("BINGEDECK_ALLOWED_ORIGINS", "aquele-dinho.github.io,localhost:*,127.0.0.1:*")),
 		TrustProxy:     env("BINGEDECK_TRUST_PROXY", "false") == "true",
+		SiteURL:        env("BINGEDECK_PUBLIC_SITE_URL", siteURL),
+		StaticDir:      staticDir,
+		PublicURL:      os.Getenv("BINGEDECK_PUBLIC_URL"),
 	}, rooms, log)
 
+	handler, err := srv.Handler()
+	if err != nil {
+		return fmt.Errorf("site: %w", err)
+	}
 	httpSrv := &http.Server{
 		Addr:              env("BINGEDECK_ADDR", ":8080"),
-		Handler:           srv.Handler(),
+		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
 		IdleTimeout:       90 * time.Second,
 		MaxHeaderBytes:    16 << 10,

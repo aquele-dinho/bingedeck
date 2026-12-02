@@ -9,6 +9,8 @@
 //	bingedeck serve
 //	    Servidor do jogo (HTTP + WebSocket). Configuração por variáveis de
 //	    ambiente: veja serve.go.
+//	bingedeck qr URL ARQUIVO.svg|ARQUIVO.png
+//	    Gera o QR code de um endereço (ex.: para imprimir o link do site).
 //	bingedeck healthcheck
 //	    Confere /healthz do servidor local (usado pelo HEALTHCHECK do Docker).
 package main
@@ -28,6 +30,8 @@ import (
 
 	"github.com/aquele-dinho/bingedeck/server/internal/deck"
 	"github.com/aquele-dinho/bingedeck/server/internal/engine"
+	"github.com/aquele-dinho/bingedeck/server/internal/server"
+	"rsc.io/qr"
 )
 
 const defaultArtHost = "aquele-dinho.github.io"
@@ -49,6 +53,8 @@ func main() {
 		err = cmdServe(os.Args[2:])
 	case "healthcheck":
 		err = cmdHealthcheck(os.Args[2:])
+	case "qr":
+		err = cmdQR(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 		return
@@ -68,6 +74,7 @@ func usage() {
   bingedeck manifest DIR
   bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
   bingedeck serve          (configuração por variáveis BINGEDECK_*)
+  bingedeck qr URL ARQUIVO.svg|ARQUIVO.png
   bingedeck healthcheck`)
 }
 
@@ -310,4 +317,27 @@ func cmdSimulate(args []string) error {
 	}
 	fmt.Println()
 	return nil
+}
+
+func cmdQR(args []string) error {
+	if len(args) != 2 {
+		return errors.New("uso: bingedeck qr URL ARQUIVO.svg|ARQUIVO.png")
+	}
+	url, out := args[0], args[1]
+	switch strings.ToLower(filepath.Ext(out)) {
+	case ".svg":
+		svg, err := server.QRSVG(url)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(out, []byte(svg), 0o644)
+	case ".png":
+		c, err := qr.Encode(url, qr.M)
+		if err != nil {
+			return err
+		}
+		c.Scale = 12
+		return os.WriteFile(out, c.PNG(), 0o644)
+	}
+	return errors.New("o arquivo precisa terminar em .svg ou .png")
 }

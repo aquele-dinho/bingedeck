@@ -18,6 +18,7 @@ type ClientMsg struct {
 	Name    string `json:"name,omitempty"`
 	Room    string `json:"room,omitempty"`
 	Secret  string `json:"secret,omitempty"`
+	Code    string `json:"code,omitempty"` // código curto de convite (join)
 	Token   string `json:"token,omitempty"`
 	Attr    string `json:"attr,omitempty"`
 }
@@ -36,7 +37,8 @@ const (
 type Joined struct {
 	T      string   `json:"t"` // "joined"
 	Room   string   `json:"room"`
-	Secret string   `json:"secret"` // para montar o link de convite
+	Secret string   `json:"secret"` // para montar o link de convite longo
+	Code   string   `json:"code"`   // código curto de convite (ex.: K7P3XQ9M)
 	Seat   int      `json:"seat"`
 	Token  string   `json:"token"` // para voltar à sala se a conexão cair
 	Guide  string   `json:"guide"`

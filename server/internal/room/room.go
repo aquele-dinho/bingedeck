@@ -82,6 +82,7 @@ type seat struct {
 // goroutine: eles enviam o pedido ao laço da sala e esperam a resposta.
 type Room struct {
 	ID         string
+	Code       string // código curto de convite, válido só no saguão
 	Guide      string
 	Deck       *deck.Loaded
 	secretHash [32]byte
@@ -115,11 +116,12 @@ func randomString(nBytes int) string {
 
 func hash(s string) [32]byte { return sha256.Sum256([]byte(s)) }
 
-func newRoom(id, secret string, d *deck.Loaded, players int, to Timeouts, log *slog.Logger, onEnd func(*Room)) *Room {
+func newRoom(id, code, secret string, d *deck.Loaded, players int, to Timeouts, log *slog.Logger, onEnd func(*Room)) *Room {
 	var seed [16]byte
 	rand.Read(seed[:])
 	r := &Room{
 		ID:         id,
+		Code:       code,
 		Guide:      d.GuideID,
 		Deck:       d,
 		secretHash: hash(secret),
@@ -254,12 +256,31 @@ func SanitizeName(s string) string {
 
 // Join senta um jogador num lugar livre, conferindo o segredo do convite.
 func (r *Room) Join(secret, name string, p Peer) (Joined, error) {
+	h := hash(secret)
+	return r.join(name, p, secret, func() error {
+		if subtle.ConstantTimeCompare(h[:], r.secretHash[:]) != 1 {
+			return coded(ErrUnauthorized, "convite inválido")
+		}
+		return nil
+	})
+}
+
+// JoinByCode senta um jogador usando o código curto. O código só vale no
+// saguão: depois que a partida começa, a sala responde como se não existisse.
+func (r *Room) JoinByCode(name string, p Peer) (Joined, error) {
+	return r.join(name, p, "", func() error {
+		if r.phase != PhaseLobby || r.allTaken() {
+			return coded(ErrNotFound, "convite não encontrado")
+		}
+		return nil
+	})
+}
+
+func (r *Room) join(name string, p Peer, secret string, check func() error) (Joined, error) {
 	var out Joined
 	var err error
-	h := hash(secret)
 	callErr := r.do(func() {
-		if subtle.ConstantTimeCompare(h[:], r.secretHash[:]) != 1 {
-			err = coded(ErrUnauthorized, "convite inválido")
+		if err = check(); err != nil {
 			return
 		}
 		if r.phase != PhaseLobby {
@@ -284,7 +305,7 @@ func (r *Room) Join(secret, name string, p Peer) (Joined, error) {
 		token := randomString(18)
 		r.seats[free] = seat{taken: true, name: name, tokenHash: hash(token), peer: p}
 		r.lastActivity = r.now()
-		out = Joined{T: "joined", Room: r.ID, Secret: secret, Seat: free, Token: token, Guide: r.Guide,
+		out = Joined{T: "joined", Room: r.ID, Secret: secret, Code: r.Code, Seat: free, Token: token, Guide: r.Guide,
 			Deck: DeckInfo{ID: r.Deck.Deck.ID, Version: r.Deck.Version, SHA256: r.Deck.SHA256}}
 		r.log.Info("jogador entrou", "assento", free)
 		p.Send(out)
@@ -322,7 +343,7 @@ func (r *Room) Resume(token string, p Peer) (int, error) {
 		}
 		r.seats[seatNo].peer = p
 		r.log.Info("jogador voltou", "assento", seatNo)
-		p.Send(Joined{T: "joined", Room: r.ID, Seat: seatNo, Token: token, Guide: r.Guide,
+		p.Send(Joined{T: "joined", Room: r.ID, Code: r.Code, Seat: seatNo, Token: token, Guide: r.Guide,
 			Deck: DeckInfo{ID: r.Deck.Deck.ID, Version: r.Deck.Version, SHA256: r.Deck.SHA256}})
 		r.rescheduleTurn()
 		r.broadcast()

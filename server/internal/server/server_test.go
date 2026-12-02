@@ -23,7 +23,7 @@ func newTestServer(t *testing.T, to room.Timeouts) (*httptest.Server, *room.Mana
 	cache := &deck.Cache{Source: deck.DirSource{Root: "../../../site"}, TTL: time.Minute}
 	mgr := &room.Manager{Decks: cache, MaxRooms: 50, Timeouts: to, Log: log}
 	srv := New(Config{AllowedOrigins: []string{"aquele-dinho.github.io"}, MsgPerSecond: 1000}, mgr, log)
-	ts := httptest.NewServer(srv.Handler())
+	ts := httptest.NewServer(mustHandler(t, srv))
 	t.Cleanup(func() { mgr.Shutdown(); ts.Close() })
 	return ts, mgr
 }
@@ -288,7 +288,7 @@ func TestMessageRateLimit(t *testing.T) {
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 	cache := &deck.Cache{Source: deck.DirSource{Root: "../../../site"}, TTL: time.Minute}
 	mgr := &room.Manager{Decks: cache, Log: log}
-	ts := httptest.NewServer(New(Config{AllowedOrigins: []string{"aquele-dinho.github.io"}, MsgPerSecond: 1}, mgr, log).Handler())
+	ts := httptest.NewServer(mustHandler(t, New(Config{AllowedOrigins: []string{"aquele-dinho.github.io"}, MsgPerSecond: 1}, mgr, log)))
 	defer ts.Close()
 	defer mgr.Shutdown()
 	ps, _ := createAndJoin(t, ts, 2)

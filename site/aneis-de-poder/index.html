@@ -9,7 +9,8 @@
   <meta property="og:site_name" content="BingeDeck" />
   <meta property="og:title" content="Os Anéis de Poder — guia interativo (T1–T3)" />
   <meta property="og:description" content="Rede cronológica, mapa da Terra-média, arcos de personagens e cartas Super Trunfo, com controle de spoilers. PT/EN." />
-  <meta property="og:url" content="https://aquele-dinho.github.io/bingedeck/aneis-de-poder/" />
+  <meta property="og:url" content="https://bingedeck.tiodati.dev/aneis-de-poder/" />
+  <link rel="canonical" href="https://bingedeck.tiodati.dev/aneis-de-poder/" />
   <meta name="twitter:card" content="summary" />
   <link rel="preload" href="manifest.json" as="fetch" crossorigin="anonymous" />
   <link rel="preload" href="data/guide.json" as="fetch" crossorigin="anonymous" />
@@ -222,7 +223,15 @@
     .game-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
     .game-btn[disabled] { opacity: .5; cursor: default; }
     .game-invite { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .game-invite input { flex: 1 1 220px; font-family: ui-monospace, Menlo, monospace; font-size: .75rem; }
+    .game-invite input { flex: 1 1 200px; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: .8rem;
+      padding: 6px 10px; border-radius: 8px; background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
+    .game-lobby { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .game-lobby-info { flex: 1 1 260px; min-width: 0; }
+    .game-code { font-family: ui-monospace, Menlo, monospace; font-size: 2rem; font-weight: 800; letter-spacing: .12em;
+      color: var(--primary); margin: 2px 0 8px; }
+    .game-code-inline { font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; color: var(--primary); }
+    .game-code-input { font-family: ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; width: 9.5em; }
+    .game-qr { width: 132px; height: 132px; border-radius: 8px; background: #fff; padding: 4px; flex: none; }
     .game-seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
     .game-seat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .8rem;
       border: 1px solid var(--border); background: var(--card); }
@@ -865,7 +874,14 @@
         'game.close': 'Fechar',
         'game.connecting': 'Conectando…',
         'game.reconnecting': 'Conexão perdida. Reconectando…',
-        'game.invite': 'Convite: mande este link para os outros jogadores',
+        'game.invite': 'Convite: mande o link, mostre o QR code ou dite o código',
+        'game.haveCode': 'Recebeu um código?',
+        'game.joinCode': 'Entrar com código',
+        'game.codeHelp': 'Letras e números; maiúsculas, minúsculas e hífen tanto faz.',
+        'game.codeAria': 'Código da sala: {code}',
+        'game.linkAria': 'Link curto do convite',
+        'game.qrAlt': 'QR code do convite para a sala',
+        'game.err.bad_code': 'Código inválido: são 8 letras e números, como K7P3-XQ9M.',
         'game.copy': 'Copiar link',
         'game.copied': 'Link copiado!',
         'game.share': 'Compartilhar',
@@ -1056,7 +1072,14 @@
         'game.close': 'Close',
         'game.connecting': 'Connecting…',
         'game.reconnecting': 'Connection lost. Reconnecting…',
-        'game.invite': 'Invite: send this link to the other players',
+        'game.invite': 'Invite: send the link, show the QR code or read out the code',
+        'game.haveCode': 'Got a code?',
+        'game.joinCode': 'Join with code',
+        'game.codeHelp': 'Letters and digits; case and hyphen do not matter.',
+        'game.codeAria': 'Room code: {code}',
+        'game.linkAria': 'Short invite link',
+        'game.qrAlt': 'QR code with the room invite',
+        'game.err.bad_code': 'Invalid code: it has 8 letters and digits, like K7P3-XQ9M.',
         'game.copy': 'Copy link',
         'game.copied': 'Link copied!',
         'game.share': 'Share',
@@ -2973,11 +2996,17 @@
       if (value) parts.unshift(`${key}=${value}`);
       history.replaceState(null, '', `${location.pathname}${location.search}${parts.length ? '#' + parts.join('&') : ''}`);
     }
+    // Link curto do convite: https://bingedeck.tiodati.dev/j/K7P3XQ9M (o servidor redireciona).
     function inviteLink() {
       const s = game.client && game.client.session;
-      if (!s || !s.secret) return '';
-      return `${location.origin}${location.pathname}#sala=${s.room}.${s.secret}`;
+      if (!s || !s.code || !game.serverUrl) return '';
+      return `${BingeDeckClient.httpBase(game.serverUrl)}j/${s.code}`;
     }
+    function inviteQR() {
+      const s = game.client && game.client.session;
+      return s && s.code && game.serverUrl ? `${BingeDeckClient.httpBase(game.serverUrl)}qr/${s.code}.svg` : '';
+    }
+    function clearInviteHash() { setHashParam('sala', null); setHashParam('convite', null); }
 
     async function ensureClient() {
       if (game.client) return game.client;
@@ -2989,7 +3018,9 @@
           status: s => { game.status = s; renderGame(); },
           joined: m => {
             game.joined = m; game.error = null; game.invite = null; game.autoResume = false;
-            if (game.client.session && game.client.session.secret) setHashParam('sala', `${m.room}.${game.client.session.secret}`);
+            // Na barra de endereço fica o código: recarregar a página volta à sala.
+            setHashParam('sala', null);
+            if (m.code) setHashParam('convite', m.code);
             renderGame();
           },
           state: m => { game.state = m; renderGame(); },
@@ -2999,7 +3030,7 @@
               resetGame(); return;
             }
             game.error = m.code;
-            if (fatal) { game.joined = null; game.state = null; game.client = null; setHashParam('sala', null); }
+            if (fatal) { game.joined = null; game.state = null; game.client = null; clearInviteHash(); }
             renderGame();
             if (!fatal) setTimeout(() => { if (game.error === m.code) { game.error = null; renderGame(); } }, 3000);
           }
@@ -3011,7 +3042,7 @@
     function resetGame() {
       if (game.client) game.client.close();
       Object.assign(game, { client: null, joined: null, state: null, status: 'idle', error: null, invite: null, autoResume: false });
-      setHashParam('sala', null);
+      clearInviteHash();
       renderGame();
     }
 
@@ -3026,7 +3057,7 @@
     function closeGamePanel() {
       if (game.joined) return; // dentro de uma sala, use "Sair da sala"
       game.open = false; game.error = null; game.invite = null;
-      setHashParam('sala', null);
+      clearInviteHash();
       renderGame();
     }
 
@@ -3040,8 +3071,25 @@
     async function gameJoin() {
       const name = document.getElementById('game-name').value.trim();
       rememberName(name);
-      try { (await ensureClient()).join(game.invite.room, game.invite.secret, name); }
-      catch (e) { console.error(e); game.error = 'connect'; renderGame(); }
+      const inv = game.invite;
+      try {
+        const c = await ensureClient();
+        if (inv.code) c.joinByCode(inv.code, name); else c.join(inv.room, inv.secret, name);
+      } catch (e) { console.error(e); game.error = 'connect'; renderGame(); }
+    }
+    // "Entrar com código": aceita k7p3-xq9m, K7P3 XQ9M etc.
+    async function gameJoinWithCode() {
+      const raw = document.getElementById('game-code').value;
+      const code = raw.toUpperCase().replace(/[\s._-]/g, '');
+      if (!/^[2-9A-HJKMNP-Z]{8}$/.test(code)) {
+        game.error = 'bad_code'; renderGame();
+        const el = document.getElementById('game-code'); if (el) el.focus();
+        return;
+      }
+      game.codeDraft = '';
+      game.invite = { code };
+      game.error = null;
+      await gameJoin();
     }
     function gameChoose(attr) {
       const g = game.state && game.state.game;
@@ -3060,6 +3108,27 @@
 
     // Ao abrir a página: convite no link ou sessão recente (recarregou no meio da partida).
     async function initGame() {
+      // Link curto → #convite=K7P3XQ9M. Link longo (versão anterior) → #sala=<id>.<segredo>.
+      const convite = (hashParam('convite') || '').toUpperCase();
+      if (convite) {
+        if (/^[2-9A-HJKMNP-Z]{8}$/.test(convite)) {
+          const saved = BingeDeckClient.sessionByCode(convite);
+          game.open = true;
+          setView('trunfo');
+          if (saved && saved.token) {
+            game.autoResume = true;
+            try { (await ensureClient()).resume(saved); } catch (e) { resetGame(); }
+          } else {
+            game.invite = { code: convite };
+            renderGame();
+          }
+        } else {
+          clearInviteHash();
+        }
+        clearInterval(game.ticker);
+        game.ticker = setInterval(updateGameTimer, 500);
+        return;
+      }
       const sala = hashParam('sala');
       const m = sala && sala.match(/^([2-9a-z]{10})\.([A-Za-z0-9_-]{16,64})$/);
       const saved = m ? BingeDeckClient.savedSession(m[1]) : null;
@@ -3116,13 +3185,14 @@
       // Fora de uma sala: criar ou aceitar convite
       if (!game.joined) {
         const nameField = `<label class="game-field">${t('game.name')}
-            <input id="game-name" maxlength="24" autocomplete="nickname" value="${gEsc(savedName())}"></label>`;
+            <input id="game-name" maxlength="24" autocomplete="nickname" value="${gEsc(game.nameDraft ?? savedName())}"
+              oninput="game.nameDraft = this.value"></label>`;
         const busy = game.status === 'connecting' || game.status === 'reconnecting';
         panel.innerHTML = `
           <div class="game-head"><h3>${t('game.title')}</h3>
             <button type="button" class="game-btn" onclick="closeGamePanel()">${t('game.close')}</button></div>
           ${game.invite ? `
-            <p class="game-muted">${t('game.invited')}</p>
+            <p class="game-muted">${t('game.invited')}${game.invite.code ? ` <strong class="game-code-inline">${BingeDeckClient.prettyCode(game.invite.code)}</strong>` : ''}</p>
             <div class="game-row" style="margin-top:10px">${nameField}
               <button type="button" class="game-btn primary" onclick="gameJoin()" ${busy ? 'disabled' : ''}>${t('game.join')}</button></div>
           ` : `
@@ -3131,6 +3201,14 @@
               <label class="game-field">${t('game.players')}
                 <select id="game-players">${[2, 3, 4].map(n => `<option value="${n}">${n}</option>`).join('')}</select></label>
               <button type="button" class="game-btn primary" onclick="gameCreate()" ${busy ? 'disabled' : ''}>${t('game.create')}</button></div>
+            <form class="game-row" style="margin-top:14px" onsubmit="event.preventDefault(); gameJoinWithCode()">
+              <label class="game-field">${t('game.haveCode')}
+                <input id="game-code" class="game-code-input" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                  placeholder="K7P3-XQ9M" aria-describedby="game-code-help" value="${gEsc(game.codeDraft || '')}"
+                  oninput="game.codeDraft = this.value"></label>
+              <button type="submit" class="game-btn" ${busy ? 'disabled' : ''}>${t('game.joinCode')}</button>
+              <span id="game-code-help" class="game-muted">${t('game.codeHelp')}</span>
+            </form>
           `}
           ${status}`;
         return;
@@ -3156,12 +3234,17 @@
         panel.innerHTML = `
           <div class="game-head"><h3>${t('game.title')}</h3>
             <button type="button" class="game-btn" onclick="gameLeave()">${t('game.leave')}</button></div>
-          <p class="game-muted">${t('game.invite')}</p>
-          <div class="game-invite" style="margin-top:6px">
-            <input id="game-invite-link" class="game-field" readonly value="${gEsc(inviteLink())}" onclick="this.select()" aria-label="${t('game.invite')}"
-              style="padding:6px 10px;border-radius:8px;background:var(--background);color:var(--foreground);border:1px solid var(--border)">
-            <button type="button" class="game-btn primary" onclick="gameCopyInvite()">${game.copied ? t('game.copied') : t('game.copy')}</button>
-            ${navigator.share ? `<button type="button" class="game-btn" onclick="gameShareInvite()">${t('game.share')}</button>` : ''}
+          <div class="game-lobby">
+            <div class="game-lobby-info">
+              <p class="game-muted">${t('game.invite')}</p>
+              <p class="game-code" aria-label="${t('game.codeAria', { code: BingeDeckClient.prettyCode(game.joined.code).split('').join(' ') })}">${BingeDeckClient.prettyCode(game.joined.code)}</p>
+              <div class="game-invite">
+                <input id="game-invite-link" readonly value="${gEsc(inviteLink())}" onclick="this.select()" aria-label="${t('game.linkAria')}">
+                <button type="button" class="game-btn primary" onclick="gameCopyInvite()">${game.copied ? t('game.copied') : t('game.copy')}</button>
+                ${navigator.share ? `<button type="button" class="game-btn" onclick="gameShareInvite()">${t('game.share')}</button>` : ''}
+              </div>
+            </div>
+            ${inviteQR() ? `<img class="game-qr" src="${gEsc(inviteQR())}" width="132" height="132" alt="${t('game.qrAlt')}">` : ''}
           </div>
           <div class="game-seats">${seats}</div>
           <p class="game-turn" role="status">${t('game.waiting', { n: taken, total: r.players })}</p>

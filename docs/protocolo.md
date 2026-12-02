@@ -4,9 +4,9 @@ O navegador conversa com o servidor por **um WebSocket** em `/v1/ws`. Cada mensa
 objeto JSON com o campo `t` (tipo). O servidor conhece as regras e as cartas; o navegador
 só desenha o que recebe e envia escolhas.
 
-- **Endereço:** o site lê o servidor em `site/game.json`
-  (`wss://bingedeck.tiodati.dev/v1/ws`). Em `localhost` usa `ws://localhost:8080/v1/ws`, e
-  `?server=wss://…` na URL troca o servidor para testes.
+- **Endereço:** site e jogo ficam no mesmo servidor, `https://bingedeck.tiodati.dev`. O site
+  lê o WebSocket em `site/game.json` (`wss://bingedeck.tiodati.dev/v1/ws`). Em `localhost` usa
+  `ws://localhost:8080/v1/ws`, e `?server=wss://…` na URL troca o servidor para testes.
 - **Origem:** só são aceitas páginas das origens configuradas (`BINGEDECK_ALLOWED_ORIGINS`).
 - **Limites:** mensagens de até 4 KB; 5 mensagens por segundo por conexão (rajada de 10);
   16 conexões e 10 salas novas por minuto por IP; o servidor manda ping a cada 25 s.
@@ -18,21 +18,35 @@ A primeira mensagem precisa chegar em até 15 s e ser uma destas:
 | Mensagem | Quando |
 |---|---|
 | `{"t":"create","v":1,"guide":"aneis-de-poder","players":2,"name":"Ana"}` | Criar sala (2 a 4 jogadores). Quem cria fica no assento 0 |
-| `{"t":"join","v":1,"room":"<id>","secret":"<segredo>","name":"Bia"}` | Entrar pelo convite |
+| `{"t":"join","v":1,"code":"K7P3XQ9M","name":"Bia"}` | Entrar pelo código curto (link `/j/…`, QR code ou digitado) |
+| `{"t":"join","v":1,"room":"<id>","secret":"<segredo>","name":"Bia"}` | Entrar pelo link longo (`#sala=<id>.<segredo>`, versão anterior) |
 | `{"t":"resume","v":1,"room":"<id>","token":"<token>"}` | Voltar ao próprio assento (conexão caiu, página recarregada) |
 
 A resposta é `joined`:
 
 ```json
-{"t":"joined","room":"fmgxgghaze","secret":"…","seat":1,"token":"…","guide":"aneis-de-poder",
+{"t":"joined","room":"fmgxgghaze","code":"K7P3XQ9M","secret":"","seat":1,"token":"…","guide":"aneis-de-poder",
  "deck":{"id":"aneis-de-poder","version":"1.0.0","sha256":"3b91…"}}
 ```
 
-- **Convite:** o link é `…/aneis-de-poder/#sala=<id>.<segredo>`. O fragmento (`#…`) não é
-  enviado ao servidor do site. O servidor do jogo guarda só o hash do segredo.
+- **Código de convite:** 8 caracteres sem os ambíguos `0 O 1 I L`, exibido como `K7P3-XQ9M`;
+  maiúsculas, minúsculas, espaços e hífen tanto faz. Vale só no saguão: depois que a partida
+  começa, entrar com ele responde `not_found`. Códigos inexistentes contam como tentativa
+  errada: 20 a cada 10 minutos por IP, depois `rate_limited`.
+- **Segredo (link longo):** só volta em `joined` para quem criou a sala ou entrou com ele; o
+  servidor guarda apenas o hash.
 - **Token:** pessoal, guardado no navegador (`localStorage`) por até 24 h. Também só o hash
   fica no servidor.
 - **Baralho:** `sha256` permite ao site avisar se a versão do servidor for diferente da carregada.
+
+## Rotas HTTP
+
+| Rota | Resposta |
+|---|---|
+| `GET /j/{código}` (ou `/J/…`) | `302` para `/<guia>/#convite=<código>`; `404` se não existir; `429` após muitas tentativas erradas |
+| `GET /qr/{código}.svg` | QR code do link curto (`HTTPS://BINGEDECK.TIODATI.DEV/J/<CÓDIGO>`, em maiúsculas para um desenho menor). Não consulta as salas |
+| `GET /healthz` | `{"ok":true,"rooms":N}` |
+| `GET /…` | Arquivos do site (pasta `site/`), sem listagem de diretório nem arquivos ocultos |
 
 ## Durante a partida
 

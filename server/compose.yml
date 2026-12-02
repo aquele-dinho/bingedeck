@@ -1,11 +1,14 @@
-# Produção em casa: atrás do nginx-proxy de ~/Projects/infra, que recebe o
-# tráfego pelo Cloudflare Tunnel. Requisitos (uma vez):
+# Produção em casa: site + jogo em https://bingedeck.tiodati.dev, atrás do
+# nginx-proxy de ~/Projects/infra, que recebe o tráfego pelo Cloudflare Tunnel.
+# Requisitos (uma vez):
 #   - o stack de ~/Projects/infra rodando (cria a rede "proxy");
 #   - a rota bingedeck.tiodati.dev → http://nginx-proxy:80 no túnel.
 #
 #   docker compose up -d --build
 #
-# Os baralhos vêm do site publicado (GitHub Pages); nada é guardado em disco.
+# O container serve a pasta site/ do repositório (somente leitura) e lê os
+# baralhos dela: site e servidor sempre na mesma versão. Uma mudança em site/
+# aparece na hora, sem reiniciar. Nada é gravado em disco.
 services:
   bingedeck:
     build: .
@@ -16,9 +19,15 @@ services:
       VIRTUAL_HOST: bingedeck.tiodati.dev
       VIRTUAL_PORT: "8080"
       BINGEDECK_TRUST_PROXY: "true"
+      BINGEDECK_SITE_DIR: /site
+      BINGEDECK_SERVE_SITE: "true"
+      BINGEDECK_DECK_TTL: 30s
+      # O espelho no GitHub Pages continua podendo jogar com este servidor.
       BINGEDECK_ALLOWED_ORIGINS: aquele-dinho.github.io
-      BINGEDECK_SITE_URL: https://aquele-dinho.github.io/bingedeck/
+      BINGEDECK_PUBLIC_URL: https://bingedeck.tiodati.dev/
       BINGEDECK_LOG_LEVEL: ${BINGEDECK_LOG_LEVEL:-info}
+    volumes:
+      - ../site:/site:ro
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

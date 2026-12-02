@@ -1,7 +1,10 @@
-// Package server expõe as salas por HTTP e WebSocket.
+// Package server expõe as salas por HTTP e WebSocket e, opcionalmente, o site.
 //
-//	GET /healthz  → {"ok":true,"rooms":N}
-//	GET /v1/ws    → WebSocket do jogo (protocolo em docs/protocolo.md)
+//	GET /healthz      → {"ok":true,"rooms":N}
+//	GET /v1/ws        → WebSocket do jogo (protocolo em docs/protocolo.md)
+//	GET /j/{código}   → link curto do convite: redireciona para o guia da sala
+//	GET /qr/{código}  → QR code (SVG) do link curto
+//	GET /…            → arquivos do site, se StaticDir estiver definido
 package server
 
 import (
@@ -34,6 +37,17 @@ type Config struct {
 	CreatesPerMinute int
 	// MsgPerSecond limita mensagens por conexão (0 = 5, com rajada de 10).
 	MsgPerSecond float64
+	// CodeFailures limita tentativas com código de convite inexistente, por IP,
+	// a cada 10 minutos (0 = 20). Protege os códigos curtos de adivinhação.
+	CodeFailures int
+	// SiteURL é o site público com os guias (destino do link curto). Com
+	// StaticDir, o padrão é "/" (o próprio servidor).
+	SiteURL string
+	// StaticDir, se definido, é a pasta do site servida na raiz.
+	StaticDir string
+	// PublicURL é o endereço público deste servidor (conteúdo do QR code).
+	// Vazio: deduzido da requisição.
+	PublicURL string
 }
 
 type Server struct {
@@ -41,10 +55,11 @@ type Server struct {
 	rooms *room.Manager
 	log   *slog.Logger
 
-	mu      sync.Mutex
-	perIP   map[string]int
-	creates map[string]*bucket
-	wg      sync.WaitGroup
+	mu        sync.Mutex
+	perIP     map[string]int
+	creates   map[string]*bucket
+	codeFails map[string]*bucket
+	wg        sync.WaitGroup
 }
 
 func New(cfg Config, rooms *room.Manager, log *slog.Logger) *Server {
@@ -57,10 +72,24 @@ func New(cfg Config, rooms *room.Manager, log *slog.Logger) *Server {
 	if cfg.MsgPerSecond <= 0 {
 		cfg.MsgPerSecond = 5
 	}
-	return &Server{cfg: cfg, rooms: rooms, log: log, perIP: map[string]int{}, creates: map[string]*bucket{}}
+	if cfg.CodeFailures <= 0 {
+		cfg.CodeFailures = 20
+	}
+	if cfg.SiteURL == "" && cfg.StaticDir != "" {
+		cfg.SiteURL = "/"
+	}
+	if cfg.SiteURL == "" {
+		cfg.SiteURL = "https://aquele-dinho.github.io/bingedeck/"
+	}
+	if !strings.HasSuffix(cfg.SiteURL, "/") {
+		cfg.SiteURL += "/"
+	}
+	return &Server{cfg: cfg, rooms: rooms, log: log, perIP: map[string]int{},
+		creates: map[string]*bucket{}, codeFails: map[string]*bucket{}}
 }
 
-func (s *Server) Handler() http.Handler {
+// Handler monta as rotas. Erro só se a pasta do site não puder ser aberta.
+func (s *Server) Handler() (http.Handler, error) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -68,11 +97,22 @@ func (s *Server) Handler() http.Handler {
 		json.NewEncoder(w).Encode(map[string]any{"ok": true, "rooms": s.rooms.Count()})
 	})
 	mux.HandleFunc("GET /v1/ws", s.handleWS)
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.Write([]byte("BingeDeck — servidor do jogo. https://aquele-dinho.github.io/bingedeck/\n"))
-	})
-	return securityHeaders(mux)
+	// O QR code usa o link em maiúsculas (modo alfanumérico, desenho menor).
+	mux.HandleFunc("GET /j/{code}", s.handleShortLink)
+	mux.HandleFunc("GET /J/{code}", s.handleShortLink)
+	mux.HandleFunc("GET /qr/{code}", s.handleQR)
+	if s.cfg.StaticDir != "" {
+		site, err := newStaticSite(s.cfg.StaticDir)
+		if err != nil {
+			return nil, err
+		}
+		mux.Handle("GET /", site)
+	} else {
+		mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+			http.Redirect(w, r, s.cfg.SiteURL, http.StatusFound)
+		})
+	}
+	return securityHeaders(mux), nil
 }
 
 func securityHeaders(h http.Handler) http.Handler {
@@ -124,24 +164,49 @@ func (s *Server) releaseIP(ip string) {
 	}
 }
 
-func (s *Server) allowCreate(ip string) bool {
+// limiterFor devolve o limitador de um IP num dos mapas (criado sob demanda).
+func (s *Server) limiterFor(m map[string]*bucket, ip string, perSec, burst float64) *bucket {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	b, ok := s.creates[ip]
+	b, ok := m[ip]
 	if !ok {
-		perSec := float64(s.cfg.CreatesPerMinute) / 60
-		b = newBucket(perSec, float64(s.cfg.CreatesPerMinute))
-		s.creates[ip] = b
+		b = newBucket(perSec, burst)
+		m[ip] = b
 	}
 	// Limpeza simples para o mapa não crescer sem fim.
-	if len(s.creates) > 10000 {
-		for k, v := range s.creates {
+	if len(m) > 10000 {
+		for k, v := range m {
 			if v.full() {
-				delete(s.creates, k)
+				delete(m, k)
 			}
 		}
 	}
-	return b.take()
+	return b
+}
+
+func (s *Server) allowCreate(ip string) bool {
+	n := float64(s.cfg.CreatesPerMinute)
+	return s.limiterFor(s.creates, ip, n/60, n).take()
+}
+
+func (s *Server) codeLimiter(ip string) *bucket {
+	n := float64(s.cfg.CodeFailures)
+	return s.limiterFor(s.codeFails, ip, n/600, n)
+}
+
+// findByCode procura a sala do código, contando tentativas erradas por IP.
+func (s *Server) findByCode(ip, raw string) (*room.Room, error) {
+	lim := s.codeLimiter(ip)
+	if !lim.has() {
+		return nil, &room.CodedError{Code: room.ErrRateLimited, Msg: "muitas tentativas com códigos inválidos; espere alguns minutos"}
+	}
+	code := room.NormalizeCode(raw)
+	rm, ok := s.rooms.ByCode(code)
+	if code == "" || !ok {
+		lim.take()
+		return nil, &room.CodedError{Code: room.ErrNotFound, Msg: "convite não encontrado"}
+	}
+	return rm, nil
 }
 
 const (
@@ -331,12 +396,22 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 			seat = j.Seat
 		}
 	case room.MsgJoin:
-		rm, err = s.lookup(hello.Room)
-		if err == nil {
-			var j room.Joined
-			j, err = rm.Join(hello.Secret, hello.Name, c)
-			seat = j.Seat
+		var j room.Joined
+		if hello.Code != "" {
+			rm, err = s.findByCode(ip, hello.Code)
+			if err == nil {
+				j, err = rm.JoinByCode(hello.Name, c)
+				if room.CodeOf(err) == room.ErrNotFound {
+					s.codeLimiter(ip).take() // partida já começou: conta como tentativa errada
+				}
+			}
+		} else {
+			rm, err = s.lookup(hello.Room)
+			if err == nil {
+				j, err = rm.Join(hello.Secret, hello.Name, c)
+			}
 		}
+		seat = j.Seat
 	case room.MsgResume:
 		rm, err = s.lookup(hello.Room)
 		if err == nil {
@@ -437,6 +512,14 @@ func (b *bucket) take() bool {
 	}
 	b.tokens--
 	return true
+}
+
+// has diz se há ficha disponível, sem gastar.
+func (b *bucket) has() bool {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.refill()
+	return b.tokens >= 1
 }
 
 func (b *bucket) full() bool {
