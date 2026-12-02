@@ -24,6 +24,8 @@ type Manager struct {
 	MaxRooms int
 	Timeouts Timeouts
 	Log      *slog.Logger
+	// Observer recebe eventos para métricas (opcional).
+	Observer Observer
 
 	mu    sync.Mutex
 	rooms map[string]*Room
@@ -50,7 +52,8 @@ func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Roo
 	}
 	d, err := m.Decks.Get(ctx, guideID)
 	if err != nil {
-		m.Log.Warn("baralho indisponível", "guide", guideID, "erro", err)
+		// guideID vem do navegador: entra no log, mas curto.
+		m.Log.Warn("baralho indisponível", "guide", clip(guideID, 64), "erro", clip(err.Error(), 300))
 		return nil, "", coded(ErrDeck, "baralho %q indisponível", guideID)
 	}
 	if len(d.Deck.Cards) < players {
@@ -81,10 +84,15 @@ func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Roo
 		}
 	}
 	secret := randomString(16)
-	r := newRoom(id, code, secret, d, players, m.Timeouts, m.Log, m.remove)
+	obs := m.Observer
+	if obs == nil {
+		obs = nopObserver{}
+	}
+	r := newRoom(id, code, secret, d, players, m.Timeouts, m.Log, obs, m.remove)
 	m.rooms[id] = r
 	m.codes[code] = r
 	m.Log.Info("sala criada", "room", id, "guide", guideID, "jogadores", players, "deck", d.Version)
+	obs.RoomCreated(guideID, d.Version, players)
 	return r, secret, nil
 }
 
@@ -183,4 +191,12 @@ func ValidRoomID(id string) bool {
 		}
 	}
 	return true
+}
+
+// clip corta textos vindos do cliente antes de irem para o log.
+func clip(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	return s[:n] + "…"
 }

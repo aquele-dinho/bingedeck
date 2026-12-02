@@ -1,0 +1,1056 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/deck.v1.json",
+  "format": "bingedeck-deck/v1",
+  "id": "star-wars-filmes",
+  "version": "0.1.0",
+  "defaultLanguage": "pt",
+  "title": {
+    "pt": "Star Wars (filmes) — Super Trunfo (rascunho)",
+    "en": "Star Wars (films) — Top Trumps (draft)"
+  },
+  "attributes": [
+    {
+      "key": "forca",
+      "label": "Força",
+      "short": "Força",
+      "higherWins": true
+    },
+    {
+      "key": "combate",
+      "label": "Combate",
+      "short": "Comb.",
+      "higherWins": true
+    },
+    {
+      "key": "pilotagem",
+      "label": "Pilotagem",
+      "short": "Pilot.",
+      "higherWins": true
+    },
+    {
+      "key": "estrategia",
+      "label": "Estratégia",
+      "short": "Estr.",
+      "higherWins": true
+    },
+    {
+      "key": "influencia",
+      "label": "Influência",
+      "short": "Infl.",
+      "higherWins": true
+    }
+  ],
+  "rules": {
+    "tie": "pot",
+    "special": [
+      {
+        "type": "super-trunfo",
+        "card": "sw_palpatine",
+        "losesToLetter": "A"
+      }
+    ]
+  },
+  "factions": {
+    "Jedi": {
+      "a": "#e9eef5",
+      "b": "#9fb3c8",
+      "accent": "#4f9de8",
+      "ink": "#14202e",
+      "pip": "✦"
+    },
+    "Sith & Separatistas": {
+      "a": "#3a1416",
+      "b": "#0d0405",
+      "accent": "#e0352b",
+      "ink": "#f7dcdc",
+      "pip": "◆"
+    },
+    "Rebelião & Resistência": {
+      "a": "#e8d9c0",
+      "b": "#a8875a",
+      "accent": "#d0682b",
+      "ink": "#2a1d10",
+      "pip": "✧"
+    },
+    "Império & Primeira Ordem": {
+      "a": "#5a6270",
+      "b": "#1b1f26",
+      "accent": "#c9ced6",
+      "ink": "#eef1f5",
+      "pip": "⬡"
+    },
+    "Contrabandistas & Caçadores": {
+      "a": "#7d5a3c",
+      "b": "#33241a",
+      "accent": "#e2a85a",
+      "ink": "#f8ecdc",
+      "pip": "✪"
+    },
+    "Droides & Criaturas": {
+      "a": "#9cc0c9",
+      "b": "#3b5c66",
+      "accent": "#f1d36b",
+      "ink": "#0f2228",
+      "pip": "⚙"
+    }
+  },
+  "cards": [
+    {
+      "id": "sw_luke",
+      "hubId": "luke",
+      "code": "1A",
+      "faction": "Jedi",
+      "name": "Luke Skywalker",
+      "epithet": "Fazendeiro de umidade que virou Jedi",
+      "race": "Humano",
+      "realm": "Tatooine → Dagobah → Ahch-To",
+      "actor": "Mark Hamill",
+      "artifact": "Sabre de luz verde & X-wing",
+      "films": [
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-1)",
+      "sigil": "star",
+      "stats": {
+        "forca": 95,
+        "combate": 90,
+        "pilotagem": 93,
+        "estrategia": 76,
+        "influencia": 84
+      },
+      "bio": "Deixa Tatooine, destrói a primeira Estrela da Morte e se torna o último aprendiz de Yoda.",
+      "scene": "desert"
+    },
+    {
+      "id": "sw_yoda",
+      "hubId": "yoda",
+      "code": "1B",
+      "faction": "Jedi",
+      "name": "Yoda",
+      "epithet": "Grão-Mestre da Ordem Jedi",
+      "race": "Desconhecida",
+      "realm": "Coruscant → Dagobah",
+      "actor": "Frank Oz",
+      "artifact": "Sabre de luz verde",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3",
+        "ep5",
+        "ep6",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-1)",
+      "sigil": "leaf",
+      "stats": {
+        "forca": 99,
+        "combate": 91,
+        "pilotagem": 18,
+        "estrategia": 95,
+        "influencia": 93
+      },
+      "bio": "Mestre de séculos de experiência; ensina mais pela paciência do que pela força.",
+      "scene": "swamp"
+    },
+    {
+      "id": "sw_obiwan",
+      "hubId": "obiwan",
+      "code": "1C",
+      "faction": "Jedi",
+      "name": "Obi-Wan Kenobi",
+      "epithet": "Mestre Jedi e guardião no exílio",
+      "race": "Humano",
+      "realm": "Coruscant → Mustafar → Tatooine",
+      "actor": "Ewan McGregor / Alec Guinness",
+      "artifact": "Sabre de luz azul",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3",
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep9"
+      ],
+      "color": "var(--chart-1)",
+      "sigil": "shield",
+      "stats": {
+        "forca": 91,
+        "combate": 93,
+        "pilotagem": 80,
+        "estrategia": 86,
+        "influencia": 82
+      },
+      "bio": "Treina um Escolhido, vigia outro de longe e guia uma nova geração.",
+      "scene": "desert"
+    },
+    {
+      "id": "sw_quigon",
+      "hubId": "quigon",
+      "code": "1D",
+      "faction": "Jedi",
+      "name": "Qui-Gon Jinn",
+      "epithet": "Mestre Jedi rebelde ao Conselho",
+      "race": "Humano",
+      "realm": "Naboo → Tatooine",
+      "actor": "Liam Neeson",
+      "artifact": "Sabre de luz verde",
+      "films": [
+        "ep1"
+      ],
+      "color": "var(--chart-1)",
+      "sigil": "staff",
+      "stats": {
+        "forca": 88,
+        "combate": 89,
+        "pilotagem": 52,
+        "estrategia": 85,
+        "influencia": 72
+      },
+      "bio": "Segue a Força viva acima das regras e encontra um menino escravizado em Tatooine.",
+      "scene": "desert"
+    },
+    {
+      "id": "sw_rey",
+      "hubId": "rey",
+      "code": "2A",
+      "faction": "Jedi",
+      "name": "Rey",
+      "epithet": "Catadora de Jakku",
+      "race": "Humana",
+      "realm": "Jakku → Ahch-To → Exegol",
+      "actor": "Daisy Ridley",
+      "artifact": "Bastão & sabre de luz",
+      "films": [
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-2)",
+      "sigil": "staff",
+      "stats": {
+        "forca": 96,
+        "combate": 90,
+        "pilotagem": 88,
+        "estrategia": 74,
+        "influencia": 70
+      },
+      "bio": "Vive de sucata até um droide e uma nave velha a levarem para a guerra.",
+      "scene": "desert"
+    },
+    {
+      "id": "sw_mace",
+      "hubId": "mace",
+      "code": "2B",
+      "faction": "Jedi",
+      "name": "Mace Windu",
+      "epithet": "Mestre do Conselho Jedi",
+      "race": "Humano",
+      "realm": "Coruscant → Geonosis",
+      "actor": "Samuel L. Jackson",
+      "artifact": "Sabre de luz roxo",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3"
+      ],
+      "color": "var(--chart-2)",
+      "sigil": "sword",
+      "stats": {
+        "forca": 92,
+        "combate": 96,
+        "pilotagem": 58,
+        "estrategia": 84,
+        "influencia": 90
+      },
+      "bio": "Um dos duelistas mais temidos da Ordem e voz firme do Conselho.",
+      "scene": "city"
+    },
+    {
+      "id": "sw_anakin",
+      "hubId": "anakin",
+      "code": "2C",
+      "faction": "Jedi",
+      "name": "Anakin Skywalker",
+      "epithet": "O Escolhido da profecia",
+      "race": "Humano",
+      "realm": "Tatooine → Coruscant → Mustafar",
+      "actor": "Jake Lloyd / Hayden Christensen",
+      "artifact": "Sabre de luz azul & caça Jedi",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3"
+      ],
+      "color": "var(--chart-2)",
+      "sigil": "star",
+      "stats": {
+        "forca": 97,
+        "combate": 94,
+        "pilotagem": 99,
+        "estrategia": 70,
+        "influencia": 68
+      },
+      "bio": "Piloto prodígio levado de Tatooine; sua força cresce junto com o medo de perder quem ama.",
+      "scene": "volcano"
+    },
+    {
+      "id": "sw_chirrut",
+      "hubId": "chirrut",
+      "code": "2D",
+      "faction": "Rebelião & Resistência",
+      "name": "Chirrut Îmwe",
+      "epithet": "Guardião da cidade de Jedha",
+      "race": "Humano",
+      "realm": "Jedha → Scarif",
+      "actor": "Donnie Yen",
+      "artifact": "Bastão de combate",
+      "films": [
+        "rogue-one"
+      ],
+      "color": "var(--chart-2)",
+      "sigil": "staff",
+      "stats": {
+        "forca": 60,
+        "combate": 86,
+        "pilotagem": 8,
+        "estrategia": 70,
+        "influencia": 40
+      },
+      "bio": "Monge cego que confia na Força sem empunhar um sabre.",
+      "scene": "desert"
+    },
+    {
+      "id": "sw_vader",
+      "hubId": "vader",
+      "code": "3A",
+      "faction": "Sith & Separatistas",
+      "name": "Darth Vader",
+      "epithet": "Senhor Sombrio dos Sith",
+      "race": "Humano (ciborgue)",
+      "realm": "Estrela da Morte → Hoth → Bespin",
+      "actor": "David Prowse / James Earl Jones",
+      "artifact": "Sabre de luz vermelho & TIE Advanced",
+      "films": [
+        "ep3",
+        "rogue-one",
+        "ep4",
+        "ep5",
+        "ep6"
+      ],
+      "color": "var(--chart-3)",
+      "sigil": "crown",
+      "stats": {
+        "forca": 98,
+        "combate": 97,
+        "pilotagem": 94,
+        "estrategia": 86,
+        "influencia": 91
+      },
+      "bio": "Braço armado do Imperador; caça os rebeldes por toda a galáxia.",
+      "scene": "space"
+    },
+    {
+      "id": "sw_palpatine",
+      "hubId": "palpatine",
+      "code": "3B",
+      "faction": "Sith & Separatistas",
+      "name": "Palpatine",
+      "epithet": "Senador, Chanceler, Imperador",
+      "race": "Humano",
+      "realm": "Naboo → Coruscant → Exegol",
+      "actor": "Ian McDiarmid",
+      "artifact": "Raios da Força",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3",
+        "ep5",
+        "ep6",
+        "ep9"
+      ],
+      "color": "var(--chart-3)",
+      "sigil": "ring",
+      "stats": {
+        "forca": 100,
+        "combate": 90,
+        "pilotagem": 30,
+        "estrategia": 100,
+        "influencia": 100
+      },
+      "bio": "Sobe do Senado ao trono sem que quase ninguém perceba o jogo inteiro.",
+      "scene": "city"
+    },
+    {
+      "id": "sw_dooku",
+      "hubId": "dooku",
+      "code": "3C",
+      "faction": "Sith & Separatistas",
+      "name": "Conde Dookan",
+      "epithet": "Líder dos Separatistas",
+      "race": "Humano",
+      "realm": "Serenno → Geonosis",
+      "actor": "Christopher Lee",
+      "artifact": "Sabre de luz curvo",
+      "films": [
+        "ep2",
+        "ep3"
+      ],
+      "color": "var(--chart-3)",
+      "sigil": "sword",
+      "stats": {
+        "forca": 90,
+        "combate": 92,
+        "pilotagem": 48,
+        "estrategia": 88,
+        "influencia": 86
+      },
+      "bio": "Ex-Jedi aristocrata que conduz sistemas inteiros contra a República.",
+      "scene": "city"
+    },
+    {
+      "id": "sw_maul",
+      "hubId": "maul",
+      "code": "3D",
+      "faction": "Sith & Separatistas",
+      "name": "Darth Maul",
+      "epithet": "Aprendiz Sith",
+      "race": "Zabrak",
+      "realm": "Tatooine → Naboo",
+      "actor": "Ray Park",
+      "artifact": "Sabre de luz duplo",
+      "films": [
+        "ep1",
+        "solo"
+      ],
+      "color": "var(--chart-3)",
+      "sigil": "sword",
+      "stats": {
+        "forca": 84,
+        "combate": 94,
+        "pilotagem": 68,
+        "estrategia": 62,
+        "influencia": 46
+      },
+      "bio": "Caçador silencioso enviado para revelar os Sith ao mundo pela lâmina.",
+      "scene": "forge"
+    },
+    {
+      "id": "sw_kylo",
+      "hubId": "kylo",
+      "code": "4A",
+      "faction": "Império & Primeira Ordem",
+      "name": "Kylo Ren",
+      "epithet": "Mestre dos Cavaleiros de Ren",
+      "race": "Humano",
+      "realm": "Starkiller → Crait → Exegol",
+      "actor": "Adam Driver",
+      "artifact": "Sabre de luz cruzado & TIE silencer",
+      "films": [
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-4)",
+      "sigil": "crown",
+      "stats": {
+        "forca": 94,
+        "combate": 93,
+        "pilotagem": 90,
+        "estrategia": 70,
+        "influencia": 88
+      },
+      "bio": "Herdeiro de uma lenda sombria, dividido entre dois lados da família.",
+      "scene": "ice"
+    },
+    {
+      "id": "sw_tarkin",
+      "hubId": "tarkin",
+      "code": "4B",
+      "faction": "Império & Primeira Ordem",
+      "name": "Grão-Moff Tarkin",
+      "epithet": "Comandante da Estrela da Morte",
+      "race": "Humano",
+      "realm": "Eriadu → Estrela da Morte",
+      "actor": "Peter Cushing",
+      "artifact": "Estrela da Morte",
+      "films": [
+        "ep3",
+        "rogue-one",
+        "ep4"
+      ],
+      "color": "var(--chart-4)",
+      "sigil": "gem",
+      "stats": {
+        "forca": 1,
+        "combate": 38,
+        "pilotagem": 36,
+        "estrategia": 92,
+        "influencia": 93
+      },
+      "bio": "Acredita que o medo de uma única arma manterá a galáxia em ordem.",
+      "scene": "space"
+    },
+    {
+      "id": "sw_snoke",
+      "hubId": "snoke",
+      "code": "4C",
+      "faction": "Império & Primeira Ordem",
+      "name": "Snoke",
+      "epithet": "Líder Supremo da Primeira Ordem",
+      "race": "Desconhecida",
+      "realm": "Supremacia",
+      "actor": "Andy Serkis",
+      "artifact": "Raios e visões da Força",
+      "films": [
+        "ep7",
+        "ep8"
+      ],
+      "color": "var(--chart-4)",
+      "sigil": "ring",
+      "stats": {
+        "forca": 93,
+        "combate": 52,
+        "pilotagem": 8,
+        "estrategia": 84,
+        "influencia": 95
+      },
+      "bio": "Figura de holograma que molda Kylo Ren a partir das sombras.",
+      "scene": "space"
+    },
+    {
+      "id": "sw_hux",
+      "hubId": "hux",
+      "code": "4D",
+      "faction": "Império & Primeira Ordem",
+      "name": "General Hux",
+      "epithet": "General da Primeira Ordem",
+      "race": "Humano",
+      "realm": "Arkanis → Starkiller",
+      "actor": "Domhnall Gleeson",
+      "artifact": "Base Starkiller",
+      "films": [
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-4)",
+      "sigil": "shield",
+      "stats": {
+        "forca": 2,
+        "combate": 44,
+        "pilotagem": 30,
+        "estrategia": 76,
+        "influencia": 78
+      },
+      "bio": "Burocrata ambicioso que comanda a base que apaga sistemas inteiros.",
+      "scene": "ice"
+    },
+    {
+      "id": "sw_leia",
+      "hubId": "leia",
+      "code": "5A",
+      "faction": "Rebelião & Resistência",
+      "name": "Leia Organa",
+      "epithet": "Princesa, senadora e general",
+      "race": "Humana",
+      "realm": "Alderaan → Hoth → D’Qar",
+      "actor": "Carrie Fisher",
+      "artifact": "Blaster & liderança",
+      "films": [
+        "rogue-one",
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-5)",
+      "sigil": "crown",
+      "stats": {
+        "forca": 70,
+        "combate": 74,
+        "pilotagem": 64,
+        "estrategia": 92,
+        "influencia": 96
+      },
+      "bio": "Esconde os planos da Estrela da Morte e nunca para de liderar a resistência.",
+      "scene": "forest"
+    },
+    {
+      "id": "sw_padme",
+      "hubId": "padme",
+      "code": "5B",
+      "faction": "Rebelião & Resistência",
+      "name": "Padmé Amidala",
+      "epithet": "Rainha e senadora de Naboo",
+      "race": "Humana",
+      "realm": "Naboo → Coruscant → Mustafar",
+      "actor": "Natalie Portman",
+      "artifact": "Blaster & diplomacia",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3"
+      ],
+      "color": "var(--chart-5)",
+      "sigil": "scroll",
+      "stats": {
+        "forca": 4,
+        "combate": 74,
+        "pilotagem": 70,
+        "estrategia": 88,
+        "influencia": 94
+      },
+      "bio": "Rainha aos 14 anos; defende a democracia enquanto o Senado se esfarela.",
+      "scene": "meadow"
+    },
+    {
+      "id": "sw_finn",
+      "hubId": "finn",
+      "code": "5C",
+      "faction": "Rebelião & Resistência",
+      "name": "Finn",
+      "epithet": "Stormtrooper desertor",
+      "race": "Humano",
+      "realm": "Jakku → Starkiller → Crait",
+      "actor": "John Boyega",
+      "artifact": "Blaster & sabre emprestado",
+      "films": [
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-5)",
+      "sigil": "shield",
+      "stats": {
+        "forca": 42,
+        "combate": 80,
+        "pilotagem": 70,
+        "estrategia": 66,
+        "influencia": 62
+      },
+      "bio": "Abandona a armadura na primeira missão e escolhe o próprio lado.",
+      "scene": "ice"
+    },
+    {
+      "id": "sw_jyn",
+      "hubId": "jyn",
+      "code": "5D",
+      "faction": "Rebelião & Resistência",
+      "name": "Jyn Erso",
+      "epithet": "Líder do Rogue One",
+      "race": "Humana",
+      "realm": "Jedha → Eadu → Scarif",
+      "actor": "Felicity Jones",
+      "artifact": "Bastão & blaster",
+      "films": [
+        "rogue-one"
+      ],
+      "color": "var(--chart-5)",
+      "sigil": "gem",
+      "stats": {
+        "forca": 6,
+        "combate": 82,
+        "pilotagem": 50,
+        "estrategia": 80,
+        "influencia": 62
+      },
+      "bio": "Filha do engenheiro da Estrela da Morte, arrastada de volta para a causa.",
+      "scene": "sea"
+    },
+    {
+      "id": "sw_han",
+      "hubId": "han",
+      "code": "6A",
+      "faction": "Contrabandistas & Caçadores",
+      "name": "Han Solo",
+      "epithet": "Capitão da Millennium Falcon",
+      "race": "Humano",
+      "realm": "Corellia → Tatooine → Hoth",
+      "actor": "Harrison Ford / Alden Ehrenreich",
+      "artifact": "Blaster DL-44 & Millennium Falcon",
+      "films": [
+        "solo",
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep7"
+      ],
+      "color": "var(--chart-6)",
+      "sigil": "ship",
+      "stats": {
+        "forca": 3,
+        "combate": 84,
+        "pilotagem": 98,
+        "estrategia": 80,
+        "influencia": 70
+      },
+      "bio": "Contrabandista que jura estar só pelo dinheiro.",
+      "scene": "space"
+    },
+    {
+      "id": "sw_lando",
+      "hubId": "lando",
+      "code": "6B",
+      "faction": "Contrabandistas & Caçadores",
+      "name": "Lando Calrissian",
+      "epithet": "Administrador da Cidade das Nuvens",
+      "race": "Humano",
+      "realm": "Cidade das Nuvens (Bespin)",
+      "actor": "Billy Dee Williams / Donald Glover",
+      "artifact": "Capa & Millennium Falcon",
+      "films": [
+        "solo",
+        "ep5",
+        "ep6",
+        "ep9"
+      ],
+      "color": "var(--chart-6)",
+      "sigil": "gem",
+      "stats": {
+        "forca": 4,
+        "combate": 70,
+        "pilotagem": 92,
+        "estrategia": 84,
+        "influencia": 88
+      },
+      "bio": "Apostador charmoso que sempre tem uma saída — ou um acordo.",
+      "scene": "clouds"
+    },
+    {
+      "id": "sw_boba",
+      "hubId": "boba",
+      "code": "6C",
+      "faction": "Contrabandistas & Caçadores",
+      "name": "Boba Fett",
+      "epithet": "Caçador de recompensas",
+      "race": "Humano",
+      "realm": "Kamino → Bespin → Tatooine",
+      "actor": "Jeremy Bulloch / Daniel Logan",
+      "artifact": "Armadura mandaloriana & Slave I",
+      "films": [
+        "ep2",
+        "ep5",
+        "ep6"
+      ],
+      "color": "var(--chart-6)",
+      "sigil": "shield",
+      "stats": {
+        "forca": 1,
+        "combate": 91,
+        "pilotagem": 85,
+        "estrategia": 78,
+        "influencia": 60
+      },
+      "bio": "Herdeiro da armadura do pai; fala pouco e sempre entrega a carga.",
+      "scene": "rain"
+    },
+    {
+      "id": "sw_poe",
+      "hubId": "poe",
+      "code": "6D",
+      "faction": "Rebelião & Resistência",
+      "name": "Poe Dameron",
+      "epithet": "Melhor piloto da Resistência",
+      "race": "Humano",
+      "realm": "Yavin 4 → D’Qar → Crait",
+      "actor": "Oscar Isaac",
+      "artifact": "X-wing Black One",
+      "films": [
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-6)",
+      "sigil": "ship",
+      "stats": {
+        "forca": 5,
+        "combate": 80,
+        "pilotagem": 99,
+        "estrategia": 78,
+        "influencia": 74
+      },
+      "bio": "Piloto impulsivo que aprende a liderar em vez de só voar.",
+      "scene": "space"
+    },
+    {
+      "id": "sw_chewbacca",
+      "hubId": "chewbacca",
+      "code": "7A",
+      "faction": "Droides & Criaturas",
+      "name": "Chewbacca",
+      "epithet": "Copiloto wookiee",
+      "race": "Wookiee",
+      "realm": "Kashyyyk → Millennium Falcon",
+      "actor": "Peter Mayhew / Joonas Suotamo",
+      "artifact": "Balestra",
+      "films": [
+        "ep3",
+        "solo",
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-7)",
+      "sigil": "bow",
+      "stats": {
+        "forca": 7,
+        "combate": 90,
+        "pilotagem": 87,
+        "estrategia": 60,
+        "influencia": 56
+      },
+      "bio": "Leal por séculos, mecânico de mão cheia e o abraço mais perigoso da galáxia.",
+      "scene": "forest"
+    },
+    {
+      "id": "sw_r2d2",
+      "hubId": "r2d2",
+      "code": "7B",
+      "faction": "Droides & Criaturas",
+      "name": "R2-D2",
+      "epithet": "Droide astromecânico",
+      "race": "Droide astromecânico",
+      "realm": "Naboo → Tatooine → Dagobah",
+      "actor": "Kenny Baker",
+      "artifact": "Ferramentas & propulsores",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3",
+        "rogue-one",
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-7)",
+      "sigil": "anvil",
+      "stats": {
+        "forca": 0,
+        "combate": 40,
+        "pilotagem": 80,
+        "estrategia": 72,
+        "influencia": 50
+      },
+      "bio": "Pequeno, teimoso e sempre no lugar certo com o plano certo.",
+      "scene": "desert"
+    },
+    {
+      "id": "sw_c3po",
+      "hubId": "c3po",
+      "code": "7C",
+      "faction": "Droides & Criaturas",
+      "name": "C-3PO",
+      "epithet": "Droide de protocolo",
+      "race": "Droide de protocolo",
+      "realm": "Tatooine → Endor",
+      "actor": "Anthony Daniels",
+      "artifact": "Seis milhões de idiomas",
+      "films": [
+        "ep1",
+        "ep2",
+        "ep3",
+        "rogue-one",
+        "ep4",
+        "ep5",
+        "ep6",
+        "ep7",
+        "ep8",
+        "ep9"
+      ],
+      "color": "var(--chart-7)",
+      "sigil": "scroll",
+      "stats": {
+        "forca": 0,
+        "combate": 8,
+        "pilotagem": 28,
+        "estrategia": 55,
+        "influencia": 72
+      },
+      "bio": "Fluente em milhões de formas de comunicação e em pelo menos uma de reclamar.",
+      "scene": "forest"
+    },
+    {
+      "id": "sw_k2so",
+      "hubId": "k2so",
+      "code": "7D",
+      "faction": "Droides & Criaturas",
+      "name": "K-2SO",
+      "epithet": "Droide imperial reprogramado",
+      "race": "Droide de segurança",
+      "realm": "Eadu → Scarif",
+      "actor": "Alan Tudyk",
+      "artifact": "Força bruta & sinceridade",
+      "films": [
+        "rogue-one"
+      ],
+      "color": "var(--chart-7)",
+      "sigil": "hammer",
+      "stats": {
+        "forca": 0,
+        "combate": 85,
+        "pilotagem": 74,
+        "estrategia": 74,
+        "influencia": 30
+      },
+      "bio": "Ex-droide imperial com zero filtro e muita lealdade.",
+      "scene": "sea"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "attributes": {
+        "forca": {
+          "label": "The Force",
+          "short": "Force"
+        },
+        "combate": {
+          "label": "Combat",
+          "short": "Comb."
+        },
+        "pilotagem": {
+          "label": "Piloting",
+          "short": "Pilot."
+        },
+        "estrategia": {
+          "label": "Strategy",
+          "short": "Strat."
+        },
+        "influencia": {
+          "label": "Influence",
+          "short": "Infl."
+        }
+      },
+      "cards": {
+        "sw_luke": {
+          "epithet": "Moisture farmer turned Jedi",
+          "bio": "Leaves Tatooine, destroys the first Death Star and becomes Yoda’s last apprentice."
+        },
+        "sw_yoda": {
+          "epithet": "Grand Master of the Jedi Order",
+          "bio": "A master of centuries; teaches through patience more than strength."
+        },
+        "sw_obiwan": {
+          "epithet": "Jedi Master and guardian in exile",
+          "bio": "Trains one Chosen One, watches over another from afar and guides a new generation."
+        },
+        "sw_quigon": {
+          "epithet": "Jedi Master at odds with the Council",
+          "bio": "Follows the living Force over the rules and finds an enslaved boy on Tatooine."
+        },
+        "sw_rey": {
+          "epithet": "Scavenger from Jakku",
+          "bio": "Lives off scrap until a droid and an old ship pull her into the war."
+        },
+        "sw_mace": {
+          "epithet": "Master of the Jedi Council",
+          "bio": "One of the Order’s most feared duelists and a firm voice on the Council."
+        },
+        "sw_anakin": {
+          "epithet": "The Chosen One of the prophecy",
+          "bio": "A prodigy pilot taken from Tatooine; his power grows along with his fear of loss."
+        },
+        "sw_chirrut": {
+          "epithet": "Guardian of Jedha City",
+          "bio": "A blind monk who trusts the Force without wielding a saber."
+        },
+        "sw_vader": {
+          "epithet": "Dark Lord of the Sith",
+          "bio": "The Emperor’s enforcer; hunts the rebels across the galaxy."
+        },
+        "sw_palpatine": {
+          "epithet": "Senator, Chancellor, Emperor",
+          "bio": "Rises from the Senate to the throne while almost no one sees the whole game."
+        },
+        "sw_dooku": {
+          "epithet": "Leader of the Separatists",
+          "bio": "An aristocratic former Jedi who leads whole systems against the Republic.",
+          "name": "Count Dooku"
+        },
+        "sw_maul": {
+          "epithet": "Sith apprentice",
+          "bio": "A silent hunter sent to reveal the Sith to the world by the blade."
+        },
+        "sw_kylo": {
+          "epithet": "Master of the Knights of Ren",
+          "bio": "Heir to a dark legend, torn between two sides of his family."
+        },
+        "sw_tarkin": {
+          "epithet": "Commander of the Death Star",
+          "bio": "Believes fear of a single weapon will keep the galaxy in line.",
+          "name": "Grand Moff Tarkin"
+        },
+        "sw_snoke": {
+          "epithet": "Supreme Leader of the First Order",
+          "bio": "A holographic figure who shapes Kylo Ren from the shadows."
+        },
+        "sw_hux": {
+          "epithet": "First Order general",
+          "bio": "An ambitious bureaucrat commanding a base that wipes out whole systems."
+        },
+        "sw_leia": {
+          "epithet": "Princess, senator and general",
+          "bio": "Hides the Death Star plans and never stops leading the resistance."
+        },
+        "sw_padme": {
+          "epithet": "Queen and senator of Naboo",
+          "bio": "A queen at 14; defends democracy while the Senate crumbles."
+        },
+        "sw_finn": {
+          "epithet": "Stormtrooper deserter",
+          "bio": "Drops the armor on his first mission and picks his own side."
+        },
+        "sw_jyn": {
+          "epithet": "Leader of Rogue One",
+          "bio": "Daughter of the Death Star’s engineer, pulled back into the cause."
+        },
+        "sw_han": {
+          "epithet": "Captain of the Millennium Falcon",
+          "bio": "A smuggler who swears he is only in it for the money."
+        },
+        "sw_lando": {
+          "epithet": "Baron Administrator of Cloud City",
+          "bio": "A charming gambler who always has a way out, or a deal."
+        },
+        "sw_boba": {
+          "epithet": "Bounty hunter",
+          "bio": "Heir to his father’s armor; says little and always delivers the cargo."
+        },
+        "sw_poe": {
+          "epithet": "Best pilot in the Resistance",
+          "bio": "An impulsive pilot learning to lead instead of just fly."
+        },
+        "sw_chewbacca": {
+          "epithet": "Wookiee co-pilot",
+          "bio": "Loyal for centuries, a fine mechanic and the most dangerous hug in the galaxy."
+        },
+        "sw_r2d2": {
+          "epithet": "Astromech droid",
+          "bio": "Small, stubborn and always in the right place with the right plan."
+        },
+        "sw_c3po": {
+          "epithet": "Protocol droid",
+          "bio": "Fluent in millions of forms of communication and at least one of complaining."
+        },
+        "sw_k2so": {
+          "epithet": "Reprogrammed Imperial droid",
+          "bio": "A former Imperial droid with zero filter and plenty of loyalty."
+        }
+      }
+    }
+  }
+}

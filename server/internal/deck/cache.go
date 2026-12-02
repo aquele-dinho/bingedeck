@@ -15,10 +15,25 @@ type Cache struct {
 	TTL     time.Duration
 	// Now permite controlar o relógio nos testes.
 	Now func() time.Time
+	// Observe, se definido, recebe CacheHit, CacheMiss ou CacheError (métricas).
+	Observe func(event string)
 
 	mu       sync.Mutex
 	entries  map[string]cacheEntry
 	inflight map[string]*call
+}
+
+// Eventos passados a Cache.Observe.
+const (
+	CacheHit   = "hit"   // cópia recente ou leitura já em andamento
+	CacheMiss  = "miss"  // leitura da fonte
+	CacheError = "error" // a leitura da fonte falhou
+)
+
+func (c *Cache) observe(event string) {
+	if c.Observe != nil {
+		c.Observe(event)
+	}
 }
 
 type cacheEntry struct {
@@ -49,10 +64,12 @@ func (c *Cache) Get(ctx context.Context, guideID string) (*Loaded, error) {
 	}
 	if e, ok := c.entries[guideID]; ok && c.now().Sub(e.at) < c.TTL {
 		c.mu.Unlock()
+		c.observe(CacheHit)
 		return e.loaded, nil
 	}
 	if cl, ok := c.inflight[guideID]; ok {
 		c.mu.Unlock()
+		c.observe(CacheHit)
 		select {
 		case <-cl.done:
 			return cl.loaded, cl.err
@@ -63,12 +80,16 @@ func (c *Cache) Get(ctx context.Context, guideID string) (*Loaded, error) {
 	cl := &call{done: make(chan struct{})}
 	c.inflight[guideID] = cl
 	c.mu.Unlock()
+	c.observe(CacheMiss)
 
 	// A leitura não usa o ctx de quem chamou: se essa pessoa desistir, as
 	// outras que esperam pelo mesmo guia continuam sendo atendidas.
 	loadCtx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	cl.loaded, cl.err = Load(loadCtx, c.Source, guideID, c.Options)
 	cancel()
+	if cl.err != nil {
+		c.observe(CacheError)
+	}
 
 	c.mu.Lock()
 	delete(c.inflight, guideID)

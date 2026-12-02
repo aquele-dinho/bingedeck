@@ -30,6 +30,7 @@ server/                    Go: site, motor de regras, salas, WebSocket, convites
 docs/regras.md             regras do Super Trunfo implementadas pelo motor
 docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
 docs/analytics.md          analytics do site: decisão, o que mede, como ligar
+docs/observabilidade.md    métricas (/metrics, Prometheus) e revisão dos logs do servidor
 qrcodes/                   QR codes da página inicial e do guia
 ```
 

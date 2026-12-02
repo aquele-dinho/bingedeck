@@ -48,13 +48,16 @@ A resposta é `joined`:
 | `GET /healthz` | `{"ok":true,"rooms":N}` |
 | `GET /…` | Arquivos do site (pasta `site/`), sem listagem de diretório nem arquivos ocultos |
 
+`GET /metrics` (Prometheus) não fica nestas rotas públicas: é servido num endereço
+separado (`BINGEDECK_METRICS_ADDR`). Veja [observabilidade.md](observabilidade.md).
+
 ## Durante a partida
 
 | Mensagem do navegador | Efeito |
 |---|---|
 | `{"t":"choose","attr":"poder"}` | Quem tem a vez escolhe o atributo; a rodada é jogada |
 | `{"t":"rematch"}` | Pede revanche (quando todos os conectados pedem, nova partida) |
-| `{"t":"leave"}` | Sai: no saguão libera o lugar; na partida equivale a desconectar |
+| `{"t":"leave"}` | Sai: no saguão libera o lugar; na partida desconecta e deixa de contar como participante na hora (ainda pode voltar com `resume`) |
 
 A cada mudança, cada jogador recebe o **seu** `state`:
 
@@ -72,13 +75,58 @@ A cada mudança, cada jogador recebe o **seu** `state`:
 ```
 
 - **Fases:** `lobby` (esperando jogadores) → `playing` → `over` → (revanche) `playing`.
+- **Motivo do fim:** na fase `over`, o `state` traz `"reason"`:
+  - `finished` — a partida terminou pelas regras (um jogador ficou com todas as cartas,
+    limite de rodadas ou empate final);
+  - `forfeit` — só um jogador continuou participando e venceu por desistência (`winners` tem
+    só ele);
+  - `abandoned` — ninguém continuou participando; a partida termina sem vencedor (`winners`
+    vazio).
+
+  Fora da fase `over`, `reason` não aparece.
+- **Resumo da partida:** na fase `over`, o `state` também traz `"summary"`, igual para todos
+  os jogadores. O servidor calcula os números a partir das rodadas e os guarda só na memória
+  da sala (some na revanche ou quando a sala fecha):
+
+  ```json
+  "summary":{"end":"finished","rounds":42,"durationMs":512000,"winners":[0],"ties":3,"biggestPot":4,
+    "players":[{"seat":0,"cards":28,"roundsWon":25,"bestStreak":6,"favoriteAttr":"poder","favoriteTimes":11},
+               {"seat":1,"cards":0,"roundsWon":14,"bestStreak":3,"favoriteAttr":"estrategia","favoriteTimes":7}],
+    "mvp":{"card":"tc_galadriel","wins":7},
+    "superTrunfo":{"card":"tc_sauron","played":4,"wins":3,"losses":1}}
+  ```
+
+  - `end`: `finished` (alguém ficou com todas as cartas), `round-limit` (limite de 200 rodadas:
+    vence quem tem mais cartas), `forfeit` ou `abandoned` (como em `reason`).
+  - `winners`: quem recebe o troféu. Um assento; vários num empate; `[]` sem vencedor.
+  - `ties`: rodadas empatadas; `biggestPot`: maior monte de empate acumulado.
+  - `players[]`, um por assento: `cards` no fim, `roundsWon`, `bestStreak` (maior sequência de
+    rodadas vencidas) e `favoriteAttr` (o atributo que a pessoa mais escolheu, sem contar as
+    escolhas automáticas do servidor; no empate, o primeiro na ordem do baralho; ausente se
+    ela nunca escolheu).
+  - `mvp`: a carta que venceu mais rodadas (no empate, a que chegou primeiro a esse número);
+    ausente se nenhuma rodada teve vencedor.
+  - `superTrunfo`: rodadas em que o Super Trunfo foi à mesa (`played`), vitórias sem disputa
+    (`wins`) e derrotas para cartas com a letra da regra (`losses`); ausente se o baralho não
+    tem Super Trunfo.
+
+  O site guarda o último resumo na tela mesmo depois de receber `room_closed`.
 - **Cartas escondidas:** `topCard` é só a carta do topo de quem recebe. A ordem dos montes
   nunca é enviada. As cartas jogadas aparecem em `lastRound` depois da rodada.
 - **Resultado da rodada:** `outcome` é `attribute`, `super-trunfo`, `letter-beats` ou `tie`
   (veja `docs/regras.md`).
 - **Prazo:** se quem tem a vez não escolher até `deadlineMs`, o servidor sorteia um atributo
   (30 s; 10 s se a pessoa estiver desconectada).
-- **Fim da sala:** a sala fecha após 5 min sem ninguém conectado ou 30 min sem jogadas.
+- **Quem ainda participa:** um jogador com cartas deixa de participar quando envia `leave`,
+  quando fica desconectado por mais de 60 s (`BINGEDECK_GRACE`) ou quando, conectado, deixa
+  3 vezes seguidas o servidor escolher por ele (`BINGEDECK_AUTO_PICKS`). Voltar com `resume`
+  ou escolher um atributo faz a pessoa participar de novo.
+- **Fim antecipado:** com menos de 2 participantes, a partida vai para `over` na hora: com um,
+  ele vence (`forfeit`); com nenhum, sem vencedor (`abandoned`). Se o único que resta estiver
+  desconectado dentro da tolerância, o servidor espera: se ele voltar, vence; se não, a partida
+  é abandonada. A revanche continua possível se os jogadores voltarem.
+- **Fim da sala:** a sala fecha após 5 min sem ninguém conectado ou 30 min sem jogadas. Jogadas
+  automáticas do servidor não contam como jogadas.
 
 ## Erros
 

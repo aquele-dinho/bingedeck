@@ -125,8 +125,15 @@ func TestMaxRounds(t *testing.T) {
 	g := fixed(d, 0, []string{"a", "x"}, []string{"b", "y"})
 	g.maxRounds = 1
 	g.Choose(0, "forca")
-	if !g.Over() || !reflect.DeepEqual(g.Winners(), []int{0}) {
-		t.Fatalf("limite de rodadas: over=%v winners=%v", g.Over(), g.Winners())
+	if !g.Over() || !reflect.DeepEqual(g.Winners(), []int{0}) || !g.ReachedRoundLimit() {
+		t.Fatalf("limite de rodadas: over=%v winners=%v limite=%v", g.Over(), g.Winners(), g.ReachedRoundLimit())
+	}
+
+	// Fim normal (um jogador com todas as cartas) não é limite de rodadas.
+	g = fixed(d, 0, []string{"a"}, []string{"b"})
+	g.Choose(0, "forca")
+	if !g.Over() || g.ReachedRoundLimit() {
+		t.Fatalf("fim normal: over=%v limite=%v", g.Over(), g.ReachedRoundLimit())
 	}
 }
 
@@ -230,5 +237,31 @@ func TestDealIsBalanced(t *testing.T) {
 	g, _ := New(d, Options{Players: 3, Seed: 7})
 	if got := []int{g.Count(0), g.Count(1), g.Count(2)}; !reflect.DeepEqual(got, []int{10, 9, 9}) {
 		t.Fatalf("distribuição = %v", got)
+	}
+}
+
+func TestEndEarly(t *testing.T) {
+	d := miniDeck(c("a1", "1A", 10, 1), c("b1", "1B", 5, 1))
+	g := fixed(d, 0, []string{"a1"}, []string{"b1"})
+	g.End([]int{1, 7})
+	if !g.Over() || !reflect.DeepEqual(g.Winners(), []int{1}) {
+		t.Fatalf("over=%v winners=%v", g.Over(), g.Winners())
+	}
+	if _, err := g.Choose(0, "forca"); err != ErrGameOver {
+		t.Fatalf("jogada depois do fim: %v", err)
+	}
+	g.End(nil) // já terminou: não muda nada
+	if !reflect.DeepEqual(g.Winners(), []int{1}) {
+		t.Fatalf("vencedores mudaram: %v", g.Winners())
+	}
+	v, _ := g.View(1)
+	if !v.Over || v.YourTurn || v.TopCard != "" {
+		t.Fatalf("view depois do fim: %+v", v)
+	}
+
+	h := fixed(d, 0, []string{"a1"}, []string{"b1"})
+	h.End(nil)
+	if !h.Over() || len(h.Winners()) != 0 {
+		t.Fatalf("sem vencedor: over=%v winners=%v", h.Over(), h.Winners())
 	}
 }

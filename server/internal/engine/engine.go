@@ -73,6 +73,7 @@ type Game struct {
 	maxRounds int
 	over      bool
 	winners   []int
+	byLimit   bool // terminou pelo limite de rodadas
 	last      *RoundResult
 }
 
@@ -119,6 +120,10 @@ func (g *Game) Chooser() int { return g.chooser }
 // Winners devolve os vencedores: um assento, ou vários em caso de empate final,
 // ou nenhum se todos ficaram sem cartas.
 func (g *Game) Winners() []int { return append([]int(nil), g.winners...) }
+
+// ReachedRoundLimit diz se a partida terminou pelo limite de rodadas (vence
+// quem tem mais cartas), e não porque sobrou um só jogador com cartas.
+func (g *Game) ReachedRoundLimit() bool { return g.byLimit }
 
 // Count devolve quantas cartas o assento tem no monte.
 func (g *Game) Count(seat int) int { return len(g.piles[seat]) }
@@ -265,6 +270,22 @@ func (g *Game) Choose(seat int, attr string) (RoundResult, error) {
 	return res, nil
 }
 
+// End encerra a partida antes do fim pelas regras (por exemplo, quando os
+// outros jogadores abandonam). winners pode ser vazio: partida sem vencedor.
+// Não faz nada se a partida já terminou.
+func (g *Game) End(winners []int) {
+	if g.over {
+		return
+	}
+	g.over = true
+	g.winners = nil
+	for _, s := range winners {
+		if s >= 0 && s < len(g.piles) {
+			g.winners = append(g.winners, s)
+		}
+	}
+}
+
 func (g *Game) nextActive(from int) int {
 	n := len(g.piles)
 	for k := 1; k <= n; k++ {
@@ -296,7 +317,7 @@ func (g *Game) finishIfDone() {
 				g.winners = append(g.winners, s)
 			}
 		}
-		g.over = true
+		g.over, g.byLimit = true, true
 	}
 }
 

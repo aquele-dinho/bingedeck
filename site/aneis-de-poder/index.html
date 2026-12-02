@@ -261,6 +261,19 @@
     .game-status { margin-top: 10px; font-size: .8rem; }
     .game-status.err { color: var(--error); }
     .game-big { font-family: 'Cinzel', Georgia, serif; font-size: 1.25rem; font-weight: 700; margin: 6px 0; }
+    /* Resumo do fim de partida e troféu */
+    .trophy { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; color: #d4a12a; flex: none; }
+    .trophy-big { width: 3rem; height: 3rem; filter: drop-shadow(0 4px 10px rgba(212,161,42,.35)); }
+    .game-summary { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--card); text-align: left; width: 100%; }
+    .game-summary h4 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: .95rem; margin: 0 0 6px; }
+    .game-summary p { margin: 2px 0; }
+    .sum-players { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .sum-player { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: .8rem; }
+    .sum-player.winner { border-color: #d4a12a; box-shadow: 0 0 0 1px #d4a12a; }
+    .sum-player .head { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; }
+    .sum-player .head .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sum-player .head .cards { font-family: ui-monospace, Menlo, monospace; color: var(--primary); font-weight: 800; white-space: nowrap; }
+    .sum-facts { font-size: .8rem; display: flex; flex-direction: column; gap: 3px; }
 
     /* ===== Jogo no celular: tela cheia, placar e controles sempre visíveis ===== */
     html.game-sheet-open, html.game-sheet-open body { overflow: hidden; }
@@ -302,6 +315,8 @@
     .gs-attr .v { font: 800 1.15rem/1.2 ui-monospace, Menlo, monospace; color: var(--primary); }
     .gs-attr:active { transform: scale(.97); }
     .gs-result { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; }
+    .gs-card.gs-scroll { align-items: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .gs-card.gs-scroll .gs-card-fit { max-width: 440px; margin: 0 auto; }
     .gs-result-icon { font-size: 3rem; line-height: 1; }
     .gs-result .gs-big { font-size: 1.35rem; }
     .gs-rematch { font-size: 1rem; padding: 10px 28px; margin-top: 8px; }
@@ -960,6 +975,8 @@
         'game.over.lose': '{name} venceu a partida.',
         'game.over.draw': 'A partida terminou empatada.',
         'game.over.rounds': 'Partida encerrada em {n} rodadas.',
+        'game.over.forfeit': 'Os outros jogadores saíram ou pararam de jogar: vitória por desistência.',
+        'game.over.abandoned': 'Partida abandonada: ninguém continuou jogando.',
         'game.rematch': 'Revanche',
         'game.rematchWaiting': 'Revanche: {n}/{total} prontos',
         'game.leave': 'Sair da sala',
@@ -981,6 +998,26 @@
         'game.leaveConfirm': 'Sair da partida? Seu lugar fica vazio e o servidor joga por você.',
         'game.pickHint': 'Toque num atributo:',
         'game.deckMismatch': 'O servidor está com outra versão do baralho. Recarregue a página para ver as cartas certas.',
+        'game.sum.title': 'Resumo da partida',
+        'game.sum.trophy': 'Troféu',
+        'game.sum.end.finished': 'Fim pelas regras: um jogador ficou com todas as cartas.',
+        'game.sum.end.round-limit': 'Fim pelo limite de rodadas: vence quem tem mais cartas.',
+        'game.sum.rounds': 'Rodadas: {n} · duração: {time}',
+        'game.sum.minSec': '{m} min {s} s',
+        'game.sum.sec': '{s} s',
+        'game.sum.ties': 'Empates: {n} · maior monte de empate: {pot}',
+        'game.sum.noTies': 'Nenhuma rodada empatada.',
+        'game.sum.cards': 'Cartas: {n}',
+        'game.sum.player': 'Rodadas vencidas: {won} · melhor sequência: {streak}',
+        'game.sum.fav': 'Atributo favorito: {attr} ({n}×)',
+        'game.sum.mvp': 'Carta MVP: {card} · venceu {n}×',
+        'game.sum.super': 'Super Trunfo ({card}): na mesa {played}× · venceu {wins}× · perdeu {losses}× para cartas {letter}',
+        'game.sum.superAbsent': 'Super Trunfo ({card}): não chegou à mesa.',
+        'game.sum.share': 'Compartilhar resultado',
+        'game.sum.shareWin': '{names} venceu o Super Trunfo de Os Anéis de Poder em {n} rodadas!',
+        'game.sum.shareDraw': 'Empate entre {names} no Super Trunfo de Os Anéis de Poder, em {n} rodadas!',
+        'game.sum.shareNone': 'Partida de Super Trunfo de Os Anéis de Poder: {n} rodadas, sem vencedor.',
+        'game.sum.closed': 'A sala foi encerrada. Este é o resumo da última partida.',
         'faction.Elfos': 'Elfos',
         'faction.Anões': 'Anões',
         'faction.Númenor & Homens': 'Númenor & Homens',
@@ -1164,6 +1201,8 @@
         'game.over.lose': '{name} won the game.',
         'game.over.draw': 'The game ended in a draw.',
         'game.over.rounds': 'Game over after {n} rounds.',
+        'game.over.forfeit': 'The other players left or stopped playing: win by forfeit.',
+        'game.over.abandoned': 'Game abandoned: nobody kept playing.',
         'game.rematch': 'Rematch',
         'game.rematchWaiting': 'Rematch: {n}/{total} ready',
         'game.leave': 'Leave room',
@@ -1185,6 +1224,26 @@
         'game.leaveConfirm': 'Leave the game? Your seat stays empty and the server plays for you.',
         'game.pickHint': 'Tap an attribute:',
         'game.deckMismatch': 'The server has a different version of the deck. Reload the page to see the right cards.',
+        'game.sum.title': 'Game summary',
+        'game.sum.trophy': 'Trophy',
+        'game.sum.end.finished': 'Ended by the rules: one player took every card.',
+        'game.sum.end.round-limit': 'Ended by the round limit: the player with the most cards wins.',
+        'game.sum.rounds': 'Rounds: {n} · time: {time}',
+        'game.sum.minSec': '{m} min {s} s',
+        'game.sum.sec': '{s} s',
+        'game.sum.ties': 'Ties: {n} · biggest tie pile: {pot}',
+        'game.sum.noTies': 'No tied rounds.',
+        'game.sum.cards': 'Cards: {n}',
+        'game.sum.player': 'Rounds won: {won} · best streak: {streak}',
+        'game.sum.fav': 'Favourite attribute: {attr} ({n}×)',
+        'game.sum.mvp': 'MVP card: {card} · won {n}×',
+        'game.sum.super': 'Super Trump ({card}): played {played}× · won {wins}× · lost {losses}× to {letter} cards',
+        'game.sum.superAbsent': 'Super Trump ({card}): never reached the table.',
+        'game.sum.share': 'Share result',
+        'game.sum.shareWin': '{names} won The Rings of Power Top Trumps in {n} rounds!',
+        'game.sum.shareDraw': 'Draw between {names} in The Rings of Power Top Trumps, after {n} rounds!',
+        'game.sum.shareNone': 'The Rings of Power Top Trumps: {n} rounds, no winner.',
+        'game.sum.closed': 'The room was closed. This is the summary of the last game.',
         'faction.Elfos': 'Elves',
         'faction.Anões': 'Dwarves',
         'faction.Númenor & Homens': 'Númenor & Men',
@@ -3095,6 +3154,15 @@
             if (game.autoResume && fatal) { // voltar a uma sala antiga que já acabou: silencioso
               resetGame(); return;
             }
+            const st = game.state;
+            if (fatal && ['room_closed', 'not_found'].includes(m.code) && st && st.room.phase === 'over' && st.summary) {
+              // Sala encerrada depois do fim: o resumo da última partida fica na tela.
+              game.closed = true; game.client = null; game.error = null;
+              game.state = { ...st, rematch: [], room: { ...st.room, seats: st.room.seats.map(x => ({ ...x, connected: false })) } };
+              clearInviteHash();
+              renderGame();
+              return;
+            }
             game.error = m.code;
             if (fatal) { game.joined = null; game.state = null; game.client = null; clearInviteHash(); }
             renderGame();
@@ -3107,7 +3175,7 @@
 
     function resetGame() {
       if (game.client) game.client.close();
-      Object.assign(game, { client: null, joined: null, state: null, status: 'idle', error: null, invite: null, autoResume: false, sheetHidden: false });
+      Object.assign(game, { client: null, joined: null, state: null, status: 'idle', error: null, invite: null, autoResume: false, sheetHidden: false, closed: false });
       clearInviteHash();
       renderGame();
     }
@@ -3239,6 +3307,77 @@
       return s === key ? t('game.err.generic', { code: gEsc(code) }) : s;
     }
 
+    // ----- Fim de partida: troféu e resumo (state.summary, docs/protocolo.md) -----
+    function trophySvg(cls = '') {
+      return `<svg class="trophy ${cls}" viewBox="0 0 24 24" role="img" aria-label="${t('game.sum.trophy')}"><path fill="currentColor"
+        d="M7 2h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 14.9V18h3a1 1 0 0 1 1 1v3H7v-3a1 1 0 0 1 1-1h3v-3.1A5 5 0 0 1 7.6 12 5 5 0 0 1 3 7V4h4V2zm0 4H5v1a3 3 0 0 0 2 2.8V6zm10 0v3.8A3 3 0 0 0 19 7V6h-2z"/></svg>`;
+    }
+    // Quem recebe o troféu: o resumo manda; sem ele, os vencedores da partida.
+    function gameWinners(st) {
+      if (!st || st.room.phase !== 'over') return [];
+      return (st.summary && st.summary.winners) || (st.game && st.game.winners) || [];
+    }
+    function fmtDuration(ms) {
+      const total = Math.max(0, Math.round((ms || 0) / 1000));
+      const m = Math.floor(total / 60), sec = total % 60;
+      return m ? t('game.sum.minSec', { m, s: sec }) : t('game.sum.sec', { s: sec });
+    }
+    function cardLabel(id) {
+      const c = cardById(id);
+      return c ? `${gEsc(c.code)} · ${gEsc(c.name)}` : gEsc(id);
+    }
+    function renderSummary(st, you) {
+      const sum = st.summary;
+      if (!sum) return '';
+      const w = sum.winners || [];
+      const endLine = t(`game.sum.end.${sum.end}`);
+      const players = sum.players.filter(p => st.room.seats[p.seat] && st.room.seats[p.seat].taken).map(p => {
+        const win = w.includes(p.seat);
+        return `<li class="sum-player ${win ? 'winner' : ''}">
+          <div class="head">${win ? trophySvg() : ''}<span class="name">${gEsc(seatName(p.seat))}${p.seat === you ? ` (${t('game.you')})` : ''}</span>
+            <span class="cards">${t('game.sum.cards', { n: p.cards })}</span></div>
+          <div class="game-muted">${t('game.sum.player', { won: p.roundsWon, streak: p.bestStreak })}</div>
+          ${p.favoriteAttr ? `<div class="game-muted">${t('game.sum.fav', { attr: gEsc(attrLabel(p.favoriteAttr)), n: p.favoriteTimes })}</div>` : ''}
+        </li>`;
+      }).join('');
+      const sup = sum.superTrunfo;
+      const supLine = !sup ? ''
+        : sup.played ? t('game.sum.super', { card: cardLabel(sup.card), played: sup.played, wins: sup.wins, losses: sup.losses, letter: gEsc(SUPER_LETTER || 'A') })
+        : t('game.sum.superAbsent', { card: cardLabel(sup.card) });
+      return `<section class="game-summary" aria-labelledby="game-sum-title">
+        <h4 id="game-sum-title">${t('game.sum.title')}</h4>
+        ${endLine !== `game.sum.end.${sum.end}` ? `<p class="game-muted">${endLine}</p>` : ''}
+        <p class="game-muted">${t('game.sum.rounds', { n: sum.rounds, time: fmtDuration(sum.durationMs) })}</p>
+        <ul class="sum-players">${players}</ul>
+        <div class="sum-facts">
+          ${sum.mvp ? `<p>${t('game.sum.mvp', { card: cardLabel(sum.mvp.card), n: sum.mvp.wins })}</p>` : ''}
+          ${supLine ? `<p>${supLine}</p>` : ''}
+          <p class="game-muted">${sum.ties ? t('game.sum.ties', { n: sum.ties, pot: sum.biggestPot }) : t('game.sum.noTies')}</p>
+        </div>
+      </section>`;
+    }
+    function shareResultText() {
+      const st = game.state;
+      const sum = st && st.summary;
+      if (!sum) return '';
+      const names = (sum.winners || []).map(seatName).join(', ');
+      const key = !sum.winners.length ? 'game.sum.shareNone' : sum.winners.length === 1 ? 'game.sum.shareWin' : 'game.sum.shareDraw';
+      return t(key, { names, n: sum.rounds });
+    }
+    function gameShareResult() {
+      if (!navigator.share) return;
+      navigator.share({ title: document.title, text: shareResultText(), url: `${location.origin}${location.pathname}` }).catch(() => {});
+    }
+    // Botões do fim de partida: revanche (sala aberta) ou fechar (sala encerrada), e compartilhar.
+    function overButtons(st, you, btnClass) {
+      const share = navigator.share && st.summary
+        ? `<button type="button" class="${btnClass}" data-k="share" onclick="gameShareResult()">${t('game.sum.share')}</button>` : '';
+      if (game.closed) {
+        return `<button type="button" class="${btnClass} primary" data-k="close" onclick="gameLeave()">${t('game.close')}</button>${share}`;
+      }
+      return `<button type="button" class="${btnClass} primary" data-k="rematch" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>${share}`;
+    }
+
     // ----- Celular: partida em tela cheia, com placar e controles fixos -----
     const PHONE_MQ = window.matchMedia('(max-width: 767px)');
     function isPhoneLayout() { return PHONE_MQ.matches; }
@@ -3313,11 +3452,12 @@
       const wasHidden = el.hidden;
       const focusKey = el.contains(document.activeElement) && document.activeElement.dataset ? document.activeElement.dataset.k : null;
 
+      const trophies = gameWinners(st);
       const seats = r.seats.map((s, i) => {
         if (!s.taken) return '';
         const cls = ['gs-seat', i === you ? 'is-you' : '', !s.connected ? 'off' : '',
           r.phase === 'playing' && g.chooser === i ? 'is-turn' : ''].join(' ');
-        return `<span class="${cls}">${gEsc(s.name)}${i === you ? ` (${t('game.you')})` : ''} <span class="n">${g.counts[i]}</span></span>`;
+        return `<span class="${cls}">${trophies.includes(i) ? trophySvg() : ''}${gEsc(s.name)}${i === you ? ` (${t('game.you')})` : ''} <span class="n">${g.counts[i]}</span></span>`;
       }).join('') + (g.pot ? `<span class="gs-seat">${t('game.pot', { n: g.pot })}</span>` : '');
 
       let turn = ''; // no fim da partida, o resultado aparece no centro da tela
@@ -3338,15 +3478,22 @@
         // Fim de partida: o resultado e a revanche ocupam o centro da tela.
         const w = g.winners || [];
         const won = w.length === 1 && w[0] === you;
-        const msg = w.length !== 1 ? t('game.over.draw') : won ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
+        const abandoned = st.reason === 'abandoned';
+        const msg = abandoned ? t('game.over.abandoned')
+          : w.length !== 1 ? t('game.over.draw') : won ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
         const ready = (st.rematch || []).length;
         const connected = r.seats.filter(s => s.taken && s.connected).length;
+        const icon = abandoned || !w.length ? '<span aria-hidden="true">🚪</span>'
+          : w.includes(you) ? trophySvg('trophy-big') : w.length !== 1 ? '<span aria-hidden="true">🤝</span>' : '<span aria-hidden="true">⚔️</span>';
         resultHtml = `<div class="gs-result">
-          <div class="gs-result-icon" aria-hidden="true">${won ? '🏆' : w.length !== 1 ? '🤝' : '⚔️'}</div>
-          <p class="gs-big">${msg}</p>
-          <p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>
-          <button type="button" class="gs-btn primary gs-rematch" data-k="rematch" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>
-          <p class="game-muted">${ready ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</p>
+          <div class="gs-result-icon">${icon}</div>
+          <p class="gs-big" role="status">${msg}</p>
+          ${st.reason === 'forfeit' ? `<p class="game-muted">${t('game.over.forfeit')}</p>` : ''}
+          ${game.closed ? `<p class="game-muted">${t('game.sum.closed')}</p>` : ''}
+          ${st.summary ? '' : `<p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>`}
+          <div class="game-row" style="justify-content:center;align-items:center">${overButtons(st, you, 'gs-btn gs-rematch')}</div>
+          <p class="game-muted">${ready && !game.closed ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</p>
+          ${renderSummary(st, you)}
         </div>`;
       } else if (g.yourTurn && top) {
         actions = `<div class="gs-attrs" style="--n:${TRUMP_ATTRS.length}" role="group" aria-label="${t('game.pickHint')}">
@@ -3371,7 +3518,7 @@
           <div class="gs-seats">${seats}</div>
           ${turn}
         </header>
-        <div class="gs-card"><div class="gs-card-fit">${cardHtml}</div></div>
+        <div class="gs-card ${resultHtml ? 'gs-scroll' : ''}"><div class="gs-card-fit">${cardHtml}</div></div>
         ${last || actions || status ? `<footer class="gs-bottom">${last}${actions}${status}</footer>` : ''}`;
       el.hidden = false;
       document.documentElement.classList.add('game-sheet-open');
@@ -3435,11 +3582,12 @@
       const r = st.room;
       const you = st.you;
       const counts = g ? g.counts : [];
+      const trophies = gameWinners(st);
       const seats = r.seats.map((s, i) => {
         const cls = ['game-seat', s.taken ? '' : 'empty', s.taken && !s.connected ? 'off' : '', i === you ? 'is-you' : '',
           g && !g.over && g.chooser === i && r.phase === 'playing' ? 'is-turn' : ''].join(' ');
         if (!s.taken) return `<span class="${cls}">${t('game.emptySeat')}</span>`;
-        return `<span class="${cls}"><span class="dot" aria-hidden="true"></span>${gEsc(s.name)}${i === you ? ` (${t('game.you')})` : ''}
+        return `<span class="${cls}"><span class="dot" aria-hidden="true"></span>${trophies.includes(i) ? trophySvg() : ''}${gEsc(s.name)}${i === you ? ` (${t('game.you')})` : ''}
           ${g ? `<span class="count">${t('game.cards', { n: counts[i] })}</span>` : ''}</span>`;
       }).join('');
       const mismatch = GUIDE_MANIFEST && game.joined.deck && game.joined.deck.sha256 !== GUIDE_MANIFEST.files.deck.sha256
@@ -3474,16 +3622,18 @@
       let turnHtml;
       if (r.phase === 'over') {
         const w = g.winners || [];
-        const msg = w.length === 0 ? t('game.over.draw')
-          : w.length > 1 ? t('game.over.draw')
+        const msg = st.reason === 'abandoned' ? t('game.over.abandoned')
+          : w.length !== 1 ? t('game.over.draw')
           : w[0] === you ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
         const ready = (st.rematch || []).length;
         const connected = r.seats.filter(s => s.taken && s.connected).length;
         turnHtml = `<p class="game-big" role="status">${msg}</p>
+          ${st.reason === 'forfeit' ? `<p class="game-muted">${t('game.over.forfeit')}</p>` : ''}
+          ${game.closed ? `<p class="game-muted">${t('game.sum.closed')}</p>` : ''}
           <p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>
-          <div class="game-row" style="margin-top:10px">
-            <button type="button" class="game-btn primary" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>
-            <span class="game-muted">${ready ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</span>
+          <div class="game-row" style="margin-top:10px;align-items:center">
+            ${overButtons(st, you, 'game-btn')}
+            <span class="game-muted">${ready && !game.closed ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</span>
           </div>`;
       } else {
         turnHtml = `<p class="game-turn ${g.yourTurn ? 'mine' : ''}" role="status">${g.yourTurn ? t('game.yourTurn') : t('game.theirTurn', { name: gEsc(seatName(g.chooser)) })}</p>
@@ -3506,7 +3656,7 @@
           }).join('')}</div></div>`;
       }
 
-      const cardHtml = top
+      const cardHtml = r.phase === 'over' && st.summary ? renderSummary(st, you) : top
         ? `<div class="game-muted" style="margin-bottom:6px">${t('game.yourCard')}</div>
            ${renderMtgCard(top, { activeStatKey: lr ? lr.attribute : null, topStatVal: -1,
               extraClass: `game-card ${g.yourTurn ? 'choosing' : ''}`, statAction: 'gameChoose', statsDisabled: !g.yourTurn })}`
@@ -3558,6 +3708,7 @@
     }
 
     let GUIDE_MANIFEST = null; // guardado para conferir a versão do baralho no jogo online
+    let SUPER_LETTER = null;   // letra que vence o Super Trunfo (resumo do fim de partida)
 
     async function loadGuideData() {
       const manifest = await fetchJSON('manifest.json');
@@ -3579,7 +3730,9 @@
       CHARACTER_ROUTES = guide.routes;
 
       // Baralho
-      const superIds = new Set(deck.rules.special.filter(r => r.type === 'super-trunfo').map(r => r.card));
+      const superRules = deck.rules.special.filter(r => r.type === 'super-trunfo');
+      const superIds = new Set(superRules.map(r => r.card));
+      SUPER_LETTER = superRules.length ? superRules[0].losesToLetter : null;
       TRUMP_ATTRS = deck.attributes.map(a => ({ key: a.key, label: a.label }));
       STAT_SHORT = Object.fromEntries(deck.attributes.map(a => [a.key, a.short]));
       FACTION_FRAMES = deck.factions;

@@ -48,12 +48,16 @@ type Config struct {
 	// PublicURL é o endereço público deste servidor (conteúdo do QR code).
 	// Vazio: deduzido da requisição.
 	PublicURL string
+	// Metrics, se definido, recebe as contagens do servidor (veja NewMetrics).
+	// O endpoint /metrics não fica nesta rota pública: veja metrics.Handler.
+	Metrics *Metrics
 }
 
 type Server struct {
 	cfg   Config
 	rooms *room.Manager
 	log   *slog.Logger
+	m     *Metrics
 
 	mu        sync.Mutex
 	perIP     map[string]int
@@ -84,7 +88,7 @@ func New(cfg Config, rooms *room.Manager, log *slog.Logger) *Server {
 	if !strings.HasSuffix(cfg.SiteURL, "/") {
 		cfg.SiteURL += "/"
 	}
-	return &Server{cfg: cfg, rooms: rooms, log: log, perIP: map[string]int{},
+	return &Server{cfg: cfg, rooms: rooms, log: log, m: cfg.Metrics, perIP: map[string]int{},
 		creates: map[string]*bucket{}, codeFails: map[string]*bucket{}}
 }
 
@@ -198,12 +202,14 @@ func (s *Server) codeLimiter(ip string) *bucket {
 func (s *Server) findByCode(ip, raw string) (*room.Room, error) {
 	lim := s.codeLimiter(ip)
 	if !lim.has() {
+		s.m.limited(limitCode)
 		return nil, &room.CodedError{Code: room.ErrRateLimited, Msg: "muitas tentativas com códigos inválidos; espere alguns minutos"}
 	}
 	code := room.NormalizeCode(raw)
 	rm, ok := s.rooms.ByCode(code)
 	if code == "" || !ok {
 		lim.take()
+		s.m.codeFailure()
 		return nil, &room.CodedError{Code: room.ErrNotFound, Msg: "convite não encontrado"}
 	}
 	return rm, nil
@@ -220,6 +226,7 @@ const (
 func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	ip := s.clientIP(r)
 	if !s.acquireIP(ip) {
+		s.m.limited(limitConns)
 		http.Error(w, "conexões demais", http.StatusTooManyRequests)
 		return
 	}
@@ -227,16 +234,18 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{OriginPatterns: s.cfg.AllowedOrigins})
 	if err != nil {
-		s.log.Info("websocket recusado", "origin", r.Header.Get("Origin"), "erro", err)
+		s.log.Info("websocket recusado", "origin", truncate(r.Header.Get("Origin"), 100), "erro", err)
 		return
 	}
 	conn.SetReadLimit(readLimit)
 	s.wg.Add(1)
 	defer s.wg.Done()
+	s.m.wsOpened()
+	defer s.m.wsClosed()
 
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
-	c := &client{conn: conn, send: make(chan any, sendQueueSize), cancel: cancel, log: s.log,
+	c := &client{conn: conn, send: make(chan any, sendQueueSize), cancel: cancel, log: s.log, m: s.m,
 		quit: make(chan struct{}), done: make(chan struct{})}
 	go c.writeLoop(ctx)
 	s.serveClient(ctx, c, ip)
@@ -256,6 +265,7 @@ type client struct {
 	send   chan any
 	cancel context.CancelFunc
 	log    *slog.Logger
+	m      *Metrics
 	once   sync.Once
 	closed bool
 	mu     sync.Mutex
@@ -269,10 +279,14 @@ func (c *client) Send(msg any) {
 	if c.closed {
 		return
 	}
+	if e, ok := msg.(room.Error); ok {
+		c.m.protocolError(e.Code)
+	}
 	select {
 	case c.send <- msg:
 	default:
 		// Cliente lento demais: encerra em vez de travar a sala.
+		c.m.sendDrop()
 		c.closed = true
 		go c.conn.Close(websocket.StatusPolicyViolation, "lento demais")
 		c.cancel()
@@ -375,6 +389,7 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 		}
 		return
 	}
+	s.m.message(hello.T)
 	if hello.V != room.ProtocolVersion {
 		c.Send(room.NewError(room.ErrUnsupportedVer, "versão do protocolo não suportada; recarregue a página"))
 		return
@@ -385,6 +400,7 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 	switch hello.T {
 	case room.MsgCreate:
 		if !s.allowCreate(ip) {
+			s.m.limited(limitCreate)
 			c.Send(room.NewError(room.ErrRateLimited, "muitas salas criadas; espere um pouco"))
 			return
 		}
@@ -403,6 +419,7 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 				j, err = rm.JoinByCode(hello.Name, c)
 				if room.CodeOf(err) == room.ErrNotFound {
 					s.codeLimiter(ip).take() // partida já começou: conta como tentativa errada
+					s.m.codeFailure()
 				}
 			}
 		} else {
@@ -436,11 +453,13 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 				c.Send(room.NewError(room.ErrBadRequest, "mensagem inválida"))
 				continue
 			}
-			s.log.Debug("conexão encerrada", "room", rm.ID, "assento", seat, "erro", err)
+			s.log.Debug("conexão encerrada", "room", rm.ID, "guide", rm.Guide, "assento", seat, "erro", err)
 			return
 		}
-		s.log.Debug("mensagem", "room", rm.ID, "assento", seat, "t", m.T)
+		s.log.Debug("mensagem", "room", rm.ID, "guide", rm.Guide, "assento", seat, "t", m.T)
+		s.m.message(m.T)
 		if !limiter.take() {
+			s.m.limited(limitMessages)
 			strikes++
 			c.Send(room.NewError(room.ErrRateLimited, "devagar"))
 			if strikes > 20 {
@@ -455,7 +474,10 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 		}
 		switch m.T {
 		case room.MsgChoose:
-			err = rm.Choose(seat, m.Attr)
+			start := time.Now()
+			if err = rm.Choose(seat, m.Attr); err == nil {
+				s.m.round(time.Since(start))
+			}
 		case room.MsgRematch:
 			err = rm.Rematch(seat)
 		case room.MsgLeave:
