@@ -955,6 +955,8 @@
         'game.over.lose': '{name} venceu a partida.',
         'game.over.draw': 'A partida terminou empatada.',
         'game.over.rounds': 'Partida encerrada em {n} rodadas.',
+        'game.over.forfeit': 'Os outros jogadores saíram ou pararam de jogar: vitória por desistência.',
+        'game.over.abandoned': 'Partida abandonada: ninguém continuou jogando.',
         'game.rematch': 'Revanche',
         'game.rematchWaiting': 'Revanche: {n}/{total} prontos',
         'game.leave': 'Sair da sala',
@@ -1159,6 +1161,8 @@
         'game.over.lose': '{name} won the game.',
         'game.over.draw': 'The game ended in a draw.',
         'game.over.rounds': 'Game over after {n} rounds.',
+        'game.over.forfeit': 'The other players left or stopped playing: win by forfeit.',
+        'game.over.abandoned': 'Game abandoned: nobody kept playing.',
         'game.rematch': 'Rematch',
         'game.rematchWaiting': 'Rematch: {n}/{total} ready',
         'game.leave': 'Leave room',
@@ -3333,12 +3337,15 @@
         // Fim de partida: o resultado e a revanche ocupam o centro da tela.
         const w = g.winners || [];
         const won = w.length === 1 && w[0] === you;
-        const msg = w.length !== 1 ? t('game.over.draw') : won ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
+        const abandoned = st.reason === 'abandoned';
+        const msg = abandoned ? t('game.over.abandoned')
+          : w.length !== 1 ? t('game.over.draw') : won ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
         const ready = (st.rematch || []).length;
         const connected = r.seats.filter(s => s.taken && s.connected).length;
         resultHtml = `<div class="gs-result">
-          <div class="gs-result-icon" aria-hidden="true">${won ? '🏆' : w.length !== 1 ? '🤝' : '⚔️'}</div>
+          <div class="gs-result-icon" aria-hidden="true">${abandoned ? '🚪' : won ? '🏆' : w.length !== 1 ? '🤝' : '⚔️'}</div>
           <p class="gs-big">${msg}</p>
+          ${st.reason === 'forfeit' ? `<p class="game-muted">${t('game.over.forfeit')}</p>` : ''}
           <p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>
           <button type="button" class="gs-btn primary gs-rematch" data-k="rematch" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>
           <p class="game-muted">${ready ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</p>
@@ -3469,12 +3476,13 @@
       let turnHtml;
       if (r.phase === 'over') {
         const w = g.winners || [];
-        const msg = w.length === 0 ? t('game.over.draw')
-          : w.length > 1 ? t('game.over.draw')
+        const msg = st.reason === 'abandoned' ? t('game.over.abandoned')
+          : w.length !== 1 ? t('game.over.draw')
           : w[0] === you ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
         const ready = (st.rematch || []).length;
         const connected = r.seats.filter(s => s.taken && s.connected).length;
         turnHtml = `<p class="game-big" role="status">${msg}</p>
+          ${st.reason === 'forfeit' ? `<p class="game-muted">${t('game.over.forfeit')}</p>` : ''}
           <p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>
           <div class="game-row" style="margin-top:10px">
             <button type="button" class="game-btn primary" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>

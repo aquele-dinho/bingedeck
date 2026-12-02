@@ -54,7 +54,7 @@ A resposta é `joined`:
 |---|---|
 | `{"t":"choose","attr":"poder"}` | Quem tem a vez escolhe o atributo; a rodada é jogada |
 | `{"t":"rematch"}` | Pede revanche (quando todos os conectados pedem, nova partida) |
-| `{"t":"leave"}` | Sai: no saguão libera o lugar; na partida equivale a desconectar |
+| `{"t":"leave"}` | Sai: no saguão libera o lugar; na partida desconecta e deixa de contar como participante na hora (ainda pode voltar com `resume`) |
 
 A cada mudança, cada jogador recebe o **seu** `state`:
 
@@ -72,13 +72,31 @@ A cada mudança, cada jogador recebe o **seu** `state`:
 ```
 
 - **Fases:** `lobby` (esperando jogadores) → `playing` → `over` → (revanche) `playing`.
+- **Motivo do fim:** na fase `over`, o `state` traz `"reason"`:
+  - `finished` — a partida terminou pelas regras (um jogador ficou com todas as cartas,
+    limite de rodadas ou empate final);
+  - `forfeit` — só um jogador continuou participando e venceu por desistência (`winners` tem
+    só ele);
+  - `abandoned` — ninguém continuou participando; a partida termina sem vencedor (`winners`
+    vazio).
+
+  Fora da fase `over`, `reason` não aparece.
 - **Cartas escondidas:** `topCard` é só a carta do topo de quem recebe. A ordem dos montes
   nunca é enviada. As cartas jogadas aparecem em `lastRound` depois da rodada.
 - **Resultado da rodada:** `outcome` é `attribute`, `super-trunfo`, `letter-beats` ou `tie`
   (veja `docs/regras.md`).
 - **Prazo:** se quem tem a vez não escolher até `deadlineMs`, o servidor sorteia um atributo
   (30 s; 10 s se a pessoa estiver desconectada).
-- **Fim da sala:** a sala fecha após 5 min sem ninguém conectado ou 30 min sem jogadas.
+- **Quem ainda participa:** um jogador com cartas deixa de participar quando envia `leave`,
+  quando fica desconectado por mais de 60 s (`BINGEDECK_GRACE`) ou quando, conectado, deixa
+  3 vezes seguidas o servidor escolher por ele (`BINGEDECK_AUTO_PICKS`). Voltar com `resume`
+  ou escolher um atributo faz a pessoa participar de novo.
+- **Fim antecipado:** com menos de 2 participantes, a partida vai para `over` na hora: com um,
+  ele vence (`forfeit`); com nenhum, sem vencedor (`abandoned`). Se o único que resta estiver
+  desconectado dentro da tolerância, o servidor espera: se ele voltar, vence; se não, a partida
+  é abandonada. A revanche continua possível se os jogadores voltarem.
+- **Fim da sala:** a sala fecha após 5 min sem ninguém conectado ou 30 min sem jogadas. Jogadas
+  automáticas do servidor não contam como jogadas.
 
 ## Erros
 
