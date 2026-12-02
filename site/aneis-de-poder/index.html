@@ -261,6 +261,55 @@
     .game-status { margin-top: 10px; font-size: .8rem; }
     .game-status.err { color: var(--error); }
     .game-big { font-family: 'Cinzel', Georgia, serif; font-size: 1.25rem; font-weight: 700; margin: 6px 0; }
+
+    /* ===== Jogo no celular: tela cheia, placar e controles sempre visíveis ===== */
+    html.game-sheet-open, html.game-sheet-open body { overflow: hidden; }
+    .game-sheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+      height: 100vh; height: 100dvh; background: var(--background); color: var(--foreground);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    .game-sheet:focus { outline: none; }
+    .gs-top { flex: none; padding: 8px 12px 6px; border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--primary) 7%, var(--background)); }
+    .gs-row { display: flex; align-items: center; gap: 8px; }
+    .gs-row h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: .95rem; margin: 0; flex: 1; min-width: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gs-btn { padding: 5px 10px; border-radius: 8px; font-size: .8rem; font-weight: 600; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; }
+    .gs-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .gs-btn[disabled] { opacity: .5; }
+    .gs-seats { display: flex; gap: 6px; overflow-x: auto; margin-top: 6px; padding-bottom: 2px; scrollbar-width: none; }
+    .gs-seats::-webkit-scrollbar { display: none; }
+    .gs-seat { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px;
+      font-size: .75rem; border: 1px solid var(--border); background: var(--card); }
+    .gs-seat .n { font-family: ui-monospace, Menlo, monospace; font-weight: 800; color: var(--primary); }
+    .gs-seat.is-turn { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .gs-seat.is-you { font-weight: 700; }
+    .gs-seat.off { opacity: .55; }
+    .gs-turn { margin: 6px 0 0; font-size: .85rem; font-weight: 700; }
+    .gs-turn.mine { color: var(--primary); }
+    .gs-card { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px 12px; }
+    .gs-card-fit { width: 100%; max-width: 380px; }
+    .gs-card-fit .mtg-card:hover { transform: none; }
+    .gs-bottom { flex: none; padding: 8px 12px 10px; border-top: 1px solid var(--border); background: var(--card); }
+    .gs-last { font-size: .75rem; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden; }
+    .gs-last strong { color: var(--foreground); }
+    .gs-attrs { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .gs-attr { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 4px 2px;
+      border-radius: 10px; border: 1px solid var(--primary); background: color-mix(in srgb, var(--primary) 14%, var(--background));
+      color: var(--foreground); cursor: pointer; }
+    .gs-attr .l { font: 700 .62rem/1.1 'Cinzel', Georgia, serif; text-transform: uppercase; letter-spacing: .02em; }
+    .gs-attr .v { font: 800 1.15rem/1.2 ui-monospace, Menlo, monospace; color: var(--primary); }
+    .gs-attr:active { transform: scale(.97); }
+    .gs-result { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; }
+    .gs-result-icon { font-size: 3rem; line-height: 1; }
+    .gs-result .gs-big { font-size: 1.35rem; }
+    .gs-rematch { font-size: 1rem; padding: 10px 28px; margin-top: 8px; }
+    .gs-big { font-family: 'Cinzel', Georgia, serif; font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .gs-pill { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 55;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: .9rem; border: 0; cursor: pointer;
+      background: var(--primary); color: var(--primary-foreground); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    @media (prefers-reduced-motion: reduce) { .gs-attr:active { transform: none; } }
   </style>
   <!-- Tailwind CSS v3.4.17 pré-compilado (substitui o CDN cdn.tailwindcss.com).
        Se usar classes Tailwind novas, gere de novo com:
@@ -920,6 +969,12 @@
         'game.err.not_your_turn': 'Não é a sua vez.',
         'game.err.connect': 'Não foi possível conectar ao servidor do jogo.',
         'game.err.generic': 'Algo deu errado ({code}).',
+        'game.toGuide': 'Ver guia',
+        'game.backToGame': 'Voltar à partida',
+        'game.backYourTurn': 'Sua vez! Voltar à partida',
+        'game.inProgress': 'Partida em andamento.',
+        'game.leaveConfirm': 'Sair da partida? Seu lugar fica vazio e o servidor joga por você.',
+        'game.pickHint': 'Toque num atributo:',
         'game.deckMismatch': 'O servidor está com outra versão do baralho. Recarregue a página para ver as cartas certas.',
         'faction.Elfos': 'Elfos',
         'faction.Anões': 'Anões',
@@ -1118,6 +1173,12 @@
         'game.err.not_your_turn': 'It is not your turn.',
         'game.err.connect': 'Could not connect to the game server.',
         'game.err.generic': 'Something went wrong ({code}).',
+        'game.toGuide': 'View guide',
+        'game.backToGame': 'Back to the game',
+        'game.backYourTurn': 'Your turn! Back to the game',
+        'game.inProgress': 'Game in progress.',
+        'game.leaveConfirm': 'Leave the game? Your seat stays empty and the server plays for you.',
+        'game.pickHint': 'Tap an attribute:',
         'game.deckMismatch': 'The server has a different version of the deck. Reload the page to see the right cards.',
         'faction.Elfos': 'Elves',
         'faction.Anões': 'Dwarves',
@@ -3041,7 +3102,7 @@
 
     function resetGame() {
       if (game.client) game.client.close();
-      Object.assign(game, { client: null, joined: null, state: null, status: 'idle', error: null, invite: null, autoResume: false });
+      Object.assign(game, { client: null, joined: null, state: null, status: 'idle', error: null, invite: null, autoResume: false, sheetHidden: false });
       clearInviteHash();
       renderGame();
     }
@@ -3097,7 +3158,12 @@
       game.client.choose(attr);
     }
     function gameRematch() { game.client && game.client.rematch(); }
-    function gameLeave() { if (game.client) game.client.leave(); resetGame(); game.open = false; renderGame(); }
+    function gameLeave() {
+      const playing = game.state && game.state.room.phase === 'playing';
+      if (playing && !confirm(t('game.leaveConfirm'))) return;
+      if (game.client) game.client.leave();
+      resetGame(); game.open = false; game.sheetHidden = false; renderGame();
+    }
     async function gameCopyInvite() {
       try { await navigator.clipboard.writeText(inviteLink()); game.copied = true; renderGame(); setTimeout(() => { game.copied = false; renderGame(); }, 2000); }
       catch (e) { const el = document.getElementById('game-invite-link'); el.select(); }
@@ -3168,11 +3234,156 @@
       return s === key ? t('game.err.generic', { code: gEsc(code) }) : s;
     }
 
+    // ----- Celular: partida em tela cheia, com placar e controles fixos -----
+    const PHONE_MQ = window.matchMedia('(max-width: 767px)');
+    function isPhoneLayout() { return PHONE_MQ.matches; }
+    PHONE_MQ.addEventListener('change', () => renderGame());
+
+    function sheetEl() {
+      let el = document.getElementById('game-sheet');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'game-sheet';
+        el.className = 'game-sheet';
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-modal', 'true');
+        el.setAttribute('aria-labelledby', 'game-sheet-title');
+        el.tabIndex = -1;
+        el.hidden = true;
+        el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); minimizeGameSheet(); } });
+        document.body.appendChild(el);
+      }
+      return el;
+    }
+    function pillEl() {
+      let el = document.getElementById('game-pill');
+      if (!el) {
+        el = document.createElement('button');
+        el.id = 'game-pill';
+        el.type = 'button';
+        el.className = 'gs-pill';
+        el.hidden = true;
+        el.onclick = () => showGameSheet();
+        document.body.appendChild(el);
+      }
+      return el;
+    }
+    function hideGameSheet() {
+      const el = document.getElementById('game-sheet');
+      if (el && !el.hidden) { el.hidden = true; el.innerHTML = ''; }
+      const pill = document.getElementById('game-pill');
+      if (pill) pill.hidden = true;
+      document.documentElement.classList.remove('game-sheet-open');
+    }
+    function minimizeGameSheet() { game.sheetHidden = true; renderGame(); }
+    function showGameSheet() { game.sheetHidden = false; renderGame(); }
+
+    // Reduz a carta (zoom) para caber no espaço entre o placar e os controles.
+    function fitGameCard() {
+      const area = document.querySelector('#game-sheet .gs-card');
+      const fit = area && area.querySelector('.gs-card-fit');
+      if (!fit) return;
+      fit.style.zoom = 1;
+      const card = fit.querySelector('.mtg-card');
+      if (!card) return;
+      const cs = getComputedStyle(area);
+      const availH = area.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const z = Math.max(0.45, Math.min(1, availH / card.offsetHeight));
+      fit.style.zoom = z.toFixed(3);
+    }
+    window.addEventListener('resize', fitGameCard);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fitGameCard);
+
+    function renderGameSheet({ st, g, r, you, top, lr, status }) {
+      const el = sheetEl();
+      const pill = pillEl();
+      if (game.sheetHidden) {
+        el.hidden = true; el.innerHTML = '';
+        document.documentElement.classList.remove('game-sheet-open');
+        pill.hidden = false;
+        pill.textContent = g.yourTurn && r.phase === 'playing' ? t('game.backYourTurn') : t('game.backToGame');
+        return;
+      }
+      pill.hidden = true;
+      const wasHidden = el.hidden;
+      const focusKey = el.contains(document.activeElement) && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+
+      const seats = r.seats.map((s, i) => {
+        if (!s.taken) return '';
+        const cls = ['gs-seat', i === you ? 'is-you' : '', !s.connected ? 'off' : '',
+          r.phase === 'playing' && g.chooser === i ? 'is-turn' : ''].join(' ');
+        return `<span class="${cls}">${gEsc(s.name)}${i === you ? ` (${t('game.you')})` : ''} <span class="n">${g.counts[i]}</span></span>`;
+      }).join('') + (g.pot ? `<span class="gs-seat">${t('game.pot', { n: g.pot })}</span>` : '');
+
+      let turn = ''; // no fim da partida, o resultado aparece no centro da tela
+      if (r.phase !== 'over') {
+        turn = `<p class="gs-turn ${g.yourTurn ? 'mine' : ''}" role="status">${g.yourTurn ? t('game.yourTurn') : t('game.theirTurn', { name: gEsc(seatName(g.chooser)) })}</p>`;
+      }
+
+      let last = '';
+      if (lr) {
+        const outcomeKey = `game.outcome.${{ 'super-trunfo': 'superTrunfo', 'letter-beats': 'letterBeats' }[lr.outcome] || lr.outcome}`;
+        const played = lr.played.map(p => `${gEsc(seatName(p.seat))} <strong>${p.value}</strong>`).join(' × ');
+        last = `<p class="gs-last">${t('game.lastRound', { n: lr.round, attr: gEsc(attrLabel(lr.attribute)) })}: ${played} — ${t(outcomeKey, { name: lr.winner >= 0 ? gEsc(seatName(lr.winner)) : '' })}</p>`;
+      }
+
+      let actions = '';
+      let resultHtml = '';
+      if (r.phase === 'over') {
+        // Fim de partida: o resultado e a revanche ocupam o centro da tela.
+        const w = g.winners || [];
+        const won = w.length === 1 && w[0] === you;
+        const msg = w.length !== 1 ? t('game.over.draw') : won ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
+        const ready = (st.rematch || []).length;
+        const connected = r.seats.filter(s => s.taken && s.connected).length;
+        resultHtml = `<div class="gs-result">
+          <div class="gs-result-icon" aria-hidden="true">${won ? '🏆' : w.length !== 1 ? '🤝' : '⚔️'}</div>
+          <p class="gs-big">${msg}</p>
+          <p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>
+          <button type="button" class="gs-btn primary gs-rematch" data-k="rematch" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>
+          <p class="game-muted">${ready ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</p>
+        </div>`;
+      } else if (g.yourTurn && top) {
+        actions = `<div class="gs-attrs" style="--n:${TRUMP_ATTRS.length}" role="group" aria-label="${t('game.pickHint')}">
+          ${TRUMP_ATTRS.map(a => `<button type="button" class="gs-attr" data-k="attr-${a.key}" onclick="gameChoose('${a.key}')"
+              aria-label="${gEsc(a.label)}: ${top.stats[a.key]}"><span class="l">${gEsc(STAT_SHORT[a.key] || a.label)}</span><span class="v">${top.stats[a.key]}</span></button>`).join('')}
+        </div>`;
+      }
+
+      const cardHtml = resultHtml || (top
+        ? renderMtgCard(top, { activeStatKey: lr ? lr.attribute : null, topStatVal: -1,
+            extraClass: `game-card ${g.yourTurn ? 'choosing' : ''}`, statAction: 'gameChoose', statsDisabled: !g.yourTurn })
+        : `<p class="game-muted">${t('game.noCards')}</p>`);
+
+      el.innerHTML = `
+        <header class="gs-top">
+          <div class="gs-row">
+            <h3 id="game-sheet-title">${t('game.round', { n: g.round + (r.phase === 'over' ? 0 : 1) })}</h3>
+            ${r.phase === 'playing' && r.deadlineMs ? `<span id="game-timer" class="game-timer" aria-hidden="true"></span>` : ''}
+            <button type="button" class="gs-btn" data-k="guide" onclick="minimizeGameSheet()">${t('game.toGuide')}</button>
+            <button type="button" class="gs-btn" data-k="leave" onclick="gameLeave()">${t('game.leave')}</button>
+          </div>
+          <div class="gs-seats">${seats}</div>
+          ${turn}
+        </header>
+        <div class="gs-card"><div class="gs-card-fit">${cardHtml}</div></div>
+        ${last || actions || status ? `<footer class="gs-bottom">${last}${actions}${status}</footer>` : ''}`;
+      el.hidden = false;
+      document.documentElement.classList.add('game-sheet-open');
+      fitGameCard();
+      updateGameTimer();
+      const again = focusKey && el.querySelector(`[data-k="${focusKey}"]`);
+      if (again) again.focus({ preventScroll: true });
+      else if (wasHidden) el.focus({ preventScroll: true });
+    }
+
     function renderGame() {
       const panel = document.getElementById('game-panel');
       if (!panel) return;
       const btn = document.getElementById('game-open-btn');
       if (btn) btn.hidden = game.open;
+      const inGame = game.open && game.state && game.state.game && game.state.room.phase !== 'lobby';
+      if (!inGame) hideGameSheet();
       panel.hidden = !game.open;
       if (!game.open) { panel.innerHTML = ''; return; }
 
@@ -3295,6 +3506,15 @@
            ${renderMtgCard(top, { activeStatKey: lr ? lr.attribute : null, topStatVal: -1,
               extraClass: `game-card ${g.yourTurn ? 'choosing' : ''}`, statAction: 'gameChoose', statsDisabled: !g.yourTurn })}`
         : `<p class="game-muted">${r.phase === 'over' ? '' : t('game.noCards')}</p>`;
+
+      if (isPhoneLayout()) {
+        panel.innerHTML = `<div class="game-head"><h3>${t('game.title')}</h3></div>
+          <p class="game-muted">${t('game.inProgress')}</p>
+          <div class="game-row" style="margin-top:8px"><button type="button" class="game-btn primary" onclick="showGameSheet()">${t('game.backToGame')}</button></div>`;
+        renderGameSheet({ st, g, r, you, top, lr, status: mismatch + status });
+        return;
+      }
+      hideGameSheet();
 
       panel.innerHTML = `
         <div class="game-head"><h3>${t('game.title')} · ${t('game.round', { n: g.round + (r.phase === 'over' ? 0 : 1) })}</h3>
