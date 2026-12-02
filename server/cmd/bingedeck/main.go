@@ -6,8 +6,11 @@
 //	    Recalcula tamanho e sha256 dos arquivos no manifest.json da pasta do guia.
 //	bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
 //	    Joga partidas aleatórias e mostra estatísticas (para checar o equilíbrio).
-//
-// O servidor do jogo (bingedeck serve) entra na próxima etapa.
+//	bingedeck serve
+//	    Servidor do jogo (HTTP + WebSocket). Configuração por variáveis de
+//	    ambiente: veja serve.go.
+//	bingedeck healthcheck
+//	    Confere /healthz do servidor local (usado pelo HEALTHCHECK do Docker).
 package main
 
 import (
@@ -42,6 +45,10 @@ func main() {
 		err = cmdManifest(os.Args[2:])
 	case "simulate":
 		err = cmdSimulate(os.Args[2:])
+	case "serve":
+		err = cmdServe(os.Args[2:])
+	case "healthcheck":
+		err = cmdHealthcheck(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 		return
@@ -59,7 +66,9 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `uso:
   bingedeck validate [-site DIR | -url URL] [-art-host HOST]...
   bingedeck manifest DIR
-  bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]`)
+  bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
+  bingedeck serve          (configuração por variáveis BINGEDECK_*)
+  bingedeck healthcheck`)
 }
 
 type hosts []string

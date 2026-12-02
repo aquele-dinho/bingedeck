@@ -1,0 +1,32 @@
+# Produção em casa: atrás do nginx-proxy de ~/Projects/infra, que recebe o
+# tráfego pelo Cloudflare Tunnel. Requisitos (uma vez):
+#   - o stack de ~/Projects/infra rodando (cria a rede "proxy");
+#   - a rota bingedeck.tiodati.dev → http://nginx-proxy:80 no túnel.
+#
+#   docker compose up -d --build
+#
+# Os baralhos vêm do site publicado (GitHub Pages); nada é guardado em disco.
+services:
+  bingedeck:
+    build: .
+    image: bingedeck-server:local
+    container_name: bingedeck
+    restart: unless-stopped
+    environment:
+      VIRTUAL_HOST: bingedeck.tiodati.dev
+      VIRTUAL_PORT: "8080"
+      BINGEDECK_TRUST_PROXY: "true"
+      BINGEDECK_ALLOWED_ORIGINS: aquele-dinho.github.io
+      BINGEDECK_SITE_URL: https://aquele-dinho.github.io/bingedeck/
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 256m
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: proxy

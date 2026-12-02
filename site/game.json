@@ -1,0 +1,4 @@
+{
+  "format": "bingedeck-game/v1",
+  "server": "wss://bingedeck.tiodati.dev/v1/ws"
+}

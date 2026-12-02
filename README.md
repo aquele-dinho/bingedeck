@@ -1,7 +1,8 @@
 # BingeDeck
 
 Guias interativos de séries — linhas do tempo, mapas, personagens e cartas, com controle de spoilers. PT/EN.
-Em construção: Super Trunfo jogável, multiplayer online, com servidor próprio que conhece as regras.
+Super Trunfo jogável online (2 a 4 jogadores), com servidor próprio que conhece as regras:
+cada jogador só vê a própria carta, sem conta e sem nada guardado depois da partida.
 
 Site: https://aquele-dinho.github.io/bingedeck/
 
@@ -11,14 +12,20 @@ Site: https://aquele-dinho.github.io/bingedeck/
 site/                      publicado no GitHub Pages (por Actions)
   index.html               página inicial (lê guides.json)
   guides.json              catálogo de guias — lido também pelo servidor do jogo
+  game.json                endereço do servidor do jogo (wss://…)
+  assets/bingedeck-client.js  cliente do jogo online (conexão, reconexão, sessão)
   schemas/                 JSON Schema de cada formato (catálogo, manifesto, guia, baralho)
   <guia>/
     index.html             interface do guia (sem dados)
     manifest.json          versão do guia + tamanho e sha256 de cada arquivo de dados
     data/guide.json        temporadas, eras, personagens, locais, eventos, rotas (+ traduções)
     data/deck.json         baralho do Super Trunfo (+ traduções)
-server/                    Go: motor de regras, leitura de baralhos, comando bingedeck
+server/                    Go: motor de regras, salas, WebSocket, leitura de baralhos, comando bingedeck
+  Dockerfile               imagem distroless (~9 MB), sem root
+  compose.yml              produção em casa, atrás do proxy de ~/Projects/infra (Cloudflare Tunnel)
+  compose.dev.yml          desenvolvimento em ws://localhost:8080
 docs/regras.md             regras do Super Trunfo implementadas pelo motor
+docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
 qrcodes/                   QR codes da página inicial e do guia
 ```
 
@@ -27,6 +34,17 @@ qrcodes/                   QR codes da página inicial e do guia
 | Guia | Pasta | Jogável |
 |---|---|---|
 | Os Anéis de Poder (T1–T3) | [`site/aneis-de-poder/`](site/aneis-de-poder/) | sim |
+
+## Servidor do jogo
+
+```bash
+cd server
+docker compose up -d --build        # produção: bingedeck.tiodati.dev (rede "proxy" do infra)
+docker compose -f compose.dev.yml up --build   # desenvolvimento: ws://localhost:8080
+```
+
+Configuração por variáveis `BINGEDECK_*` (lista em `server/cmd/bingedeck/serve.go`). A mesma
+imagem roda em qualquer lugar; para mudar de hospedagem, troque o endereço em `site/game.json`.
 
 ## Rodar localmente
 

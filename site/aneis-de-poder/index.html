@@ -204,6 +204,54 @@
       .mtg-card:hover, .mtg-stat:hover { transform: none; }
       .node-transition, .svg-path-transition { transition: none; }
     }
+
+    /* ===== Jogo online (Super Trunfo multiplayer) ===== */
+    .game-panel { border: 1px solid var(--primary); border-radius: 12px; padding: 16px;
+      background: color-mix(in srgb, var(--primary) 7%, var(--background)); }
+    .game-panel h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 1rem; margin: 0; }
+    .game-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .game-muted { color: var(--muted-foreground); font-size: .8rem; }
+    .game-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+    .game-field { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: var(--muted-foreground); }
+    .game-field input, .game-field select { padding: 6px 10px; border-radius: 8px; font-size: .9rem; min-width: 0;
+      background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
+    .game-field input:focus, .game-field select:focus { outline: none; border-color: var(--primary); }
+    .game-btn { padding: 7px 14px; border-radius: 8px; font-size: .85rem; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+    .game-btn:hover { border-color: var(--primary); }
+    .game-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .game-btn[disabled] { opacity: .5; cursor: default; }
+    .game-invite { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .game-invite input { flex: 1 1 220px; font-family: ui-monospace, Menlo, monospace; font-size: .75rem; }
+    .game-seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .game-seat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .8rem;
+      border: 1px solid var(--border); background: var(--card); }
+    .game-seat.is-turn { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .game-seat.is-you { font-weight: 700; }
+    .game-seat .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    .game-seat.off .dot { background: var(--muted-foreground); }
+    .game-seat.empty { border-style: dashed; color: var(--muted-foreground); }
+    .game-seat .count { font-family: ui-monospace, Menlo, monospace; color: var(--primary); }
+    .game-board { display: grid; gap: 16px; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; }
+    @media (max-width: 767px) {
+      .game-board { grid-template-columns: minmax(0, 1fr); }
+      .game-board > .game-side { order: -1; } /* no celular, de quem é a vez vem antes da carta */
+    }
+    .game-turn { font-weight: 700; margin-bottom: 8px; }
+    .game-turn.mine { color: var(--primary); }
+    .game-timer { font-family: ui-monospace, Menlo, monospace; font-size: .8rem; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--border); }
+    .game-timer.low { color: var(--error); border-color: var(--error); }
+    .game-card.choosing .mtg-stat:not([disabled]) { cursor: pointer; outline: 2px dashed color-mix(in srgb, var(--frame-accent) 70%, transparent); outline-offset: 1px; }
+    .game-result { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--card); }
+    .game-played { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .game-played-card { flex: 1 1 140px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: .8rem; }
+    .game-played-card.winner { border-color: var(--success); box-shadow: 0 0 0 1px var(--success); }
+    .game-played-card.out { opacity: .6; }
+    .game-played-card .val { font-family: ui-monospace, Menlo, monospace; font-weight: 800; font-size: 1.1rem; color: var(--primary); }
+    .game-status { margin-top: 10px; font-size: .8rem; }
+    .game-status.err { color: var(--error); }
+    .game-big { font-family: 'Cinzel', Georgia, serif; font-size: 1.25rem; font-weight: 700; margin: 6px 0; }
   </style>
   <!-- Tailwind CSS v3.4.17 pré-compilado (substitui o CDN cdn.tailwindcss.com).
        Se usar classes Tailwind novas, gere de novo com:
@@ -530,6 +578,7 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="game-open-btn" class="game-btn primary" onclick="openGamePanel()" data-i18n="game.open">Jogar online</button>
             <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
               <span data-i18n="trunfo.factionLabel">Ordem / Raça:</span>
               <select id="trunfo-faction" onchange="setTrunfoFaction(this.value)"
@@ -556,6 +605,9 @@
             </label>
           </div>
         </div>
+
+        <!-- Jogo online: saguão, partida e resultado (renderGame) -->
+        <div id="game-panel" class="game-panel" hidden></div>
 
         <!-- Duel Arena (Appears when 1 or 2 cards are selected for Duel) -->
         <div id="trunfo-duel-arena" class="hidden rounded-xl border-2 border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_7%,var(--background))] p-4 space-y-3"></div>
@@ -604,6 +656,7 @@
     </main>
   </div>
 
+  <script src="../assets/bingedeck-client.js"></script>
   <script>
     // =========================================================================
     // EXTENSIBLE CONFIGURATION: SEASONS & CHRONOLOGICAL ERA COLUMNS
@@ -801,6 +854,57 @@
         'trunfo.sortLabel': 'Ordenar por:',
         'trunfo.sortCode': 'Código (1A → 7D)',
         'trunfo.none': 'Nenhuma ficha corresponde aos filtros atuais.',
+        'game.open': 'Jogar online',
+        'game.title': 'Super Trunfo online',
+        'game.intro': 'Jogue com amigos em tempo real: crie uma sala e mande o convite. Cada um vê só a própria carta.',
+        'game.name': 'Seu nome',
+        'game.players': 'Jogadores',
+        'game.create': 'Criar sala',
+        'game.invited': 'Você foi convidado para uma partida de Super Trunfo.',
+        'game.join': 'Entrar na sala',
+        'game.close': 'Fechar',
+        'game.connecting': 'Conectando…',
+        'game.reconnecting': 'Conexão perdida. Reconectando…',
+        'game.invite': 'Convite: mande este link para os outros jogadores',
+        'game.copy': 'Copiar link',
+        'game.copied': 'Link copiado!',
+        'game.share': 'Compartilhar',
+        'game.shareText': 'Bora jogar Super Trunfo de Os Anéis de Poder?',
+        'game.waiting': 'Aguardando jogadores ({n}/{total})',
+        'game.you': 'você',
+        'game.emptySeat': 'lugar livre',
+        'game.round': 'Rodada {n}',
+        'game.yourTurn': 'Sua vez: escolha um atributo da sua carta.',
+        'game.theirTurn': 'Vez de {name} escolher o atributo.',
+        'game.autoPick': 'Se ninguém escolher, o servidor sorteia um atributo.',
+        'game.cards': '{n} cartas',
+        'game.pot': 'Monte de empate: {n}',
+        'game.yourCard': 'Sua carta do topo',
+        'game.noCards': 'Você ficou sem cartas. Acompanhe o fim da partida.',
+        'game.lastRound': 'Rodada {n} · {attr}',
+        'game.outcome.attribute': '{name} levou a rodada.',
+        'game.outcome.superTrunfo': '{name} levou a rodada com o Super Trunfo!',
+        'game.outcome.letterBeats': 'O Super Trunfo caiu para uma carta A — {name} levou a rodada.',
+        'game.outcome.tie': 'Empate! As cartas foram para o monte de empate.',
+        'game.over.win': 'Você venceu a partida! 🏆',
+        'game.over.lose': '{name} venceu a partida.',
+        'game.over.draw': 'A partida terminou empatada.',
+        'game.over.rounds': 'Partida encerrada em {n} rodadas.',
+        'game.rematch': 'Revanche',
+        'game.rematchWaiting': 'Revanche: {n}/{total} prontos',
+        'game.leave': 'Sair da sala',
+        'game.err.not_found': 'Sala não encontrada ou já encerrada.',
+        'game.err.full': 'A sala está cheia ou a partida já começou.',
+        'game.err.unauthorized': 'Convite inválido ou expirado.',
+        'game.err.rate_limited': 'Muitas ações seguidas; espere um pouco.',
+        'game.err.server_full': 'O servidor está cheio. Tente em alguns minutos.',
+        'game.err.deck_unavailable': 'O baralho deste guia está indisponível no servidor.',
+        'game.err.unsupported_version': 'Versão desatualizada. Recarregue a página.',
+        'game.err.room_closed': 'A sala foi encerrada.',
+        'game.err.not_your_turn': 'Não é a sua vez.',
+        'game.err.connect': 'Não foi possível conectar ao servidor do jogo.',
+        'game.err.generic': 'Algo deu errado ({code}).',
+        'game.deckMismatch': 'O servidor está com outra versão do baralho. Recarregue a página para ver as cartas certas.',
         'faction.Elfos': 'Elfos',
         'faction.Anões': 'Anões',
         'faction.Númenor & Homens': 'Númenor & Homens',
@@ -941,6 +1045,57 @@
         'trunfo.sortLabel': 'Sort by:',
         'trunfo.sortCode': 'Code (1A → 7D)',
         'trunfo.none': 'No cards match the current filters.',
+        'game.open': 'Play online',
+        'game.title': 'Online Top Trumps',
+        'game.intro': 'Play with friends in real time: create a room and send the invite. Each player only sees their own card.',
+        'game.name': 'Your name',
+        'game.players': 'Players',
+        'game.create': 'Create room',
+        'game.invited': 'You have been invited to a game of Top Trumps.',
+        'game.join': 'Join room',
+        'game.close': 'Close',
+        'game.connecting': 'Connecting…',
+        'game.reconnecting': 'Connection lost. Reconnecting…',
+        'game.invite': 'Invite: send this link to the other players',
+        'game.copy': 'Copy link',
+        'game.copied': 'Link copied!',
+        'game.share': 'Share',
+        'game.shareText': 'Up for a game of The Rings of Power Top Trumps?',
+        'game.waiting': 'Waiting for players ({n}/{total})',
+        'game.you': 'you',
+        'game.emptySeat': 'open seat',
+        'game.round': 'Round {n}',
+        'game.yourTurn': 'Your turn: pick an attribute on your card.',
+        'game.theirTurn': '{name} is picking the attribute.',
+        'game.autoPick': 'If nobody picks, the server draws an attribute.',
+        'game.cards': '{n} cards',
+        'game.pot': 'Tie pile: {n}',
+        'game.yourCard': 'Your top card',
+        'game.noCards': 'You are out of cards. Watch the end of the game.',
+        'game.lastRound': 'Round {n} · {attr}',
+        'game.outcome.attribute': '{name} took the round.',
+        'game.outcome.superTrunfo': '{name} took the round with the Super Trump!',
+        'game.outcome.letterBeats': 'The Super Trump fell to an A card — {name} took the round.',
+        'game.outcome.tie': 'Tie! The cards went to the tie pile.',
+        'game.over.win': 'You won the game! 🏆',
+        'game.over.lose': '{name} won the game.',
+        'game.over.draw': 'The game ended in a draw.',
+        'game.over.rounds': 'Game over after {n} rounds.',
+        'game.rematch': 'Rematch',
+        'game.rematchWaiting': 'Rematch: {n}/{total} ready',
+        'game.leave': 'Leave room',
+        'game.err.not_found': 'Room not found or already closed.',
+        'game.err.full': 'The room is full or the game has already started.',
+        'game.err.unauthorized': 'Invalid or expired invite.',
+        'game.err.rate_limited': 'Too many actions in a row; slow down a little.',
+        'game.err.server_full': 'The server is full. Try again in a few minutes.',
+        'game.err.deck_unavailable': 'This guide\'s deck is unavailable on the server.',
+        'game.err.unsupported_version': 'Outdated version. Please reload the page.',
+        'game.err.room_closed': 'The room was closed.',
+        'game.err.not_your_turn': 'It is not your turn.',
+        'game.err.connect': 'Could not connect to the game server.',
+        'game.err.generic': 'Something went wrong ({code}).',
+        'game.deckMismatch': 'The server has a different version of the deck. Reload the page to see the right cards.',
         'faction.Elfos': 'Elves',
         'faction.Anões': 'Dwarves',
         'faction.Númenor & Homens': 'Númenor & Men',
@@ -1119,6 +1274,7 @@
       renderMap();
       renderArcs();
       renderTrunfo();
+      renderGame();
     }
 
     // =========================================================================
@@ -2602,6 +2758,69 @@
       return { winner: 'TIE', reason: t('duel.tie', { attr: attrLabel, a: valA, b: valB }) };
     }
 
+    // Desenha uma carta no estilo Magic. Usada na grade e no jogo online.
+    // opts: activeStatKey, topStatVal, extraClass, statAction (função chamada
+    // ao clicar num atributo), statsDisabled.
+    function renderMtgCard(card, opts) {
+      const { activeStatKey, topStatVal } = opts;
+      const hideT3 = state.spoilerLimit !== 'all';
+      const bio = hideT3 ? card.t2Bio : card.t3Bio;
+      const frame = FACTION_FRAMES[card.faction] || FACTION_FRAMES['Elfos'];
+      const total = TRUMP_CARDS.length;
+      const cardNo = String(TRUMP_CARDS.indexOf(card) + 1).padStart(2, '0');
+      const credit = card.art && card.artCredit ? ` · ${t('card.illus', { name: card.artCredit })}` : '';
+      return `
+            <article class="mtg-card ${card.isSuperTrunfo ? 'is-super' : ''} ${opts.extraClass || ''}"
+              style="--frame-a:${frame.a}; --frame-b:${frame.b}; --frame-accent:${frame.accent}; --frame-ink:${frame.ink};"
+              aria-label="${t('card.aria', { code: card.code, name: card.name })}${card.isSuperTrunfo ? t('card.superSuffix') : ''}">
+              <div class="mtg-inner">
+                <header class="mtg-bar">
+                  <h3 class="mtg-name" title="${card.name}">${card.name}</h3>
+                  <span class="mtg-cost">
+                    ${card.isSuperTrunfo ? `<span class="mtg-pip mtg-sym" title="${t('card.superTitle')}" style="background:#f7d774">★</span>` : ''}
+                    <span class="mtg-pip mtg-sym" title="${factionName(card.faction)}" aria-label="${t('card.factionAria', { name: factionName(card.faction) })}">${frame.pip}</span>
+                    <span class="mtg-pip" title="${t('card.codeTitle')}">${card.code}</span>
+                  </span>
+                </header>
+
+                <div class="mtg-art">${renderCardArt(card, frame)}</div>
+
+                <div class="mtg-bar mtg-type">
+                  <span class="mtg-type-text" title="${card.race} — ${factionName(card.faction)}">${card.race} — ${factionName(card.faction)}</span>
+                  <svg class="mtg-set" viewBox="0 0 32 32" aria-hidden="true">${renderSigil(card.sigil, '#3a2a10', true)}</svg>
+                </div>
+
+                <div class="mtg-text">
+                  <p class="mtg-epithet">${card.epithet}</p>
+                  <p><span class="mtg-key">${t('card.artifact')}</span> ${card.artifact}</p>
+                  <p><span class="mtg-key">${t('card.realm')}</span> ${card.realm}</p>
+                  <p class="mtg-flavor">“${bio}”</p>
+                </div>
+
+                <div class="mtg-stats" role="group" aria-label="${t('card.attrsAria', { name: card.name })}">
+                  ${TRUMP_ATTRS.map(attr => {
+                    const val = card.stats[attr.key];
+                    const isFocusAttr = activeStatKey === attr.key;
+                    const isBest = isFocusAttr && val === topStatVal;
+                    return `
+                      <button type="button" onclick="${opts.statAction}('${attr.key}')"${opts.statsDisabled ? ' disabled' : ''}
+                        class="mtg-stat ${isBest ? 'is-best' : ''}" aria-pressed="${isFocusAttr}"
+                        title="${attr.label}: ${val}${isBest ? t('card.bestTitle') : ''}"
+                        aria-label="${attr.label}: ${val}${isBest ? t('card.bestAria') : ''}">
+                        <span class="mtg-stat-label">${STAT_SHORT[attr.key] || attr.label}</span>
+                        <span class="mtg-stat-val">${val}</span>
+                      </button>`;
+                  }).join('')}
+                </div>
+
+                <footer class="mtg-footer">
+                  <span title="${t('card.actor', { name: card.actor })}${credit}">${card.actor}${credit}</span>
+                  <span>${cardNo}/${total} · ${card.debut}</span>
+                </footer>
+              </div>
+            </article>`;
+    }
+
     function renderTrunfo() {
       const grid = document.getElementById('trunfo-grid');
       const arena = document.getElementById('trunfo-duel-arena');
@@ -2695,66 +2914,13 @@
       }
 
       // Render Individual Collectible Cards (estilo Magic: The Gathering)
-      const total = TRUMP_CARDS.length;
       grid.innerHTML = cards.map(card => {
         const isInDuel = validDuelIds.includes(card.id);
         const eventCount = getSpoilerAllowedEvents().filter(e => e.characters.includes(card.hubId)).length;
-        const bio = hideT3 ? card.t2Bio : card.t3Bio;
-        const frame = FACTION_FRAMES[card.faction] || FACTION_FRAMES['Elfos'];
-        const cardNo = String(TRUMP_CARDS.indexOf(card) + 1).padStart(2, '0');
-        const credit = card.art && card.artCredit ? ` · ${t('card.illus', { name: card.artCredit })}` : '';
 
         return `
           <div class="flex flex-col gap-2">
-            <article class="mtg-card ${card.isSuperTrunfo ? 'is-super' : ''} ${isInDuel ? 'in-duel' : ''}"
-              style="--frame-a:${frame.a}; --frame-b:${frame.b}; --frame-accent:${frame.accent}; --frame-ink:${frame.ink};"
-              aria-label="${t('card.aria', { code: card.code, name: card.name })}${card.isSuperTrunfo ? t('card.superSuffix') : ''}">
-              <div class="mtg-inner">
-                <header class="mtg-bar">
-                  <h3 class="mtg-name" title="${card.name}">${card.name}</h3>
-                  <span class="mtg-cost">
-                    ${card.isSuperTrunfo ? `<span class="mtg-pip mtg-sym" title="${t('card.superTitle')}" style="background:#f7d774">★</span>` : ''}
-                    <span class="mtg-pip mtg-sym" title="${factionName(card.faction)}" aria-label="${t('card.factionAria', { name: factionName(card.faction) })}">${frame.pip}</span>
-                    <span class="mtg-pip" title="${t('card.codeTitle')}">${card.code}</span>
-                  </span>
-                </header>
-
-                <div class="mtg-art">${renderCardArt(card, frame)}</div>
-
-                <div class="mtg-bar mtg-type">
-                  <span class="mtg-type-text" title="${card.race} — ${factionName(card.faction)}">${card.race} — ${factionName(card.faction)}</span>
-                  <svg class="mtg-set" viewBox="0 0 32 32" aria-hidden="true">${renderSigil(card.sigil, '#3a2a10', true)}</svg>
-                </div>
-
-                <div class="mtg-text">
-                  <p class="mtg-epithet">${card.epithet}</p>
-                  <p><span class="mtg-key">${t('card.artifact')}</span> ${card.artifact}</p>
-                  <p><span class="mtg-key">${t('card.realm')}</span> ${card.realm}</p>
-                  <p class="mtg-flavor">“${bio}”</p>
-                </div>
-
-                <div class="mtg-stats" role="group" aria-label="${t('card.attrsAria', { name: card.name })}">
-                  ${TRUMP_ATTRS.map(attr => {
-                    const val = card.stats[attr.key];
-                    const isFocusAttr = activeStatKey === attr.key;
-                    const isBest = isFocusAttr && val === topStatVal;
-                    return `
-                      <button type="button" onclick="setDuelAttr('${attr.key}')"
-                        class="mtg-stat ${isBest ? 'is-best' : ''}" aria-pressed="${isFocusAttr}"
-                        title="${attr.label}: ${val}${isBest ? t('card.bestTitle') : ''}"
-                        aria-label="${attr.label}: ${val}${isBest ? t('card.bestAria') : ''}">
-                        <span class="mtg-stat-label">${STAT_SHORT[attr.key] || attr.label}</span>
-                        <span class="mtg-stat-val">${val}</span>
-                      </button>`;
-                  }).join('')}
-                </div>
-
-                <footer class="mtg-footer">
-                  <span title="${t('card.actor', { name: card.actor })}${credit}">${card.actor}${credit}</span>
-                  <span>${cardNo}/${total} · ${card.debut}</span>
-                </footer>
-              </div>
-            </article>
+            ${renderMtgCard(card, { activeStatKey, topStatVal, extraClass: isInDuel ? 'in-duel' : '', statAction: 'setDuelAttr' })}
 
             <!-- Ações (fora da carta) -->
             <div class="flex items-center justify-between gap-1.5 flex-wrap max-w-[380px] w-full mx-auto">
@@ -2780,6 +2946,289 @@
     }
 
     // =========================================================================
+    // JOGO ONLINE (Super Trunfo multiplayer) — conexão em ../assets/bingedeck-client.js
+    // O servidor conhece as regras e as cartas; aqui só desenhamos o que ele manda.
+    // Convite: #sala=<id>.<segredo> (o fragmento nunca vai para o servidor do site).
+    // =========================================================================
+    const GAME_GUIDE_ID = 'aneis-de-poder';
+    const NAME_KEY = 'bingedeck:name';
+    const game = {
+      open: false, client: null, serverUrl: null, joined: null, state: null,
+      status: 'idle', error: null, invite: null, copied: false, autoResume: false, ticker: null
+    };
+
+    function gEsc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function savedName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+    function rememberName(n) { try { localStorage.setItem(NAME_KEY, n); } catch (e) { /* sem armazenamento */ } }
+
+    // Lê/escreve um parâmetro no fragmento (#sala=…&lang=…) sem recarregar a página.
+    function hashParam(key) {
+      const m = location.hash.match(new RegExp('[#&]' + key + '=([^&]*)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+    function setHashParam(key, value) {
+      const parts = location.hash.replace(/^#/, '').split('&').filter(p => p && !p.startsWith(key + '='));
+      if (value) parts.unshift(`${key}=${value}`);
+      history.replaceState(null, '', `${location.pathname}${location.search}${parts.length ? '#' + parts.join('&') : ''}`);
+    }
+    function inviteLink() {
+      const s = game.client && game.client.session;
+      if (!s || !s.secret) return '';
+      return `${location.origin}${location.pathname}#sala=${s.room}.${s.secret}`;
+    }
+
+    async function ensureClient() {
+      if (game.client) return game.client;
+      if (!game.serverUrl) game.serverUrl = await BingeDeckClient.resolveServerUrl('../game.json');
+      game.client = new BingeDeckClient({
+        serverUrl: game.serverUrl,
+        guide: GAME_GUIDE_ID,
+        on: {
+          status: s => { game.status = s; renderGame(); },
+          joined: m => {
+            game.joined = m; game.error = null; game.invite = null; game.autoResume = false;
+            if (game.client.session && game.client.session.secret) setHashParam('sala', `${m.room}.${game.client.session.secret}`);
+            renderGame();
+          },
+          state: m => { game.state = m; renderGame(); },
+          error: m => {
+            const fatal = !game.client || !game.client.session;
+            if (game.autoResume && fatal) { // voltar a uma sala antiga que já acabou: silencioso
+              resetGame(); return;
+            }
+            game.error = m.code;
+            if (fatal) { game.joined = null; game.state = null; game.client = null; setHashParam('sala', null); }
+            renderGame();
+            if (!fatal) setTimeout(() => { if (game.error === m.code) { game.error = null; renderGame(); } }, 3000);
+          }
+        }
+      });
+      return game.client;
+    }
+
+    function resetGame() {
+      if (game.client) game.client.close();
+      Object.assign(game, { client: null, joined: null, state: null, status: 'idle', error: null, invite: null, autoResume: false });
+      setHashParam('sala', null);
+      renderGame();
+    }
+
+    function openGamePanel() {
+      game.open = true;
+      renderGame();
+      const panel = document.getElementById('game-panel');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const first = panel.querySelector('input, button.primary');
+      if (first) first.focus({ preventScroll: true });
+    }
+    function closeGamePanel() {
+      if (game.joined) return; // dentro de uma sala, use "Sair da sala"
+      game.open = false; game.error = null; game.invite = null;
+      setHashParam('sala', null);
+      renderGame();
+    }
+
+    async function gameCreate() {
+      const name = document.getElementById('game-name').value.trim();
+      const players = Number(document.getElementById('game-players').value);
+      rememberName(name);
+      try { (await ensureClient()).create(name, players); }
+      catch (e) { console.error(e); game.error = 'connect'; renderGame(); }
+    }
+    async function gameJoin() {
+      const name = document.getElementById('game-name').value.trim();
+      rememberName(name);
+      try { (await ensureClient()).join(game.invite.room, game.invite.secret, name); }
+      catch (e) { console.error(e); game.error = 'connect'; renderGame(); }
+    }
+    function gameChoose(attr) {
+      const g = game.state && game.state.game;
+      if (!g || !g.yourTurn) return;
+      game.client.choose(attr);
+    }
+    function gameRematch() { game.client && game.client.rematch(); }
+    function gameLeave() { if (game.client) game.client.leave(); resetGame(); game.open = false; renderGame(); }
+    async function gameCopyInvite() {
+      try { await navigator.clipboard.writeText(inviteLink()); game.copied = true; renderGame(); setTimeout(() => { game.copied = false; renderGame(); }, 2000); }
+      catch (e) { const el = document.getElementById('game-invite-link'); el.select(); }
+    }
+    function gameShareInvite() {
+      if (navigator.share) navigator.share({ title: document.title, text: t('game.shareText'), url: inviteLink() }).catch(() => {});
+    }
+
+    // Ao abrir a página: convite no link ou sessão recente (recarregou no meio da partida).
+    async function initGame() {
+      const sala = hashParam('sala');
+      const m = sala && sala.match(/^([2-9a-z]{10})\.([A-Za-z0-9_-]{16,64})$/);
+      const saved = m ? BingeDeckClient.savedSession(m[1]) : null;
+      if (m && saved && saved.token) {
+        game.open = true; game.autoResume = true;
+        setView('trunfo');
+        try { (await ensureClient()).resume(saved); } catch (e) { resetGame(); }
+      } else if (m) {
+        game.open = true; game.invite = { room: m[1], secret: m[2] };
+        setView('trunfo');
+        renderGame();
+      } else if (sala) {
+        setHashParam('sala', null);
+      }
+      clearInterval(game.ticker);
+      game.ticker = setInterval(updateGameTimer, 500);
+    }
+
+    function updateGameTimer() {
+      const el = document.getElementById('game-timer');
+      const r = game.state && game.state.room;
+      if (!el || !r || !r.deadlineMs) return;
+      const s = Math.max(0, Math.ceil((r.deadlineMs - Date.now()) / 1000));
+      el.textContent = `${s}s`;
+      el.classList.toggle('low', s <= 5);
+    }
+
+    function cardById(id) { return TRUMP_CARDS.find(c => c.id === id); }
+    function attrLabel(key) { const a = TRUMP_ATTRS.find(x => x.key === key); return a ? a.label : key; }
+    function seatName(i) {
+      const s = game.state && game.state.room.seats[i];
+      return s && s.name ? s.name : `#${i + 1}`;
+    }
+    function errorText(code) {
+      const key = `game.err.${code}`;
+      const s = t(key);
+      return s === key ? t('game.err.generic', { code: gEsc(code) }) : s;
+    }
+
+    function renderGame() {
+      const panel = document.getElementById('game-panel');
+      if (!panel) return;
+      const btn = document.getElementById('game-open-btn');
+      if (btn) btn.hidden = game.open;
+      panel.hidden = !game.open;
+      if (!game.open) { panel.innerHTML = ''; return; }
+
+      const st = game.state;
+      const g = st && st.game;
+      const status = game.error ? `<p class="game-status err" role="alert">${errorText(game.error)}</p>`
+        : game.status === 'connecting' ? `<p class="game-status" role="status">${t('game.connecting')}</p>`
+        : game.status === 'reconnecting' ? `<p class="game-status err" role="status">${t('game.reconnecting')}</p>` : '';
+
+      // Fora de uma sala: criar ou aceitar convite
+      if (!game.joined) {
+        const nameField = `<label class="game-field">${t('game.name')}
+            <input id="game-name" maxlength="24" autocomplete="nickname" value="${gEsc(savedName())}"></label>`;
+        const busy = game.status === 'connecting' || game.status === 'reconnecting';
+        panel.innerHTML = `
+          <div class="game-head"><h3>${t('game.title')}</h3>
+            <button type="button" class="game-btn" onclick="closeGamePanel()">${t('game.close')}</button></div>
+          ${game.invite ? `
+            <p class="game-muted">${t('game.invited')}</p>
+            <div class="game-row" style="margin-top:10px">${nameField}
+              <button type="button" class="game-btn primary" onclick="gameJoin()" ${busy ? 'disabled' : ''}>${t('game.join')}</button></div>
+          ` : `
+            <p class="game-muted">${t('game.intro')}</p>
+            <div class="game-row" style="margin-top:10px">${nameField}
+              <label class="game-field">${t('game.players')}
+                <select id="game-players">${[2, 3, 4].map(n => `<option value="${n}">${n}</option>`).join('')}</select></label>
+              <button type="button" class="game-btn primary" onclick="gameCreate()" ${busy ? 'disabled' : ''}>${t('game.create')}</button></div>
+          `}
+          ${status}`;
+        return;
+      }
+
+      if (!st) { panel.innerHTML = `<div class="game-head"><h3>${t('game.title')}</h3></div>${status || `<p class="game-status">${t('game.connecting')}</p>`}`; return; }
+
+      const r = st.room;
+      const you = st.you;
+      const counts = g ? g.counts : [];
+      const seats = r.seats.map((s, i) => {
+        const cls = ['game-seat', s.taken ? '' : 'empty', s.taken && !s.connected ? 'off' : '', i === you ? 'is-you' : '',
+          g && !g.over && g.chooser === i && r.phase === 'playing' ? 'is-turn' : ''].join(' ');
+        if (!s.taken) return `<span class="${cls}">${t('game.emptySeat')}</span>`;
+        return `<span class="${cls}"><span class="dot" aria-hidden="true"></span>${gEsc(s.name)}${i === you ? ` (${t('game.you')})` : ''}
+          ${g ? `<span class="count">${t('game.cards', { n: counts[i] })}</span>` : ''}</span>`;
+      }).join('');
+      const mismatch = GUIDE_MANIFEST && game.joined.deck && game.joined.deck.sha256 !== GUIDE_MANIFEST.files.deck.sha256
+        ? `<p class="game-status err">${t('game.deckMismatch')}</p>` : '';
+
+      if (r.phase === 'lobby') {
+        const taken = r.seats.filter(s => s.taken).length;
+        panel.innerHTML = `
+          <div class="game-head"><h3>${t('game.title')}</h3>
+            <button type="button" class="game-btn" onclick="gameLeave()">${t('game.leave')}</button></div>
+          <p class="game-muted">${t('game.invite')}</p>
+          <div class="game-invite" style="margin-top:6px">
+            <input id="game-invite-link" class="game-field" readonly value="${gEsc(inviteLink())}" onclick="this.select()" aria-label="${t('game.invite')}"
+              style="padding:6px 10px;border-radius:8px;background:var(--background);color:var(--foreground);border:1px solid var(--border)">
+            <button type="button" class="game-btn primary" onclick="gameCopyInvite()">${game.copied ? t('game.copied') : t('game.copy')}</button>
+            ${navigator.share ? `<button type="button" class="game-btn" onclick="gameShareInvite()">${t('game.share')}</button>` : ''}
+          </div>
+          <div class="game-seats">${seats}</div>
+          <p class="game-turn" role="status">${t('game.waiting', { n: taken, total: r.players })}</p>
+          ${mismatch}${status}`;
+        return;
+      }
+
+      // Partida em andamento ou encerrada
+      const top = g.topCard ? cardById(g.topCard) : null;
+      const lr = g.lastRound;
+      let turnHtml;
+      if (r.phase === 'over') {
+        const w = g.winners || [];
+        const msg = w.length === 0 ? t('game.over.draw')
+          : w.length > 1 ? t('game.over.draw')
+          : w[0] === you ? t('game.over.win') : t('game.over.lose', { name: gEsc(seatName(w[0])) });
+        const ready = (st.rematch || []).length;
+        const connected = r.seats.filter(s => s.taken && s.connected).length;
+        turnHtml = `<p class="game-big" role="status">${msg}</p>
+          <p class="game-muted">${t('game.over.rounds', { n: g.round })}</p>
+          <div class="game-row" style="margin-top:10px">
+            <button type="button" class="game-btn primary" onclick="gameRematch()" ${(st.rematch || []).includes(you) ? 'disabled' : ''}>${t('game.rematch')}</button>
+            <span class="game-muted">${ready ? t('game.rematchWaiting', { n: ready, total: connected }) : ''}</span>
+          </div>`;
+      } else {
+        turnHtml = `<p class="game-turn ${g.yourTurn ? 'mine' : ''}" role="status">${g.yourTurn ? t('game.yourTurn') : t('game.theirTurn', { name: gEsc(seatName(g.chooser)) })}</p>
+          <p class="game-muted">${t('game.autoPick')}</p>`;
+      }
+
+      let lastHtml = '';
+      if (lr) {
+        const outcomeKey = `game.outcome.${{ 'super-trunfo': 'superTrunfo', 'letter-beats': 'letterBeats' }[lr.outcome] || lr.outcome}`;
+        lastHtml = `<div class="game-result" style="margin-top:12px">
+          <div class="game-muted">${t('game.lastRound', { n: lr.round, attr: gEsc(attrLabel(lr.attribute)) })}</div>
+          <div style="font-weight:600;margin-top:4px">${t(outcomeKey, { name: lr.winner >= 0 ? gEsc(seatName(lr.winner)) : '' })}</div>
+          <div class="game-played">${lr.played.map(p => {
+            const c = cardById(p.card);
+            const cls = ['game-played-card', p.seat === lr.winner ? 'winner' : '', p.contender ? '' : 'out'].join(' ');
+            return `<div class="${cls}">
+              <div class="game-muted">${gEsc(seatName(p.seat))}${p.seat === you ? ` (${t('game.you')})` : ''}</div>
+              <div style="font-weight:600">${c ? `${gEsc(c.code)} · ${gEsc(c.name)}${c.isSuperTrunfo ? ' ★' : ''}` : gEsc(p.card)}</div>
+              <div class="val">${p.value}</div></div>`;
+          }).join('')}</div></div>`;
+      }
+
+      const cardHtml = top
+        ? `<div class="game-muted" style="margin-bottom:6px">${t('game.yourCard')}</div>
+           ${renderMtgCard(top, { activeStatKey: lr ? lr.attribute : null, topStatVal: -1,
+              extraClass: `game-card ${g.yourTurn ? 'choosing' : ''}`, statAction: 'gameChoose', statsDisabled: !g.yourTurn })}`
+        : `<p class="game-muted">${r.phase === 'over' ? '' : t('game.noCards')}</p>`;
+
+      panel.innerHTML = `
+        <div class="game-head"><h3>${t('game.title')} · ${t('game.round', { n: g.round + (r.phase === 'over' ? 0 : 1) })}</h3>
+          <div class="game-row" style="align-items:center">
+            ${r.phase === 'playing' && r.deadlineMs ? `<span id="game-timer" class="game-timer" aria-hidden="true"></span>` : ''}
+            <button type="button" class="game-btn" onclick="gameLeave()">${t('game.leave')}</button></div></div>
+        <div class="game-seats">${seats}</div>
+        ${g.pot ? `<p class="game-muted">${t('game.pot', { n: g.pot })}</p>` : ''}
+        <div class="game-board">
+          <div>${cardHtml}</div>
+          <div class="game-side">${turnHtml}${lastHtml}</div>
+        </div>
+        ${mismatch}${status}`;
+      updateGameTimer();
+    }
+
+    // =========================================================================
     // CARREGAMENTO DOS DADOS (manifest.json → data/guide.json + data/deck.json)
     // Os dados do guia e do baralho vivem em JSON para serem reutilizados pelo
     // servidor do jogo. Formatos: /schemas/*.v1.json · Regras: docs/regras.md
@@ -2800,9 +3249,12 @@
       if (!obj || obj.format !== format) throw new Error(`${path}: formato '${obj && obj.format}', esperado '${format}'`);
     }
 
+    let GUIDE_MANIFEST = null; // guardado para conferir a versão do baralho no jogo online
+
     async function loadGuideData() {
       const manifest = await fetchJSON('manifest.json');
       expectFormat(manifest, 'bingedeck-manifest/v1', 'manifest.json');
+      GUIDE_MANIFEST = manifest;
       const [guide, deck] = await Promise.all([
         fetchJSON(manifest.files.guide.path),
         fetchJSON(manifest.files.deck.path)
@@ -2852,7 +3304,7 @@
     }
 
     loadGuideData()
-      .then(() => { document.getElementById('data-loading').hidden = true; init(); })
+      .then(() => { document.getElementById('data-loading').hidden = true; init(); initGame(); })
       .catch(showLoadError);
   </script>
 </body>
