@@ -40,6 +40,8 @@ func siteServer(t *testing.T) *httptest.Server {
 	write("guides.json", `{"format":"x"}`)
 	write("aneis-de-poder/index.html", "<h1>guia</h1>")
 	write("assets/app.js", "1")
+	write("manifest.webmanifest", `{"name":"x"}`)
+	write("sw.js", "self.x=1")
 	write(".git/config", "segredo")
 	write("semindex/arquivo.txt", "x")
 	outside := filepath.Join(t.TempDir(), "fora.txt")
@@ -95,6 +97,25 @@ func TestStaticSite(t *testing.T) {
 	_, _, h := get("/guides.json")
 	if h.Get("Cache-Control") != "no-cache" || h.Get("Last-Modified") == "" || !strings.HasPrefix(h.Get("Content-Type"), "application/json") {
 		t.Errorf("cabeçalhos: %v", h)
+	}
+}
+
+// O app instalável (PWA) depende do tipo do manifesto e de o service worker ser
+// sempre revalidado (nunca servido de cache sem checar).
+func TestStaticPWAFiles(t *testing.T) {
+	ts := siteServer(t)
+	for path, ctype := range map[string]string{
+		"/manifest.webmanifest": "application/manifest+json",
+		"/sw.js":                "javascript",
+	} {
+		res, err := http.Get(ts.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != 200 || !strings.Contains(res.Header.Get("Content-Type"), ctype) || res.Header.Get("Cache-Control") != "no-cache" {
+			t.Errorf("%s: %d %v", path, res.StatusCode, res.Header)
+		}
 	}
 }
 

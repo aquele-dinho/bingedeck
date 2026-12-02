@@ -16,6 +16,8 @@ site/                      publicado no GitHub Pages (por Actions)
   game.json                endereço do servidor do jogo (wss://…)
   assets/bingedeck-client.js  cliente do jogo online (conexão, reconexão, sessão)
   assets/analytics.js      contagem de visitas sem cookies (Cloudflare Web Analytics)
+  assets/pwa.js            registra o service worker e o botão "Instalar o app"
+  manifest.webmanifest, sw.js, icons/   app instalável e uso offline (docs/pwa.md)
   privacidade/             nota de privacidade (PT/EN)
   schemas/                 JSON Schema de cada formato (catálogo, manifesto, guia, baralho)
   <guia>/
@@ -30,6 +32,7 @@ server/                    Go: site, motor de regras, salas, WebSocket, convites
 docs/regras.md             regras do Super Trunfo implementadas pelo motor
 docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
 docs/analytics.md          analytics do site: decisão, o que mede, como ligar
+docs/pwa.md                app instalável (PWA): manifesto, service worker, cache offline, ícones
 docs/observabilidade.md    métricas (/metrics, Prometheus) e revisão dos logs do servidor
 docs/roadmap.md            próximos guias possíveis, em ordem de prioridade
 qrcodes/                   QR codes da página inicial e do guia
