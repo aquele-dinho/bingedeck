@@ -265,6 +265,22 @@ func (g *Game) Choose(seat int, attr string) (RoundResult, error) {
 	return res, nil
 }
 
+// End encerra a partida antes do fim pelas regras (por exemplo, quando os
+// outros jogadores abandonam). winners pode ser vazio: partida sem vencedor.
+// Não faz nada se a partida já terminou.
+func (g *Game) End(winners []int) {
+	if g.over {
+		return
+	}
+	g.over = true
+	g.winners = nil
+	for _, s := range winners {
+		if s >= 0 && s < len(g.piles) {
+			g.winners = append(g.winners, s)
+		}
+	}
+}
+
 func (g *Game) nextActive(from int) int {
 	n := len(g.piles)
 	for k := 1; k <= n; k++ {

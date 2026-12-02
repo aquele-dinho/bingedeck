@@ -43,6 +43,16 @@ cartas, regras especiais) vem do próprio `deck.json`.
 - **Todos sem cartas:** se um empate tirar as últimas cartas de todos, a partida termina
   empatada.
 
+## Desistência e abandono (jogo online)
+
+- **Quem participa:** um jogador com cartas deixa de participar quando sai da sala, quando fica
+  desconectado por mais de 60 s (tempo para recarregar a página ou trocar de rede) ou quando
+  deixa o tempo da vez acabar 3 vezes seguidas estando conectado. Jogar de novo ou reconectar
+  faz a pessoa voltar a participar.
+- **Vitória por desistência:** se só um jogador continua participando, ele vence na hora.
+- **Partida abandonada:** se ninguém continua participando, a partida termina sem vencedor.
+- Nos dois casos dá para pedir revanche se os jogadores voltarem à sala.
+
 ## O que cada jogador vê
 
 - **Durante a rodada:** só a carta do topo do próprio monte, a quantidade de cartas de cada

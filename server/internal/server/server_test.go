@@ -155,6 +155,9 @@ func TestFullGameOverWebSocket(t *testing.T) {
 	if phase(last[0]) != "over" {
 		t.Fatalf("fase final %q", phase(last[0]))
 	}
+	if last[0]["reason"] != room.EndFinished {
+		t.Fatalf("motivo %v", last[0]["reason"])
+	}
 
 	// Revanche: quando os dois pedem, uma nova partida começa.
 	for _, p := range ps {
@@ -257,6 +260,20 @@ func TestTurnTimeoutPlaysForYou(t *testing.T) {
 	})
 	if game(m)["lastRound"] == nil {
 		t.Fatal("rodada automática sem resultado")
+	}
+}
+
+func TestLeaveMidGameEndsByForfeit(t *testing.T) {
+	ts, _ := newTestServer(t, room.Timeouts{})
+	ps, _ := createAndJoin(t, ts, 2)
+	ps[0].until(func(m map[string]any) bool { return phase(m) == "playing" })
+	ps[1].send(map[string]any{"t": "leave"})
+	m := ps[0].until(func(m map[string]any) bool { return phase(m) == "over" })
+	if m["reason"] != room.EndForfeit {
+		t.Fatalf("motivo %v", m["reason"])
+	}
+	if w := game(m)["winners"].([]any); len(w) != 1 || w[0].(float64) != 0 {
+		t.Fatalf("vencedores %v", w)
 	}
 }
 

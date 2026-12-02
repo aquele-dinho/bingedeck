@@ -37,6 +37,10 @@ import (
 //	BINGEDECK_DECK_TTL         validade do baralho em cache    (padrão 5m)
 //	BINGEDECK_MAX_ROOMS        salas simultâneas               (padrão 500)
 //	BINGEDECK_TURN             prazo para escolher o atributo  (padrão 30s)
+//	BINGEDECK_GRACE            tolerância para quem caiu durante a partida antes de
+//	                           deixar de contar como participante (padrão 60s)
+//	BINGEDECK_AUTO_PICKS       jogadas automáticas seguidas que tornam um jogador
+//	                           conectado inativo (padrão 3)
 //	BINGEDECK_LOG_LEVEL        debug | info | warn             (padrão info)
 func cmdServe(args []string) error {
 	if len(args) > 0 {
@@ -69,13 +73,21 @@ func cmdServe(args []string) error {
 	if err != nil || turn < 5*time.Second || turn > 5*time.Minute {
 		return fmt.Errorf("BINGEDECK_TURN deve estar entre 5s e 5m")
 	}
+	grace, err := time.ParseDuration(env("BINGEDECK_GRACE", "60s"))
+	if err != nil || grace < 10*time.Second || grace > 30*time.Minute {
+		return fmt.Errorf("BINGEDECK_GRACE deve estar entre 10s e 30m")
+	}
+	autoPicks, err := strconv.Atoi(env("BINGEDECK_AUTO_PICKS", "3"))
+	if err != nil || autoPicks < 1 || autoPicks > 100 {
+		return fmt.Errorf("BINGEDECK_AUTO_PICKS deve estar entre 1 e 100")
+	}
 	maxRooms, err := strconv.Atoi(env("BINGEDECK_MAX_ROOMS", "500"))
 	if err != nil || maxRooms < 1 {
 		return fmt.Errorf("BINGEDECK_MAX_ROOMS inválido")
 	}
 
 	cache := &deck.Cache{Source: src, TTL: ttl, Options: deck.Options{ArtHosts: list(env("BINGEDECK_ART_HOSTS", defaultArtHost))}}
-	rooms := &room.Manager{Decks: cache, MaxRooms: maxRooms, Timeouts: room.Timeouts{Turn: turn}, Log: log}
+	rooms := &room.Manager{Decks: cache, MaxRooms: maxRooms, Timeouts: room.Timeouts{Turn: turn, Grace: grace, AutoPicks: autoPicks}, Log: log}
 	siteURL := env("BINGEDECK_SITE_URL", "https://aquele-dinho.github.io/bingedeck/")
 	staticDir := ""
 	if env("BINGEDECK_SERVE_SITE", "false") == "true" {

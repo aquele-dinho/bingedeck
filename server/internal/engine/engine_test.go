@@ -232,3 +232,29 @@ func TestDealIsBalanced(t *testing.T) {
 		t.Fatalf("distribuição = %v", got)
 	}
 }
+
+func TestEndEarly(t *testing.T) {
+	d := miniDeck(c("a1", "1A", 10, 1), c("b1", "1B", 5, 1))
+	g := fixed(d, 0, []string{"a1"}, []string{"b1"})
+	g.End([]int{1, 7})
+	if !g.Over() || !reflect.DeepEqual(g.Winners(), []int{1}) {
+		t.Fatalf("over=%v winners=%v", g.Over(), g.Winners())
+	}
+	if _, err := g.Choose(0, "forca"); err != ErrGameOver {
+		t.Fatalf("jogada depois do fim: %v", err)
+	}
+	g.End(nil) // já terminou: não muda nada
+	if !reflect.DeepEqual(g.Winners(), []int{1}) {
+		t.Fatalf("vencedores mudaram: %v", g.Winners())
+	}
+	v, _ := g.View(1)
+	if !v.Over || v.YourTurn || v.TopCard != "" {
+		t.Fatalf("view depois do fim: %+v", v)
+	}
+
+	h := fixed(d, 0, []string{"a1"}, []string{"b1"})
+	h.End(nil)
+	if !h.Over() || len(h.Winners()) != 0 {
+		t.Fatalf("sem vencedor: over=%v winners=%v", h.Over(), h.Winners())
+	}
+}
