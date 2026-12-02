@@ -31,6 +31,7 @@ docs/regras.md             regras do Super Trunfo implementadas pelo motor
 docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
 docs/analytics.md          analytics do site: decisão, o que mede, como ligar
 docs/observabilidade.md    métricas (/metrics, Prometheus) e revisão dos logs do servidor
+docs/roadmap.md            próximos guias possíveis, em ordem de prioridade
 qrcodes/                   QR codes da página inicial e do guia
 ```
 
