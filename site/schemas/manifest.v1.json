@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aquele-dinho.github.io/bingedeck/schemas/manifest.v1.json",
+  "title": "BingeDeck — manifesto de um guia (v1)",
+  "description": "Gerado por 'bingedeck manifest <pasta-do-guia>'. Os hashes garantem que o servidor joga exatamente a versão anunciada.",
+  "type": "object",
+  "required": ["format", "id", "version", "title", "languages", "files"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "bingedeck-manifest/v1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "title": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z]{2}$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "languages": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z]{2}$" } },
+    "files": {
+      "type": "object",
+      "required": ["guide", "deck"],
+      "additionalProperties": false,
+      "properties": {
+        "guide": { "$ref": "#/$defs/file" },
+        "deck": { "$ref": "#/$defs/file" }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "pattern": "^[a-z0-9_-]+(/[a-z0-9_-]+)*\\.json$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 2097152 }
+      }
+    }
+  }
+}

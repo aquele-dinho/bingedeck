@@ -1,0 +1,26 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/manifest.v1.json",
+  "format": "bingedeck-manifest/v1",
+  "id": "aneis-de-poder",
+  "version": "1.0.0",
+  "title": {
+    "en": "The Rings of Power",
+    "pt": "Os Anéis de Poder"
+  },
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "files": {
+    "guide": {
+      "path": "data/guide.json",
+      "sha256": "abd95e8c82d4f98fe2a165d28a16b099361447a608b17a08ce52b77e52612819",
+      "bytes": 56307
+    },
+    "deck": {
+      "path": "data/deck.json",
+      "sha256": "3b91380d41b0b0f2d6dd019a0d6039c023e857381d09187c7f0d9aeecf133dc5",
+      "bytes": 40571
+    }
+  }
+}

@@ -1,0 +1,1081 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/deck.v1.json",
+  "format": "bingedeck-deck/v1",
+  "id": "aneis-de-poder",
+  "version": "1.0.0",
+  "defaultLanguage": "pt",
+  "title": {
+    "pt": "Os Anéis de Poder — Super Trunfo (T1–T3)",
+    "en": "The Rings of Power — Top Trumps (S1–S3)"
+  },
+  "attributes": [
+    {
+      "key": "poder",
+      "label": "Poder / Magia",
+      "short": "Poder",
+      "higherWins": true
+    },
+    {
+      "key": "combate",
+      "label": "Combate",
+      "short": "Comb.",
+      "higherWins": true
+    },
+    {
+      "key": "estrategia",
+      "label": "Estratégia / Astúcia",
+      "short": "Estr.",
+      "higherWins": true
+    },
+    {
+      "key": "influencia",
+      "label": "Influência Política",
+      "short": "Infl.",
+      "higherWins": true
+    },
+    {
+      "key": "resiliencia",
+      "label": "Resiliência",
+      "short": "Resil.",
+      "higherWins": true
+    }
+  ],
+  "rules": {
+    "tie": "pot",
+    "special": [
+      {
+        "type": "super-trunfo",
+        "card": "tc_sauron",
+        "losesToLetter": "A"
+      }
+    ]
+  },
+  "factions": {
+    "Elfos": {
+      "a": "#efe8cf",
+      "b": "#b9ad85",
+      "accent": "#b8963e",
+      "ink": "#2b2416",
+      "pip": "✦"
+    },
+    "Anões": {
+      "a": "#a08c73",
+      "b": "#54453a",
+      "accent": "#d39a4a",
+      "ink": "#f6ead6",
+      "pip": "⚒"
+    },
+    "Númenor & Homens": {
+      "a": "#5584bd",
+      "b": "#1d3a63",
+      "accent": "#a9cdf0",
+      "ink": "#eef5ff",
+      "pip": "≋"
+    },
+    "Sombra & Mordor": {
+      "a": "#45302d",
+      "b": "#130a0a",
+      "accent": "#cf4a2f",
+      "ink": "#f3dcd6",
+      "pip": "◉"
+    },
+    "Istari & Hobbits": {
+      "a": "#719c57",
+      "b": "#2c4a25",
+      "accent": "#d6e39a",
+      "ink": "#f1f7e6",
+      "pip": "✶"
+    }
+  },
+  "cards": [
+    {
+      "id": "tc_galadriel",
+      "hubId": "galadriel",
+      "code": "1A",
+      "faction": "Elfos",
+      "name": "Galadriel",
+      "epithet": "Comandante dos Exércitos do Norte · Senhora de Lórien",
+      "race": "Elfa (Noldor)",
+      "realm": "Lindon → Valfenda → Lórien",
+      "actor": "Morfydd Clark",
+      "artifact": "Adaga de Finrod & Nenya (Anel da Água)",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-1)",
+      "sigil": "star",
+      "stats": {
+        "poder": 92,
+        "combate": 94,
+        "estrategia": 86,
+        "influencia": 90,
+        "resiliencia": 96
+      },
+      "t2Bio": "Perseguiu Sauron por séculos, descobriu sua identidade como Halbrand e recebeu Nenya para proteger os Elfos.",
+      "t3Bio": "Resgata Celeborn entre Gundabad e Barad-dûr, cura-o com Nenya e consolida Lórien diante da forja do Um Anel.",
+      "scene": "sea"
+    },
+    {
+      "id": "tc_elrond",
+      "hubId": "elrond",
+      "code": "1B",
+      "faction": "Elfos",
+      "name": "Elrond",
+      "epithet": "Arauto de Lindon & Fundador de Valfenda",
+      "race": "Meio-Elfo",
+      "realm": "Lindon → Eregion → Valfenda",
+      "actor": "Robert Aramayo",
+      "artifact": "Espada Élfica & Pergaminhos de Valfenda",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-2)",
+      "sigil": "scroll",
+      "stats": {
+        "poder": 78,
+        "combate": 84,
+        "estrategia": 95,
+        "influencia": 94,
+        "resiliencia": 90
+      },
+      "t2Bio": "Descobriu o mithril com Durin IV, liderou a defesa de Eregion e fundou o refúgio de Valfenda.",
+      "t3Bio": "Coordena a resistência élfica a partir de Valfenda e viaja a Númenor para costurar a grande aliança militar.",
+      "scene": "mountains"
+    },
+    {
+      "id": "tc_gilgalad",
+      "hubId": "gilgalad",
+      "code": "1C",
+      "faction": "Elfos",
+      "name": "Gil-galad",
+      "epithet": "Alto Rei dos Noldor na Terra-média",
+      "race": "Elfo (Noldor)",
+      "realm": "Lindon → Valfenda",
+      "actor": "Benjamin Walker",
+      "artifact": "Lança Aiglos & Vilya (Anel do Ar)",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-4)",
+      "sigil": "crown",
+      "stats": {
+        "poder": 88,
+        "combate": 91,
+        "estrategia": 90,
+        "influencia": 97,
+        "resiliencia": 89
+      },
+      "t2Bio": "Usou Vilya para curar Lindon e ergueu a espada em Valfenda declarando guerra aberta a Sauron.",
+      "t3Bio": "Sustenta os bastiões élficos com os Três Anéis e negocia diretamente com Ar-Pharazôn em Númenor.",
+      "scene": "harbor"
+    },
+    {
+      "id": "tc_celebrimbor",
+      "hubId": "celebrimbor",
+      "code": "1D",
+      "faction": "Elfos",
+      "name": "Celebrimbor",
+      "epithet": "Mestre Ferreiro de Ost-in-Edhil",
+      "race": "Elfo (Noldor)",
+      "realm": "Eregion (Ost-in-Edhil)",
+      "actor": "Charles Edwards",
+      "artifact": "Martelo de Fëanor & Forja de Eregion",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-3)",
+      "sigil": "anvil",
+      "stats": {
+        "poder": 84,
+        "combate": 55,
+        "estrategia": 76,
+        "influencia": 85,
+        "resiliencia": 78
+      },
+      "t2Bio": "Forjou os Três, os Sete e os Nove Anéis; resistiu à tortura de Sauron antes de morrer no cerco de Eregion.",
+      "t3Bio": "Seu corpo é encontrado por Galadriel em Barad-dûr; sua ciência de forja torna-se a chave para o Um Anel.",
+      "scene": "forge"
+    },
+    {
+      "id": "tc_celeborn",
+      "hubId": "celeborn",
+      "code": "2A",
+      "faction": "Elfos",
+      "name": "Celeborn",
+      "epithet": "Senhor Élfico de Lórien",
+      "race": "Elfo (Sinda)",
+      "realm": "Gundabad / Barad-dûr → Lórien",
+      "actor": "Jamie Campbell Bower",
+      "artifact": "Lâmina Sindarin & Vínculo com Lórien",
+      "debut": "T3 Ep.4",
+      "minT3Ep": 4,
+      "color": "color-mix(in srgb, var(--chart-1) 55%, var(--success))",
+      "sigil": "leaf",
+      "stats": {
+        "poder": 80,
+        "combate": 88,
+        "estrategia": 85,
+        "influencia": 84,
+        "resiliencia": 92
+      },
+      "t2Bio": "Considerado desaparecido por Galadriel desde as guerras anteriores.",
+      "t3Bio": "Encontrado preso após anos em cativeiro e curado por Galadriel com Nenya, reunindo-se em Lothlórien.",
+      "scene": "forest"
+    },
+    {
+      "id": "tc_cirdan",
+      "hubId": "gilgalad",
+      "code": "2B",
+      "faction": "Elfos",
+      "name": "Círdan",
+      "epithet": "Senhor dos Portos Cinzentos & Armador",
+      "race": "Elfo (Teleri)",
+      "realm": "Mithlond (Portos Cinzentos)",
+      "actor": "Ben Daniels",
+      "artifact": "Narya (Anel do Fogo)",
+      "debut": "T2 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-4)",
+      "sigil": "ship",
+      "stats": {
+        "poder": 86,
+        "combate": 70,
+        "estrategia": 88,
+        "influencia": 87,
+        "resiliencia": 94
+      },
+      "t2Bio": "Decidiu não destruir os Três Anéis e assumiu a guarda de Narya para conter o definhamento em Lindon.",
+      "t3Bio": "Mantém os Portos Cinzentos seguros como elo naval dos Elfos durante a guerra.",
+      "scene": "harbor"
+    },
+    {
+      "id": "tc_arondir",
+      "hubId": "southlands",
+      "code": "2C",
+      "faction": "Elfos",
+      "name": "Arondir",
+      "epithet": "Vigia Silvano das Terras do Sul",
+      "race": "Elfo (Silvano)",
+      "realm": "Terras do Sul → Pelargir → Gundabad",
+      "actor": "Ismael Cruz Córdova",
+      "artifact": "Arco Silvano & Adaga de Madeira",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--link)",
+      "sigil": "bow",
+      "stats": {
+        "poder": 64,
+        "combate": 92,
+        "estrategia": 80,
+        "influencia": 68,
+        "resiliencia": 91
+      },
+      "t2Bio": "Protegeu os camponeses do Sul, sobreviveu à erupção de Orodruin e aos ferimentos graves no cerco de Eregion.",
+      "t3Bio": "Acompanha Galadriel na infiltração de Gundabad e enfrenta o dilema trágico de ver Theo corrompido.",
+      "scene": "forest"
+    },
+    {
+      "id": "tc_adar",
+      "hubId": "adar",
+      "code": "2D",
+      "faction": "Sombra & Mordor",
+      "name": "Adar",
+      "epithet": "Pai dos Uruks · Criador de Mordor",
+      "race": "Moriondor (Elfo Corrompido)",
+      "realm": "Ermos do Norte → Mordor → Eregion",
+      "actor": "Joseph Mawle / Sam Hazeldine",
+      "artifact": "Espada Negra & Coroa de Morgoth (breve)",
+      "debut": "T1 Ep.3",
+      "minT3Ep": 0,
+      "color": "var(--chart-5)",
+      "sigil": "sword",
+      "stats": {
+        "poder": 76,
+        "combate": 89,
+        "estrategia": 87,
+        "influencia": 83,
+        "resiliencia": 88
+      },
+      "t2Bio": "Abriu Mordor, liderou o cerco de Eregion e chegou a empunhar Nenya antes de ser traído por seus Orcs.",
+      "t3Bio": "Morto no fim da T2, sua rebelião contra o sacrifício de Orcs inspira desertores como Marnûkh.",
+      "scene": "volcano"
+    },
+    {
+      "id": "tc_sauron",
+      "hubId": "sauron",
+      "code": "3A",
+      "faction": "Sombra & Mordor",
+      "name": "Sauron",
+      "epithet": "Halbrand · Annatar · Senhor do Escuro",
+      "race": "Maia (Aulë)",
+      "realm": "Belegaer → Eregion → Barad-dûr",
+      "actor": "Charlie Vickers",
+      "artifact": "O Um Anel & Os Nove Anéis",
+      "debut": "T1 Ep.2",
+      "minT3Ep": 0,
+      "color": "var(--error)",
+      "sigil": "ring",
+      "stats": {
+        "poder": 99,
+        "combate": 95,
+        "estrategia": 99,
+        "influencia": 98,
+        "resiliencia": 99
+      },
+      "t2Bio": "Manipulou Celebrimbor como Annatar, criou os Sete e os Nove Anéis e tomou o exército Orc após a morte de Adar.",
+      "t3Bio": "Forja o Um Anel em Orodruin e, diante da armada de Númenor, se rende estrategicamente a Pharazôn para destruir a ilha por dentro.",
+      "scene": "volcano"
+    },
+    {
+      "id": "tc_khamul",
+      "hubId": "khamul",
+      "code": "3B",
+      "faction": "Sombra & Mordor",
+      "name": "Khamûl",
+      "epithet": "Senhor de Rhûn · Proto-Nazgûl",
+      "race": "Homem (Espectro em ascensão)",
+      "realm": "Rhûn → Mordor",
+      "actor": "Elenco T3",
+      "artifact": "Um dos Nove Anéis dos Homens",
+      "debut": "T3 Ep.1",
+      "minT3Ep": 1,
+      "color": "color-mix(in srgb, var(--error) 65%, var(--chart-4))",
+      "sigil": "crown",
+      "stats": {
+        "poder": 85,
+        "combate": 88,
+        "estrategia": 82,
+        "influencia": 79,
+        "resiliencia": 87
+      },
+      "t2Bio": "Os Nove Anéis caem em poder de Sauron ao término da T2.",
+      "t3Bio": "Recrutado por Sauron em Rhûn para liderar os servos dos Nove; trava duelo decisivo contra Gandalf e Pallando.",
+      "scene": "desert"
+    },
+    {
+      "id": "tc_marnukh",
+      "hubId": "marnukh",
+      "code": "3C",
+      "faction": "Sombra & Mordor",
+      "name": "Marnûkh",
+      "epithet": "Comandante Orc Dissidente & Poeta",
+      "race": "Uruk / Orc",
+      "realm": "Mordor → Khazad-dûm → Gundabad",
+      "actor": "Elenco T3",
+      "artifact": "Armadura de Comandante & Lâmina Orc",
+      "debut": "T3 Ep.1",
+      "minT3Ep": 1,
+      "color": "color-mix(in srgb, var(--chart-5) 60%, var(--warning))",
+      "sigil": "sword",
+      "stats": {
+        "poder": 48,
+        "combate": 83,
+        "estrategia": 79,
+        "influencia": 62,
+        "resiliencia": 82
+      },
+      "t2Bio": "Serviu nas legiões Orc após a queda de Adar.",
+      "t3Bio": "Deserta para Khazad-dûm temendo os testes letais do Um Anel e guia Galadriel e Arondir em Gundabad.",
+      "scene": "mountains"
+    },
+    {
+      "id": "tc_pallando",
+      "hubId": "pallando",
+      "code": "3D",
+      "faction": "Istari & Hobbits",
+      "name": "Pallando (Mago Sombrio)",
+      "epithet": "Mago Azul · Senhor das Areias de Rhûn",
+      "race": "Maia (Istar)",
+      "realm": "Deserto de Rhûn",
+      "actor": "Ciarán Hinds",
+      "artifact": "Cajado & Anel de Mago Azul",
+      "debut": "T2 Ep.2",
+      "minT3Ep": 0,
+      "color": "color-mix(in srgb, var(--chart-4) 55%, var(--chart-6))",
+      "sigil": "staff",
+      "stats": {
+        "poder": 94,
+        "combate": 78,
+        "estrategia": 89,
+        "influencia": 86,
+        "resiliencia": 82
+      },
+      "t2Bio": "Caçou o Estranho em Rhûn buscando subjugar os outros Istari e dominar o Leste.",
+      "t3Bio": "Recusa-se a ceder totalmente a Sauron no confronto final e tomba contra Khamûl, deixando seu anel para Gandalf.",
+      "scene": "desert"
+    },
+    {
+      "id": "tc_durin4",
+      "hubId": "durin",
+      "code": "4A",
+      "faction": "Anões",
+      "name": "Durin IV",
+      "epithet": "Príncipe Herdeiro de Khazad-dûm",
+      "race": "Anão (Povo de Durin)",
+      "realm": "Khazad-dûm (Moria)",
+      "actor": "Owain Arthur",
+      "artifact": "Machado Real de Moria",
+      "debut": "T1 Ep.2",
+      "minT3Ep": 0,
+      "color": "var(--warning)",
+      "sigil": "axe",
+      "stats": {
+        "poder": 60,
+        "combate": 89,
+        "estrategia": 81,
+        "influencia": 84,
+        "resiliencia": 93
+      },
+      "t2Bio": "Descobriu o mithril com Elrond, tentou conter a cobiça de seu pai e sobreviveu ao despertar do Balrog.",
+      "t3Bio": "Enfrenta o retorno de seu irmão mais velho Thráin e acaba banido de Khazad-dûm após uma disputa sucessória.",
+      "scene": "halls"
+    },
+    {
+      "id": "tc_disa",
+      "hubId": "durin",
+      "code": "4B",
+      "faction": "Anões",
+      "name": "Disa",
+      "epithet": "Princesa & Cantora da Rocha de Moria",
+      "race": "Anã (Povo de Durin)",
+      "realm": "Khazad-dûm (Moria)",
+      "actor": "Sophia Nomvete",
+      "artifact": "Ressonância das Montanhas (Canto)",
+      "debut": "T1 Ep.2",
+      "minT3Ep": 0,
+      "color": "var(--warning)",
+      "sigil": "gem",
+      "stats": {
+        "poder": 72,
+        "combate": 66,
+        "estrategia": 88,
+        "influencia": 86,
+        "resiliencia": 91
+      },
+      "t2Bio": "Pressentiu o perigo oculto nas profundezas e foi a principal voz contra a corrupção do Anel em Moria.",
+      "t3Bio": "Permanece ao lado de Durin IV contra as intrigas de Thráin e é banida com ele no Ep. 7.",
+      "scene": "halls"
+    },
+    {
+      "id": "tc_durin3",
+      "hubId": "durin",
+      "code": "4C",
+      "faction": "Anões",
+      "name": "Durin III",
+      "epithet": "Rei Sob a Montanha (Sacrificado)",
+      "race": "Anão (Povo de Durin)",
+      "realm": "Khazad-dûm (Moria)",
+      "actor": "Peter Mullan",
+      "artifact": "Um dos Sete Anéis dos Anões",
+      "debut": "T1 Ep.2",
+      "minT3Ep": 0,
+      "color": "var(--chart-2)",
+      "sigil": "hammer",
+      "stats": {
+        "poder": 75,
+        "combate": 86,
+        "estrategia": 74,
+        "influencia": 91,
+        "resiliencia": 88
+      },
+      "t2Bio": "Aceitou um dos Sete, despertou o Balrog por ganância e retirou o anel a tempo para se sacrificar pelo filho.",
+      "t3Bio": "Sua morte abriu o vácuo sucessório explorado por Thráin na T3.",
+      "scene": "halls"
+    },
+    {
+      "id": "tc_thrain",
+      "hubId": "durin",
+      "code": "4D",
+      "faction": "Anões",
+      "name": "Thráin",
+      "epithet": "Irmão Mais Velho Exilado de Durin IV",
+      "race": "Anão (Povo de Durin)",
+      "realm": "Khazad-dûm (Moria)",
+      "actor": "Elenco T3",
+      "artifact": "Trono em Disputa de Moria",
+      "debut": "T3 Ep.1",
+      "minT3Ep": 1,
+      "color": "color-mix(in srgb, var(--warning) 65%, var(--error))",
+      "sigil": "crown",
+      "stats": {
+        "poder": 58,
+        "combate": 82,
+        "estrategia": 87,
+        "influencia": 85,
+        "resiliencia": 80
+      },
+      "t2Bio": "Afastado da linha direta antes dos acontecimentos da T1 e T2.",
+      "t3Bio": "Retorna após o vácuo deixado por Durin III, conspira em segredo com emissários dos Anéis e bane Durin IV e Disa.",
+      "scene": "mountains"
+    },
+    {
+      "id": "tc_gandalf",
+      "hubId": "gandalf",
+      "code": "5A",
+      "faction": "Istari & Hobbits",
+      "name": "Gandalf (O Estranho)",
+      "epithet": "Mago Cinzento · Portador do Fogo Secreto",
+      "race": "Maia (Istar)",
+      "realm": "Rhovanion → Rhûn",
+      "actor": "Daniel Weyman",
+      "artifact": "Cajado de Rhûn & Anel de Pallando",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-6)",
+      "sigil": "staff",
+      "stats": {
+        "poder": 96,
+        "combate": 82,
+        "estrategia": 91,
+        "influencia": 85,
+        "resiliencia": 95
+      },
+      "t2Bio": "Caiu em meteoro, foi guiado por Nori e Tom Bombadil em Rhûn e descobriu seu nome verdadeiro: Gandalf.",
+      "t3Bio": "Compreende a missão espiritual dos Istari, resiste às ilusões de Sauron e toma o anel de Pallando para libertar acólitos.",
+      "scene": "night"
+    },
+    {
+      "id": "tc_bombadil",
+      "hubId": "gandalf",
+      "code": "5B",
+      "faction": "Istari & Hobbits",
+      "name": "Tom Bombadil",
+      "epithet": "O Mais Velho · Guardião Sem Fronteiras",
+      "race": "Entidade Ancestral (Iarwain)",
+      "realm": "Ermos de Rhûn",
+      "actor": "Rory Kinnear",
+      "artifact": "Canções Primordiais da Terra",
+      "debut": "T2 Ep.4",
+      "minT3Ep": 0,
+      "color": "var(--success)",
+      "sigil": "leaf",
+      "stats": {
+        "poder": 95,
+        "combate": 50,
+        "estrategia": 84,
+        "influencia": 65,
+        "resiliencia": 99
+      },
+      "t2Bio": "Acolheu Gandalf no deserto de Rhûn e o ensinou que o verdadeiro poder vem do propósito, não da dominação.",
+      "t3Bio": "Permanece como força enigmática à margem das guerras pelo Anel.",
+      "scene": "forest"
+    },
+    {
+      "id": "tc_nori",
+      "hubId": "harfoots",
+      "code": "5C",
+      "faction": "Istari & Hobbits",
+      "name": "Nori Brandyfoot",
+      "epithet": "Exploradora dos Pés-Peludos",
+      "race": "Pé-Peludo (Hobbit)",
+      "realm": "Rhovanion → Rhûn",
+      "actor": "Markella Kavenagh",
+      "artifact": "Diário de Migração & Coragem",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--success)",
+      "sigil": "leaf",
+      "stats": {
+        "poder": 22,
+        "combate": 28,
+        "estrategia": 78,
+        "influencia": 66,
+        "resiliencia": 92
+      },
+      "t2Bio": "Ajudou o Estranho desde a queda do meteoro até os Cascalhos em Rhûn, onde se despediram.",
+      "t3Bio": "Fora de tela na T3, mas tão marcante para Gandalf que Sauron assume sua imagem numa ilusão psicológica.",
+      "scene": "meadow"
+    },
+    {
+      "id": "tc_poppy",
+      "hubId": "harfoots",
+      "code": "5D",
+      "faction": "Istari & Hobbits",
+      "name": "Poppy Proudfellow",
+      "epithet": "Cantora de Mapas dos Pés-Peludos",
+      "race": "Pé-Peludo (Hobbit)",
+      "realm": "Rhovanion → Rhûn",
+      "actor": "Megan Richards",
+      "artifact": "Canção da Estrada & Laços com os Cascalhos",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--chart-3)",
+      "sigil": "scroll",
+      "stats": {
+        "poder": 18,
+        "combate": 24,
+        "estrategia": 74,
+        "influencia": 64,
+        "resiliencia": 90
+      },
+      "t2Bio": "Cruzou Rhovanion até Rhûn para apoiar Nori e encontrou parentes entre os Cascalhos (Stoors).",
+      "t3Bio": "Permanece com o povo pequeno em busca de um lar seguro longe da guerra.",
+      "scene": "meadow"
+    },
+    {
+      "id": "tc_elendil",
+      "hubId": "numenor_fiel",
+      "code": "6A",
+      "faction": "Númenor & Homens",
+      "name": "Elendil",
+      "epithet": "Capitão Naval & Líder dos Fiéis",
+      "race": "Homem (Dúnadan)",
+      "realm": "Númenor → Terras do Sul → Umbar",
+      "actor": "Lloyd Owen",
+      "artifact": "Narsil (A Chama Branca)",
+      "debut": "T1 Ep.3",
+      "minT3Ep": 0,
+      "color": "var(--primary)",
+      "sigil": "sword",
+      "stats": {
+        "poder": 56,
+        "combate": 91,
+        "estrategia": 88,
+        "influencia": 86,
+        "resiliencia": 95
+      },
+      "t2Bio": "Resgatou Galadriel no mar, lutou em Orodruin e fugiu de Númenor levando a espada Narsil confiada por Míriel.",
+      "t3Bio": "Lidera a resistência dos Fiéis e desembarca na costa da Terra-média ao lado dos filhos na Grande Armada.",
+      "scene": "harbor"
+    },
+    {
+      "id": "tc_miriel",
+      "hubId": "numenor_fiel",
+      "code": "6B",
+      "faction": "Númenor & Homens",
+      "name": "Rainha Míriel",
+      "epithet": "Rainha do Mar · Portadora da Visão",
+      "race": "Humana (Dúnadan)",
+      "realm": "Númenor",
+      "actor": "Cynthia Addai-Robinson",
+      "artifact": "Palantír & Cetro Real",
+      "debut": "T1 Ep.3",
+      "minT3Ep": 0,
+      "color": "var(--primary)",
+      "sigil": "crown",
+      "stats": {
+        "poder": 52,
+        "combate": 58,
+        "estrategia": 85,
+        "influencia": 90,
+        "resiliencia": 94
+      },
+      "t2Bio": "Ficou cega em Orodruin, sobreviveu ao verme do abismo e entregou Narsil a Elendil antes de ser presa.",
+      "t3Bio": "Forçada por Pharazôn a um casamento político para legitimar o regime enquanto os Fiéis resistem.",
+      "scene": "city"
+    },
+    {
+      "id": "tc_isildur",
+      "hubId": "southlands",
+      "code": "6C",
+      "faction": "Númenor & Homens",
+      "name": "Isildur",
+      "epithet": "Cavaleiro de Númenor & Sobrevivente",
+      "race": "Homem (Dúnadan)",
+      "realm": "Númenor → Pelargir → Umbar",
+      "actor": "Maxim Baldry",
+      "artifact": "Espada Númenóreana",
+      "debut": "T1 Ep.3",
+      "minT3Ep": 0,
+      "color": "var(--link)",
+      "sigil": "shield",
+      "stats": {
+        "poder": 50,
+        "combate": 87,
+        "estrategia": 80,
+        "influencia": 78,
+        "resiliencia": 92
+      },
+      "t2Bio": "Dado como morto em Orodruin, sobreviveu em Pelargir ao lado de Arondir e Theo até a chegada de Kemen.",
+      "t3Bio": "Reintegra-se aos Fiéis com Elendil e Anárion na campanha naval rumo à Terra-média.",
+      "scene": "sea"
+    },
+    {
+      "id": "tc_anarion",
+      "hubId": "numenor_fiel",
+      "code": "6D",
+      "faction": "Númenor & Homens",
+      "name": "Anárion",
+      "epithet": "Filho Fiel de Elendil",
+      "race": "Homem (Dúnadan)",
+      "realm": "Oeste de Númenor → Terra-média",
+      "actor": "Elenco T3",
+      "artifact": "Armadura dos Fiéis",
+      "debut": "T3 Ep.2",
+      "minT3Ep": 2,
+      "color": "var(--chart-1)",
+      "sigil": "shield",
+      "stats": {
+        "poder": 46,
+        "combate": 84,
+        "estrategia": 81,
+        "influencia": 76,
+        "resiliencia": 88
+      },
+      "t2Bio": "Atuava junto aos Fiéis nas regiões ocidentais de Númenor.",
+      "t3Bio": "Entra na linha de frente da resistência ao lado de Elendil e Isildur.",
+      "scene": "city"
+    },
+    {
+      "id": "tc_pharazon",
+      "hubId": "pharazon",
+      "code": "7A",
+      "faction": "Númenor & Homens",
+      "name": "Ar-Pharazôn",
+      "epithet": "Rei Usurpador · Senhor da Grande Armada",
+      "race": "Homem (Dúnadan)",
+      "realm": "Númenor → Costa da Terra-média",
+      "actor": "Trystan Gravelle",
+      "artifact": "Coroa Imperial & Frota de Númenor",
+      "debut": "T1 Ep.3",
+      "minT3Ep": 0,
+      "color": "color-mix(in srgb, var(--warning) 45%, var(--error))",
+      "sigil": "ship",
+      "stats": {
+        "poder": 48,
+        "combate": 78,
+        "estrategia": 91,
+        "influencia": 97,
+        "resiliencia": 84
+      },
+      "t2Bio": "Manipulou a Grande Águia para usurpar Míriel e transformou Pelargir em posto avançado imperial.",
+      "t3Bio": "Casa-se com Míriel, ergue uma armada imensa para humilhar Sauron e cai na armadilha de aceitar sua rendição.",
+      "scene": "city"
+    },
+    {
+      "id": "tc_kemen",
+      "hubId": "pharazon",
+      "code": "7B",
+      "faction": "Númenor & Homens",
+      "name": "Kemen",
+      "epithet": "Herdeiro Imperial & Governador de Pelargir",
+      "race": "Homem (Dúnadan)",
+      "realm": "Númenor → Pelargir",
+      "actor": "Leon Wadham",
+      "artifact": "Édito Imperial de Númenor",
+      "debut": "T1 Ep.4",
+      "minT3Ep": 0,
+      "color": "color-mix(in srgb, var(--warning) 45%, var(--error))",
+      "sigil": "scroll",
+      "stats": {
+        "poder": 30,
+        "combate": 64,
+        "estrategia": 72,
+        "influencia": 80,
+        "resiliencia": 68
+      },
+      "t2Bio": "Matou Valandil durante a repressão aos Fiéis e assumiu o controle militar de Pelargir.",
+      "t3Bio": "É oficializado por Pharazôn como herdeiro enquanto o regime endurece contra os Fiéis.",
+      "scene": "harbor"
+    },
+    {
+      "id": "tc_earien",
+      "hubId": "numenor_fiel",
+      "code": "7C",
+      "faction": "Númenor & Homens",
+      "name": "Eärien",
+      "epithet": "Arquiteta da Guilda & Aliada Oculta",
+      "race": "Humana (Dúnadan)",
+      "realm": "Armenelos (Númenor)",
+      "actor": "Ema Horvath",
+      "artifact": "Acesso ao Palantír",
+      "debut": "T1 Ep.3",
+      "minT3Ep": 0,
+      "color": "var(--chart-5)",
+      "sigil": "gem",
+      "stats": {
+        "poder": 38,
+        "combate": 35,
+        "estrategia": 77,
+        "influencia": 75,
+        "resiliencia": 85
+      },
+      "t2Bio": "Alinhou-se inicialmente a Pharazôn, mas avisou Elendil a tempo de sua fuga com Narsil.",
+      "t3Bio": "Revela ter ajudado os Fiéis às escondidas e escolhe sacrificar a própria vida no Ep. 2 para proteger Míriel.",
+      "scene": "city"
+    },
+    {
+      "id": "tc_theo",
+      "hubId": "southlands",
+      "code": "7D",
+      "faction": "Númenor & Homens",
+      "name": "Theo",
+      "epithet": "Jovem Líder das Terras do Sul (Corrompido)",
+      "race": "Homem (Sul-terreno)",
+      "realm": "Terras do Sul → Pelargir → Gundabad",
+      "actor": "Tyroe Muhafidin",
+      "artifact": "Empunhou a Chave Negra / Anel na T3",
+      "debut": "T1 Ep.1",
+      "minT3Ep": 0,
+      "color": "var(--error)",
+      "sigil": "ring",
+      "stats": {
+        "poder": 68,
+        "combate": 79,
+        "estrategia": 65,
+        "influencia": 72,
+        "resiliencia": 71
+      },
+      "t2Bio": "Assumiu a liderança dos refugiados em Pelargir após a perda de Bronwyn.",
+      "t3Bio": "Seduzido por promessas de poder de Sauron contra Númenor, sucumbe à influência de um anel e enfrenta Arondir.",
+      "scene": "volcano"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "attributes": {
+        "poder": {
+          "label": "Power / Magic",
+          "short": "Power"
+        },
+        "combate": {
+          "label": "Combat",
+          "short": "Comb."
+        },
+        "estrategia": {
+          "label": "Strategy / Cunning",
+          "short": "Strat."
+        },
+        "influencia": {
+          "label": "Political Influence",
+          "short": "Infl."
+        },
+        "resiliencia": {
+          "label": "Resilience",
+          "short": "Resil."
+        }
+      },
+      "cards": {
+        "tc_galadriel": {
+          "epithet": "Commander of the Northern Armies · Lady of Lórien",
+          "race": "Elf (Noldor)",
+          "realm": "Lindon → Rivendell → Lórien",
+          "artifact": "Finrod’s Dagger & Nenya (Ring of Water)",
+          "t2Bio": "Hunted Sauron for centuries, uncovered his identity as Halbrand and received Nenya to protect the Elves.",
+          "t3Bio": "Rescues Celeborn between Gundabad and Barad-dûr, heals him with Nenya and secures Lórien as the One Ring is forged."
+        },
+        "tc_elrond": {
+          "epithet": "Herald of Lindon & Founder of Rivendell",
+          "race": "Half-elven",
+          "realm": "Lindon → Eregion → Rivendell",
+          "artifact": "Elven Sword & Scrolls of Rivendell",
+          "t2Bio": "Discovered mithril with Durin IV, led the defense of Eregion and founded the refuge of Rivendell.",
+          "t3Bio": "Coordinates the Elven resistance from Rivendell and travels to Númenor to forge the great military alliance."
+        },
+        "tc_gilgalad": {
+          "epithet": "High King of the Noldor in Middle-earth",
+          "race": "Elf (Noldor)",
+          "realm": "Lindon → Rivendell",
+          "artifact": "The Spear Aiglos & Vilya (Ring of Air)",
+          "t2Bio": "Used Vilya to heal Lindon and raised his sword in Rivendell, declaring open war on Sauron.",
+          "t3Bio": "Upholds the Elven strongholds with the Three Rings and negotiates directly with Ar-Pharazôn in Númenor."
+        },
+        "tc_celebrimbor": {
+          "epithet": "Master Smith of Ost-in-Edhil",
+          "race": "Elf (Noldor)",
+          "realm": "Eregion (Ost-in-Edhil)",
+          "artifact": "Hammer of Fëanor & the Forge of Eregion",
+          "t2Bio": "Forged the Three, the Seven and the Nine Rings; endured Sauron’s torment before dying in the siege of Eregion.",
+          "t3Bio": "Galadriel finds his body in Barad-dûr; his forging knowledge becomes the key to the One Ring."
+        },
+        "tc_celeborn": {
+          "epithet": "Elven Lord of Lórien",
+          "race": "Elf (Sinda)",
+          "realm": "Gundabad / Barad-dûr → Lórien",
+          "artifact": "Sindarin Blade & Bond with Lórien",
+          "debut": "S3 E4",
+          "t2Bio": "Believed lost by Galadriel since the earlier wars.",
+          "t3Bio": "Found imprisoned after years of captivity and healed by Galadriel with Nenya, reuniting in Lothlórien."
+        },
+        "tc_cirdan": {
+          "epithet": "Lord of the Grey Havens & Shipwright",
+          "race": "Elf (Teleri)",
+          "realm": "Mithlond (Grey Havens)",
+          "artifact": "Narya (Ring of Fire)",
+          "t2Bio": "Chose not to destroy the Three Rings and took guard of Narya to hold back the fading in Lindon.",
+          "t3Bio": "Keeps the Grey Havens safe as the Elves’ naval link during the war."
+        },
+        "tc_arondir": {
+          "epithet": "Silvan Watcher of the Southlands",
+          "race": "Elf (Silvan)",
+          "realm": "Southlands → Pelargir → Gundabad",
+          "artifact": "Silvan Bow & Wooden Dagger",
+          "t2Bio": "Protected the villagers of the South, survived the eruption of Orodruin and grave wounds in the siege of Eregion.",
+          "t3Bio": "Joins Galadriel in infiltrating Gundabad and faces the tragic dilemma of seeing Theo corrupted."
+        },
+        "tc_adar": {
+          "epithet": "Father of the Uruks · Maker of Mordor",
+          "race": "Moriondor (Corrupted Elf)",
+          "realm": "Northern Waste → Mordor → Eregion",
+          "artifact": "Black Sword & Crown of Morgoth (briefly)",
+          "t2Bio": "Unleashed Mordor, led the siege of Eregion and even wielded Nenya before being betrayed by his Orcs.",
+          "t3Bio": "Dead at the end of S2, his rebellion against the sacrifice of Orcs inspires deserters like Marnûkh."
+        },
+        "tc_sauron": {
+          "epithet": "Halbrand · Annatar · Dark Lord",
+          "race": "Maia (of Aulë)",
+          "realm": "Belegaer → Eregion → Barad-dûr",
+          "artifact": "The One Ring & the Nine Rings",
+          "t2Bio": "Manipulated Celebrimbor as Annatar, created the Seven and the Nine Rings and took over the Orc army after Adar’s death.",
+          "t3Bio": "Forges the One Ring in Orodruin and, facing the armada of Númenor, strategically surrenders to Pharazôn to destroy the island from within."
+        },
+        "tc_khamul": {
+          "epithet": "Lord of Rhûn · Proto-Nazgûl",
+          "race": "Man (rising Wraith)",
+          "realm": "Rhûn → Mordor",
+          "actor": "S3 cast",
+          "artifact": "One of the Nine Rings of Men",
+          "t2Bio": "The Nine Rings fall into Sauron’s hands at the end of S2.",
+          "t3Bio": "Recruited by Sauron in Rhûn to lead the servants of the Nine; fights a decisive duel against Gandalf and Pallando."
+        },
+        "tc_marnukh": {
+          "epithet": "Dissident Orc Commander & Poet",
+          "race": "Uruk / Orc",
+          "realm": "Mordor → Khazad-dûm → Gundabad",
+          "actor": "S3 cast",
+          "artifact": "Commander’s Armor & Orc Blade",
+          "t2Bio": "Served in the Orc legions after Adar’s fall.",
+          "t3Bio": "Deserts to Khazad-dûm fearing the lethal tests of the One Ring and guides Galadriel and Arondir through Gundabad."
+        },
+        "tc_pallando": {
+          "name": "Pallando (Dark Wizard)",
+          "epithet": "Blue Wizard · Lord of the Sands of Rhûn",
+          "race": "Maia (Istar)",
+          "realm": "Desert of Rhûn",
+          "artifact": "Staff & Ring of the Blue Wizard",
+          "t2Bio": "Hunted the Stranger in Rhûn, seeking to subdue the other Istari and dominate the East.",
+          "t3Bio": "Refuses to yield fully to Sauron in the final confrontation and falls against Khamûl, leaving his ring to Gandalf."
+        },
+        "tc_durin4": {
+          "epithet": "Crown Prince of Khazad-dûm",
+          "race": "Dwarf (Durin’s Folk)",
+          "realm": "Khazad-dûm (Moria)",
+          "artifact": "Royal Axe of Moria",
+          "t2Bio": "Discovered mithril with Elrond, tried to restrain his father’s greed and survived the Balrog’s awakening.",
+          "t3Bio": "Faces the return of his elder brother Thráin and is banished from Khazad-dûm after a succession dispute."
+        },
+        "tc_disa": {
+          "epithet": "Princess & Stone-singer of Moria",
+          "race": "Dwarf (Durin’s Folk)",
+          "realm": "Khazad-dûm (Moria)",
+          "artifact": "Resonance of the Mountains (Song)",
+          "t2Bio": "Sensed the danger hidden in the depths and was the leading voice against the Ring’s corruption in Moria.",
+          "t3Bio": "Stands by Durin IV against Thráin’s schemes and is banished with him in E7."
+        },
+        "tc_durin3": {
+          "epithet": "King under the Mountain (Sacrificed)",
+          "race": "Dwarf (Durin’s Folk)",
+          "realm": "Khazad-dûm (Moria)",
+          "artifact": "One of the Seven Dwarf Rings",
+          "t2Bio": "Accepted one of the Seven, awakened the Balrog through greed and removed the ring in time to sacrifice himself for his son.",
+          "t3Bio": "His death opened the succession vacuum exploited by Thráin in S3."
+        },
+        "tc_thrain": {
+          "epithet": "Exiled Elder Brother of Durin IV",
+          "race": "Dwarf (Durin’s Folk)",
+          "realm": "Khazad-dûm (Moria)",
+          "actor": "S3 cast",
+          "artifact": "The Contested Throne of Moria",
+          "t2Bio": "Removed from the direct line before the events of S1 and S2.",
+          "t3Bio": "Returns after the vacuum left by Durin III, secretly conspires with the Rings’ emissaries and banishes Durin IV and Disa."
+        },
+        "tc_gandalf": {
+          "name": "Gandalf (The Stranger)",
+          "epithet": "Grey Wizard · Bearer of the Secret Fire",
+          "race": "Maia (Istar)",
+          "realm": "Rhovanion → Rhûn",
+          "artifact": "Staff of Rhûn & Pallando’s Ring",
+          "t2Bio": "Fell as a meteor, was guided by Nori and Tom Bombadil in Rhûn and discovered his true name: Gandalf.",
+          "t3Bio": "Grasps the spiritual mission of the Istari, resists Sauron’s illusions and takes Pallando’s ring to free acolytes."
+        },
+        "tc_bombadil": {
+          "epithet": "The Eldest · Guardian Without Borders",
+          "race": "Ancient Being (Iarwain)",
+          "realm": "Wilds of Rhûn",
+          "artifact": "Primordial Songs of the Earth",
+          "t2Bio": "Took Gandalf in in the desert of Rhûn and taught him that true power comes from purpose, not domination.",
+          "t3Bio": "Remains an enigmatic force at the margins of the wars of the Ring."
+        },
+        "tc_nori": {
+          "epithet": "Harfoot Explorer",
+          "race": "Harfoot (Hobbit)",
+          "realm": "Rhovanion → Rhûn",
+          "artifact": "Migration Journal & Courage",
+          "t2Bio": "Helped the Stranger from the meteor’s fall to the Stoors in Rhûn, where they said goodbye.",
+          "t3Bio": "Off-screen in S3, yet so important to Gandalf that Sauron takes her form in a psychological illusion."
+        },
+        "tc_poppy": {
+          "epithet": "Harfoot Map-singer",
+          "race": "Harfoot (Hobbit)",
+          "realm": "Rhovanion → Rhûn",
+          "artifact": "Song of the Road & Ties with the Stoors",
+          "t2Bio": "Crossed Rhovanion to Rhûn to support Nori and found kin among the Stoors.",
+          "t3Bio": "Stays with the little folk in search of a safe home far from the war."
+        },
+        "tc_elendil": {
+          "epithet": "Naval Captain & Leader of the Faithful",
+          "race": "Man (Dúnadan)",
+          "realm": "Númenor → Southlands → Umbar",
+          "artifact": "Narsil (The White Flame)",
+          "t2Bio": "Rescued Galadriel at sea, fought at Orodruin and fled Númenor carrying the sword Narsil entrusted to him by Míriel.",
+          "t3Bio": "Leads the resistance of the Faithful and lands on the coast of Middle-earth with his sons in the Great Armada."
+        },
+        "tc_miriel": {
+          "name": "Queen Míriel",
+          "epithet": "Queen of the Sea · Bearer of the Vision",
+          "race": "Woman (Dúnadan)",
+          "realm": "Númenor",
+          "artifact": "Palantír & Royal Scepter",
+          "t2Bio": "Blinded at Orodruin, survived the abyssal worm and handed Narsil to Elendil before being imprisoned.",
+          "t3Bio": "Forced by Pharazôn into a political marriage to legitimize the regime while the Faithful resist."
+        },
+        "tc_isildur": {
+          "epithet": "Knight of Númenor & Survivor",
+          "race": "Man (Dúnadan)",
+          "realm": "Númenor → Pelargir → Umbar",
+          "artifact": "Númenórean Sword",
+          "t2Bio": "Presumed dead at Orodruin, he survived in Pelargir alongside Arondir and Theo until Kemen arrived.",
+          "t3Bio": "Rejoins the Faithful with Elendil and Anárion in the naval campaign toward Middle-earth."
+        },
+        "tc_anarion": {
+          "epithet": "Faithful Son of Elendil",
+          "race": "Man (Dúnadan)",
+          "realm": "Western Númenor → Middle-earth",
+          "actor": "S3 cast",
+          "artifact": "Armor of the Faithful",
+          "debut": "S3 E2",
+          "t2Bio": "Worked alongside the Faithful in the western regions of Númenor.",
+          "t3Bio": "Steps onto the front line of the resistance alongside Elendil and Isildur."
+        },
+        "tc_pharazon": {
+          "epithet": "Usurper King · Lord of the Great Armada",
+          "race": "Man (Dúnadan)",
+          "realm": "Númenor → Coast of Middle-earth",
+          "artifact": "Imperial Crown & Fleet of Númenor",
+          "t2Bio": "Manipulated the Great Eagle to usurp Míriel and turned Pelargir into an imperial outpost.",
+          "t3Bio": "Marries Míriel, raises an immense armada to humble Sauron and falls into the trap of accepting his surrender."
+        },
+        "tc_kemen": {
+          "epithet": "Imperial Heir & Governor of Pelargir",
+          "race": "Man (Dúnadan)",
+          "realm": "Númenor → Pelargir",
+          "artifact": "Imperial Edict of Númenor",
+          "t2Bio": "Killed Valandil during the crackdown on the Faithful and took military control of Pelargir.",
+          "t3Bio": "Is officially named heir by Pharazôn as the regime hardens against the Faithful."
+        },
+        "tc_earien": {
+          "epithet": "Builders’ Guild Architect & Hidden Ally",
+          "race": "Woman (Dúnadan)",
+          "realm": "Armenelos (Númenor)",
+          "artifact": "Access to the Palantír",
+          "t2Bio": "At first sided with Pharazôn, but warned Elendil in time for his escape with Narsil.",
+          "t3Bio": "Reveals she secretly helped the Faithful and chooses to sacrifice her own life in E2 to protect Míriel."
+        },
+        "tc_theo": {
+          "epithet": "Young Leader of the Southlands (Corrupted)",
+          "race": "Man (Southlander)",
+          "realm": "Southlands → Pelargir → Gundabad",
+          "artifact": "Wielded the Black Key / a Ring in S3",
+          "t2Bio": "Took over leadership of the refugees in Pelargir after losing Bronwyn.",
+          "t3Bio": "Seduced by Sauron’s promises of power against Númenor, he succumbs to the influence of a ring and confronts Arondir."
+        }
+      }
+    }
+  }
+}

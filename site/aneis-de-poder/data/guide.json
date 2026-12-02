@@ -1,0 +1,1371 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/guide.v1.json",
+  "format": "bingedeck-guide/v1",
+  "id": "aneis-de-poder",
+  "version": "1.0.0",
+  "defaultLanguage": "pt",
+  "seasons": [
+    {
+      "id": "0",
+      "label": "Prólogo"
+    },
+    {
+      "id": "1",
+      "label": "Temporada 1"
+    },
+    {
+      "id": "2",
+      "label": "Temporada 2"
+    },
+    {
+      "id": "3",
+      "label": "Temporada 3"
+    }
+  ],
+  "eras": [
+    {
+      "col": 0,
+      "season": "0",
+      "label": "0 · Prólogo",
+      "sub": "Antes da T1 / Flashback",
+      "w": 255
+    },
+    {
+      "col": 1,
+      "season": "1",
+      "label": "1 · T1 Início",
+      "sub": "Episódios 1 – 5",
+      "w": 265
+    },
+    {
+      "col": 2,
+      "season": "1",
+      "label": "2 · T1 Clímax",
+      "sub": "Episódios 6 – 8",
+      "w": 265
+    },
+    {
+      "col": 3,
+      "season": "2",
+      "label": "3 · T2 Annatar",
+      "sub": "Episódios 1 – 5",
+      "w": 265
+    },
+    {
+      "col": 4,
+      "season": "2",
+      "label": "4 · T2 Cerco",
+      "sub": "Episódios 5 – 7",
+      "w": 265
+    },
+    {
+      "col": 5,
+      "season": "2",
+      "label": "5 · T2 Desfecho",
+      "sub": "Episódio 8",
+      "w": 255
+    },
+    {
+      "col": 6,
+      "season": "3",
+      "label": "6 · T3 Início",
+      "sub": "Eps. 1–3 (+5 anos)",
+      "w": 265
+    },
+    {
+      "col": 7,
+      "season": "3",
+      "label": "7 · T3 Meio",
+      "sub": "Eps. 4–6 (Gundabad & Lórien)",
+      "w": 265
+    },
+    {
+      "col": 8,
+      "season": "3",
+      "label": "8 · T3 Clímax",
+      "sub": "Eps. 7–8 (O Um Anel)",
+      "w": 265
+    }
+  ],
+  "characters": [
+    {
+      "id": "galadriel",
+      "name": "Galadriel",
+      "role": "Comandante Elfa · Nenya · Senhora de Lórien",
+      "color": "var(--chart-1)",
+      "t2Status": "Curada após o duelo com Sauron; parte para o refúgio de Valfenda carregando Nenya.",
+      "latestStatus": "Resgata e reencontra Celeborn entre Gundabad e Barad-dûr, curando-o com Nenya; estabelece Lórien como bastião élfico."
+    },
+    {
+      "id": "celeborn",
+      "name": "Celeborn",
+      "role": "Senhor Élfico · Esposo de Galadriel",
+      "color": "color-mix(in srgb, var(--chart-1) 55%, var(--success))",
+      "t2Status": "Desaparecido desde as guerras anteriores contra Morgoth/Sauron.",
+      "latestStatus": "Encontrado vivo em cativeiro (Gundabad / Barad-dûr), curado por Galadriel com Nenya e reunido aos Elfos."
+    },
+    {
+      "id": "sauron",
+      "name": "Sauron",
+      "role": "Halbrand / Annatar / Senhor do Escuro",
+      "color": "var(--error)",
+      "t2Status": "Possui os Nove Anéis e assumiu o comando dos Orcs após a morte de Adar.",
+      "latestStatus": "Forja o Um Anel em Orodruin e, diante da armada de Númenor, se rende estrategicamente a Ar-Pharazôn para infiltrar a ilha na T4."
+    },
+    {
+      "id": "elrond",
+      "name": "Elrond",
+      "role": "Meio-Elfo · Líder de Valfenda",
+      "color": "var(--chart-2)",
+      "t2Status": "Lidera os sobreviventes de Eregion na fundação de Valfenda (Imladris).",
+      "latestStatus": "Coordena a resistência élfica a partir de Valfenda e negocia em Númenor a grande aliança militar contra Mordor."
+    },
+    {
+      "id": "celebrimbor",
+      "name": "Celebrimbor",
+      "role": "Mestre Ferreiro de Eregion",
+      "color": "var(--chart-3)",
+      "t2Status": "Morto por Sauron em T2 Ep.8 após forjar os Três, os Sete e os Nove Anéis.",
+      "latestStatus": "Seu corpo é descoberto por Galadriel em Barad-dûr; seus segredos de forja tornam-se o pivô para o Um Anel."
+    },
+    {
+      "id": "gilgalad",
+      "name": "Gil-galad & Círdan",
+      "role": "Alto Rei de Lindon & Senhor dos Portos",
+      "color": "var(--chart-4)",
+      "t2Status": "Portadores de Vilya e Narya; declaram guerra aberta a partir de Valfenda.",
+      "latestStatus": "Mantêm Lindon e Valfenda protegidos pelos Três Anéis e negociam com Pharazôn a marcha da armada para a Terra-média."
+    },
+    {
+      "id": "durin",
+      "name": "Durin IV, Disa & Thráin",
+      "role": "Realeza Anã de Khazad-dûm",
+      "color": "var(--warning)",
+      "t2Status": "Durin III sacrificou-se contra o Balrog; Durin IV enfrenta disputa sucessória.",
+      "latestStatus": "O retorno do irmão mais velho Thráin e suas intrigas com emissários dos Anéis culminam no banimento de Durin IV e Disa de Khazad-dûm."
+    },
+    {
+      "id": "adar",
+      "name": "Adar",
+      "role": "Pai dos Orcs (Uruks)",
+      "color": "var(--chart-5)",
+      "t2Status": "Traído e assassinado por seus próprios Orcs sob influência de Sauron em T2 Ep.8.",
+      "latestStatus": "Morto no fim da T2; seu legado de rebelião entre os Orcs ecoa na deserção de Marnûkh na T3."
+    },
+    {
+      "id": "marnukh",
+      "name": "Marnûkh",
+      "role": "Comandante Orc Dissidente",
+      "color": "color-mix(in srgb, var(--chart-5) 60%, var(--warning))",
+      "t2Status": "Comandante nas fileiras de Mordor após a queda de Adar.",
+      "latestStatus": "Deserta para Khazad-dûm, alerta os Elfos sobre o Anel Mestre e guia Galadriel e Arondir em Gundabad até ser abatido na fuga."
+    },
+    {
+      "id": "gandalf",
+      "name": "Gandalf (O Estranho)",
+      "role": "Istar · Mago Cinzento",
+      "color": "var(--chart-6)",
+      "t2Status": "Confirmou seu nome como Gandalf em Rhûn após receber seu cajado.",
+      "latestStatus": "Descobre a profundidade do Fogo Secreto e, após a queda de Pallando diante de Khamûl, toma o anel do Mago Azul para libertar seus acólitos."
+    },
+    {
+      "id": "pallando",
+      "name": "Mago Sombrio (Pallando)",
+      "role": "Istar · Mago Azul em Rhûn",
+      "color": "color-mix(in srgb, var(--chart-4) 55%, var(--chart-6))",
+      "t2Status": "Rival sombrio de Gandalf nas terras áridas de Rhûn.",
+      "latestStatus": "Enfrenta Gandalf e Khamûl no clímax em Rhûn e tomba mortalmente ferido, deixando seu anel para Gandalf libertar seus seguidores."
+    },
+    {
+      "id": "harfoots",
+      "name": "Nori & Poppy",
+      "role": "Pés-Peludos (Hobbits)",
+      "color": "var(--success)",
+      "t2Status": "Em Rhûn com os Cascalhos; despedem-se de Gandalf.",
+      "latestStatus": "Em pausa narrativa na T3 após a despedida em Rhûn (Sauron usa uma ilusão de Nori para testar a mente de Gandalf)."
+    },
+    {
+      "id": "numenor_fiel",
+      "name": "Míriel, Elendil & Anárion",
+      "role": "Os Fiéis de Númenor · Narsil",
+      "color": "var(--primary)",
+      "t2Status": "Míriel acorrentada por Pharazôn; Elendil foge com Narsil.",
+      "latestStatus": "Eärien sacrifica-se ao descobrir o palantír; Pharazôn força casamento com Míriel enquanto Elendil, Isildur e Anárion lideram os Fiéis até a costa."
+    },
+    {
+      "id": "pharazon",
+      "name": "Ar-Pharazôn & Kemen",
+      "role": "Regime Imperial de Númenor",
+      "color": "color-mix(in srgb, var(--warning) 45%, var(--error))",
+      "t2Status": "Pharazôn governa Númenor com mão de ferro; Kemen ocupa Pelargir.",
+      "latestStatus": "Casa-se com Míriel, nomeia Kemen herdeiro e lidera uma armada colossal à Terra-média, onde aceita a \"rendição\" de Sauron."
+    },
+    {
+      "id": "southlands",
+      "name": "Isildur, Arondir & Theo",
+      "role": "Frente do Sul / Pelargir / Costa",
+      "color": "var(--link)",
+      "t2Status": "Sobreviveram ao cerco e enfrentam a ocupação de Kemen em Pelargir.",
+      "latestStatus": "Arondir ajuda a resgatar Celeborn em Gundabad; Theo é corrompido por um anel sob influência de Sauron; Isildur segue na campanha dos Fiéis."
+    },
+    {
+      "id": "khamul",
+      "name": "Khamûl & Os Nove",
+      "role": "Servos dos Nove Anéis (Proto-Nazgûl)",
+      "color": "color-mix(in srgb, var(--error) 65%, var(--chart-4))",
+      "t2Status": "Os Nove Anéis foram tomados por Sauron em Eregion.",
+      "latestStatus": "Recrutado por Sauron em Rhûn como peça central dos Nove; enfrenta Gandalf e Pallando no desfecho da T3."
+    }
+  ],
+  "locations": [
+    {
+      "id": "forodwaith",
+      "name": "Ermos do Norte / Forodwaith",
+      "x": 385,
+      "y": 95,
+      "desc": "Fortalezas geladas onde Sauron e Adar travaram sua cisão após a queda de Morgoth."
+    },
+    {
+      "id": "gundabad",
+      "name": "Monte Gundabad",
+      "x": 535,
+      "y": 95,
+      "desc": "Fortaleza Orc no extremo norte das Montanhas Sombrias onde Celeborn foi mantido prisioneiro."
+    },
+    {
+      "id": "belegaer",
+      "name": "Belegaer (Mares Divisórios)",
+      "x": 205,
+      "y": 245,
+      "desc": "Grande oceano entre a Terra-média e Valinor, onde Galadriel salta do navio e encontra Halbrand."
+    },
+    {
+      "id": "lindon",
+      "name": "Lindon & Portos Cinzentos",
+      "x": 288,
+      "y": 162,
+      "desc": "Reino costeiro dos Altos Elfos governado por Gil-galad; curado pelo poder dos Três Anéis."
+    },
+    {
+      "id": "numenor",
+      "name": "Númenor (Armenelos / Rómenna)",
+      "x": 142,
+      "y": 472,
+      "desc": "Reino insular dos Homens. Palco do golpe de Ar-Pharazôn, da resistência dos Fiéis e da partida da Grande Armada."
+    },
+    {
+      "id": "eregion",
+      "name": "Eregion (Ost-in-Edhil)",
+      "x": 422,
+      "y": 282,
+      "desc": "Cidade dos ferreiros élficos. Local da forja dos Anéis de Poder e do cerco devastador da T2."
+    },
+    {
+      "id": "khazaddum",
+      "name": "Khazad-dûm (Moria)",
+      "x": 505,
+      "y": 236,
+      "desc": "Reino subterrâneo dos Anões sob as Montanhas Sombrias; fonte do mithril, lar do Balrog e palco da disputa entre Durin IV e Thráin."
+    },
+    {
+      "id": "valfenda",
+      "name": "Valfenda (Imladris)",
+      "x": 476,
+      "y": 182,
+      "desc": "Vale escondido nas encostas das Montanhas Sombrias onde Elrond e Gil-galad fundam o principal refúgio élfico."
+    },
+    {
+      "id": "lothlorien",
+      "name": "Lothlórien (Lórien)",
+      "x": 588,
+      "y": 288,
+      "desc": "Floresta dourada a leste das Montanhas Sombrias associada a Galadriel e Celeborn."
+    },
+    {
+      "id": "rhovanion",
+      "name": "Rhovanion (Terras Ásperas)",
+      "x": 665,
+      "y": 212,
+      "desc": "Planícies e florestas a leste das Montanhas Sombrias onde caiu o meteoro do Estranho."
+    },
+    {
+      "id": "mordor",
+      "name": "Terras do Sul → Orodruin (Mordor)",
+      "x": 665,
+      "y": 444,
+      "desc": "Região transformada em terra vulcânica pela erupção da Montanha da Perdição, onde o Um Anel é forjado."
+    },
+    {
+      "id": "baraddur",
+      "name": "Barad-dûr (Torre Negra)",
+      "x": 755,
+      "y": 392,
+      "desc": "Fortaleza de Sauron em Mordor, palco da busca de Galadriel e dos planos de guerra do Senhor do Escuro."
+    },
+    {
+      "id": "pelargir",
+      "name": "Pelargir (Foz do Anduin)",
+      "x": 512,
+      "y": 486,
+      "desc": "Colônia de Númenor que abriga sobreviventes do Sul antes da ocupação militar de Kemen."
+    },
+    {
+      "id": "umbar",
+      "name": "Umbar / Costa Sul",
+      "x": 468,
+      "y": 554,
+      "desc": "Frente costeira onde a armada de Ar-Pharazôn desembarca e recebe a rendição estratégica de Sauron."
+    },
+    {
+      "id": "rhun",
+      "name": "Deserto de Rhûn (Leste)",
+      "x": 955,
+      "y": 315,
+      "desc": "Terras áridas no extremo leste; palco da jornada de Gandalf, da queda de Pallando e do recrutamento de Khamûl."
+    }
+  ],
+  "events": [
+    {
+      "id": "e01",
+      "order": 1,
+      "season": "0",
+      "eraCol": 0,
+      "episode": "Prólogo (T1 Ep.1)",
+      "title": "Queda de Morgoth e Juramento de Galadriel",
+      "location": "forodwaith",
+      "characters": [
+        "galadriel",
+        "sauron"
+      ],
+      "nextEvents": [
+        "e02",
+        "e03"
+      ],
+      "summary": "Após a derrota de Morgoth na Primeira Era, Finrod morre caçando Sauron. Galadriel herda sua adaga e passa séculos vasculhando fortalezas no extremo norte atrás da marca do inimigo.",
+      "t3Impact": "Explica a obsessão pessoal de Galadriel e a cicatriz emocional que Sauron explorará até os confrontos finais."
+    },
+    {
+      "id": "e02",
+      "order": 2,
+      "season": "0",
+      "eraCol": 0,
+      "episode": "Flashback (T2 Ep.1)",
+      "title": "Motim de Adar e Queda Física de Sauron",
+      "location": "forodwaith",
+      "characters": [
+        "sauron",
+        "adar"
+      ],
+      "nextEvents": [
+        "e03",
+        "e10"
+      ],
+      "summary": "Na fortaleza do norte, Adar rebela-se contra os sacrifícios de Orcs impostos por Sauron e o apunhala com a coroa de Morgoth. A forma física de Sauron se desintegra até ele se reconstruir ao longo de eras.",
+      "t3Impact": "Define a rivalidade mortal entre Sauron e Adar que impulsiona todo o cerco a Eregion."
+    },
+    {
+      "id": "e03",
+      "order": 3,
+      "season": "1",
+      "eraCol": 1,
+      "episode": "T1 Ep.1–2",
+      "title": "Salto no Mar e Encontro com Halbrand",
+      "location": "belegaer",
+      "characters": [
+        "galadriel",
+        "sauron",
+        "gilgalad"
+      ],
+      "nextEvents": [
+        "e06"
+      ],
+      "summary": "Gil-galad envia Galadriel a Valinor declarando o fim da guerra, mas ela salta do navio no meio de Belegaer. À deriva, resgata Halbrand (Sauron disfarçado) de uma jangada.",
+      "t3Impact": "O vínculo criado no mar foi o ponto de partida para que Sauron ganhasse acesso a Númenor e Eregion."
+    },
+    {
+      "id": "e04",
+      "order": 4,
+      "season": "1",
+      "eraCol": 1,
+      "episode": "T1 Ep.1–2",
+      "title": "Queda do Meteoro e Descoberta do Estranho",
+      "location": "rhovanion",
+      "characters": [
+        "gandalf",
+        "harfoots"
+      ],
+      "nextEvents": [
+        "e08"
+      ],
+      "summary": "Um homem envolto em fogo cai do céu em Rhovanion. Nori Brandyfoot e Poppy Proudfellow o escondem da caravana dos Pés-Peludos e percebem sua magia ligada às constelações.",
+      "t3Impact": "Inicia a jornada do Istar na Terra-média ao lado dos ancestrais dos Hobbits."
+    },
+    {
+      "id": "e05",
+      "order": 5,
+      "season": "1",
+      "eraCol": 1,
+      "episode": "T1 Ep.2–4",
+      "title": "Descoberta do Mithril em Khazad-dûm",
+      "location": "khazaddum",
+      "characters": [
+        "elrond",
+        "durin",
+        "celebrimbor"
+      ],
+      "nextEvents": [
+        "e09",
+        "e14"
+      ],
+      "summary": "Elrond reconcilia-se com o príncipe Durin IV e Disa. Eles revelam o mithril nas profundezas; Lindon acredita que apenas o metal pode impedir o definhamento da luz élfica.",
+      "t3Impact": "O mithril torna-se a matéria-prima indispensável dos Anéis e o pivô da crise de Khazad-dûm."
+    },
+    {
+      "id": "e06",
+      "order": 6,
+      "season": "1",
+      "eraCol": 1,
+      "episode": "T1 Ep.3–5",
+      "title": "Númenor, a Visão da Onda e a Expedição",
+      "location": "numenor",
+      "characters": [
+        "galadriel",
+        "sauron",
+        "numenor_fiel",
+        "pharazon",
+        "southlands"
+      ],
+      "nextEvents": [
+        "e07"
+      ],
+      "summary": "Elendil leva Galadriel e Halbrand a Númenor. Após relutar por causa da hostilidade anti-élfica fomentada por Pharazôn, Míriel vê no Palantír a submersão da ilha e parte com uma frota (incluindo Isildur) para as Terras do Sul.",
+      "t3Impact": "Estabelece a profecia da queda de Númenor e coloca Elendil e Isildur no caminho da Terra-média."
+    },
+    {
+      "id": "e07",
+      "order": 7,
+      "season": "1",
+      "eraCol": 2,
+      "episode": "T1 Ep.6–7",
+      "title": "Erupção de Orodruin e Nascimento de Mordor",
+      "location": "mordor",
+      "characters": [
+        "galadriel",
+        "sauron",
+        "adar",
+        "numenor_fiel",
+        "southlands"
+      ],
+      "nextEvents": [
+        "e09",
+        "e13"
+      ],
+      "summary": "A cavalaria de Númenor auxilia Arondir e Bronwyn contra os Orcs de Adar, mas Waldreg usa a chave da espada negra para liberar a represa. A Montanha da Perdição explode: Mordor nasce, Míriel fica cega e Isildur é dado como morto.",
+      "t3Impact": "Transforma as Terras do Sul na base permanente de Sauron e fratura a política de Númenor."
+    },
+    {
+      "id": "e08",
+      "order": 8,
+      "season": "1",
+      "eraCol": 2,
+      "episode": "T1 Ep.7–8",
+      "title": "Batalha contra as Místicas e Partida para Rhûn",
+      "location": "rhovanion",
+      "characters": [
+        "gandalf",
+        "harfoots"
+      ],
+      "nextEvents": [
+        "e11"
+      ],
+      "summary": "Três cultistas de branco atacam a caravana achando que o Estranho é Sauron. Ele as destrói e descobre ser um Istar (\"siga sempre o seu nariz\"). Nori decide acompanhá-lo rumo a Rhûn.",
+      "t3Impact": "Marca o despertar consciente do poder do Mago e sua missão contra o mal no Oriente."
+    },
+    {
+      "id": "e09",
+      "order": 9,
+      "season": "1",
+      "eraCol": 2,
+      "episode": "T1 Ep.8",
+      "title": "Halbrand Desmascarado e Forja dos Três Anéis",
+      "location": "eregion",
+      "characters": [
+        "galadriel",
+        "sauron",
+        "celebrimbor",
+        "elrond"
+      ],
+      "nextEvents": [
+        "e10"
+      ],
+      "summary": "Ferido, Halbrand é levado a Eregion e sugere ligas metálicas a Celebrimbor. Galadriel descobre que Halbrand é Sauron e ele foge. Os Elfos forjam Nenya, Narya e Vilya sem o toque direto dele.",
+      "t3Impact": "Os Três Anéis ficam livres da mão direta de Sauron, mas sua existência desencadeia a T2 e a T3."
+    },
+    {
+      "id": "e10",
+      "order": 10,
+      "season": "2",
+      "eraCol": 3,
+      "episode": "T2 Ep.1–2",
+      "title": "Cura de Lindon e Chegada de Annatar",
+      "location": "lindon",
+      "characters": [
+        "gilgalad",
+        "galadriel",
+        "elrond",
+        "sauron",
+        "celebrimbor"
+      ],
+      "nextEvents": [
+        "e14",
+        "e15"
+      ],
+      "summary": "Contra a objeção de Elrond, Gil-galad, Círdan e Galadriel colocam os Três Anéis e restauram Lindon. Sauron retorna a Eregion como Annatar, o \"Senhor dos Dons\".",
+      "t3Impact": "Inicia a manipulação psicológica de Celebrimbor e divide a confiança entre Elrond e Galadriel."
+    },
+    {
+      "id": "e11",
+      "order": 11,
+      "season": "2",
+      "eraCol": 3,
+      "episode": "T2 Ep.2–4",
+      "title": "Mago Sombrio, os Cascalhos e Tom Bombadil",
+      "location": "rhun",
+      "characters": [
+        "gandalf",
+        "pallando",
+        "harfoots"
+      ],
+      "nextEvents": [
+        "e20"
+      ],
+      "summary": "Em Rhûn, caçadores do Mago Sombrio separam o grupo. Nori e Poppy encontram um vilarejo oculto dos Cascalhos (Stoors), enquanto o Estranho conhece Tom Bombadil, que o orienta sobre seu cajado.",
+      "t3Impact": "Estabelece o confronto entre os dois Istari no Oriente."
+    },
+    {
+      "id": "e12",
+      "order": 12,
+      "season": "2",
+      "eraCol": 3,
+      "episode": "T2 Ep.3–5",
+      "title": "Golpe da Águia e Usurpação de Ar-Pharazôn",
+      "location": "numenor",
+      "characters": [
+        "pharazon",
+        "numenor_fiel"
+      ],
+      "nextEvents": [
+        "e16"
+      ],
+      "summary": "Após a morte de Tar-Palantir, uma Grande Águia pousa na cerimônia de Míriel. Ar-Pharazôn manipula o sinal para tomar o trono, reprimir os Fiéis (Kemen mata Valandil) e prender Elendil.",
+      "t3Impact": "Númenor entra em regime autoritário e expansionista, rompendo de vez com os Elfos."
+    },
+    {
+      "id": "e13",
+      "order": 13,
+      "season": "2",
+      "eraCol": 3,
+      "episode": "T2 Ep.3–4",
+      "title": "Sobreviventes em Pelargir e Captura de Galadriel",
+      "location": "pelargir",
+      "characters": [
+        "southlands",
+        "galadriel",
+        "adar",
+        "elrond"
+      ],
+      "nextEvents": [
+        "e17",
+        "e20"
+      ],
+      "summary": "Isildur sobrevive e reencontra Arondir e Theo em Pelargir após a morte de Bronwyn. Mais ao norte, Adar captura Galadriel enquanto Elrond enfrenta Criaturas Tumulares a caminho de Eregion.",
+      "t3Impact": "Consolida Pelargir como núcleo humano livre antes da ocupação imperial."
+    },
+    {
+      "id": "e14",
+      "order": 14,
+      "season": "2",
+      "eraCol": 4,
+      "episode": "T2 Ep.3, 5",
+      "title": "Os Sete Anéis e a Obsessão de Durin III",
+      "location": "khazaddum",
+      "characters": [
+        "durin",
+        "celebrimbor",
+        "sauron"
+      ],
+      "nextEvents": [
+        "e18"
+      ],
+      "summary": "A montanha fecha seus poços de luz após a erupção de Mordor. Annatar e Celebrimbor forjam os Sete Anéis dos Anões; Durin III aceita um deles e é dominado pela cobiça.",
+      "t3Impact": "Rompe a defesa de Khazad-dûm durante o cerco e abre caminho para crises sucessórias."
+    },
+    {
+      "id": "e15",
+      "order": 15,
+      "season": "2",
+      "eraCol": 4,
+      "episode": "T2 Ep.5–7",
+      "title": "Ilusão da Forja e Criação dos Nove Anéis",
+      "location": "eregion",
+      "characters": [
+        "sauron",
+        "celebrimbor"
+      ],
+      "nextEvents": [
+        "e17",
+        "e19"
+      ],
+      "summary": "Annatar envolve Celebrimbor numa ilusão mental enquanto Eregion é sitiada. Sob pressão extrema, o ferreiro conclui os Nove Anéis para os Homens antes de tentar escondê-los.",
+      "t3Impact": "Os Nove Anéis existem e permitem a futura ascensão dos Nazgûl na T3."
+    },
+    {
+      "id": "e16",
+      "order": 16,
+      "season": "2",
+      "eraCol": 4,
+      "episode": "T2 Ep.6, 8",
+      "title": "Julgamento no Abismo e Fuga de Elendil com Narsil",
+      "location": "numenor",
+      "characters": [
+        "numenor_fiel",
+        "pharazon"
+      ],
+      "nextEvents": [
+        "e20",
+        "e22"
+      ],
+      "summary": "Míriel toma o lugar de Elendil no julgamento do mar e é poupada pelo verme abissal, mas acaba presa. Antes de fugir para o oeste da ilha, Elendil recebe dela a espada Narsil.",
+      "t3Impact": "Elendil parte para liderar os Fiéis armado com Narsil."
+    },
+    {
+      "id": "e17",
+      "order": 17,
+      "season": "2",
+      "eraCol": 4,
+      "episode": "T2 Ep.6–7",
+      "title": "Cerco e Destruição de Eregion",
+      "location": "eregion",
+      "characters": [
+        "adar",
+        "elrond",
+        "southlands",
+        "celebrimbor",
+        "sauron",
+        "galadriel"
+      ],
+      "nextEvents": [
+        "e19"
+      ],
+      "summary": "As legiões de Adar derrubam as muralhas de Eregion. Elrond e Arondir lutam desesperadamente, mas os reforços anões não chegam a tempo. Adar fere Arondir e toma Nenya.",
+      "t3Impact": "O centro de forja élfica é destruído e o equilíbrio militar muda por cinco anos."
+    },
+    {
+      "id": "e18",
+      "order": 18,
+      "season": "2",
+      "eraCol": 5,
+      "episode": "T2 Ep.8",
+      "title": "Despertar do Balrog e Sacrifício de Durin III",
+      "location": "khazaddum",
+      "characters": [
+        "durin"
+      ],
+      "nextEvents": [
+        "e21"
+      ],
+      "summary": "Escavando fundo demais por mithril, Durin III desperta o Balrog. No último instante, tira o anel do dedo e salta contra o monstro para salvar Durin IV e selar a câmara.",
+      "t3Impact": "Deixa o trono em aberto em Moria, preparando o retorno de Thráin na T3."
+    },
+    {
+      "id": "e19",
+      "order": 19,
+      "season": "2",
+      "eraCol": 5,
+      "episode": "T2 Ep.8",
+      "title": "Morte de Adar, Duelo de Sauron e Fundação de Valfenda",
+      "location": "valfenda",
+      "characters": [
+        "galadriel",
+        "sauron",
+        "adar",
+        "celebrimbor",
+        "elrond",
+        "gilgalad"
+      ],
+      "nextEvents": [
+        "e21",
+        "e23"
+      ],
+      "summary": "Sauron executa Celebrimbor, recupera os Nove Anéis após duelo com Galadriel (que mantém Nenya) e incita os Orcs a assassinar Adar. Resgatada por Elrond e Gil-galad, Galadriel une-se à fundação de Valfenda.",
+      "t3Impact": "Sauron comanda os Orcs e os Nove; os Elfos reorganizam sua defesa em Valfenda."
+    },
+    {
+      "id": "e20",
+      "order": 20,
+      "season": "2",
+      "eraCol": 5,
+      "episode": "T2 Ep.8",
+      "title": "Nome de Gandalf em Rhûn e Ocupação de Pelargir",
+      "location": "rhun",
+      "characters": [
+        "gandalf",
+        "pallando",
+        "harfoots",
+        "pharazon",
+        "southlands"
+      ],
+      "nextEvents": [
+        "e23",
+        "e26"
+      ],
+      "summary": "O Estranho derrota seguidores do Mago Sombrio, encontra seu cajado e descobre chamar-se Gandalf. Em Pelargir, Kemen chega para transformar o vilarejo em posto militar de Pharazôn e descobre Isildur vivo.",
+      "t3Impact": "Define as frentes do Oriente e de Pelargir para o salto de cinco anos da T3."
+    },
+    {
+      "id": "e21",
+      "order": 21,
+      "season": "3",
+      "eraCol": 6,
+      "t3Ep": 1,
+      "episode": "T3 Ep.1 (\"Marnûkh\")",
+      "title": "Falha no Teste do Um Anel & Deserção de Marnûkh",
+      "location": "mordor",
+      "characters": [
+        "sauron",
+        "khamul",
+        "marnukh",
+        "durin"
+      ],
+      "nextEvents": [
+        "e23"
+      ],
+      "summary": "Cinco anos após Eregion, Sauron incinera um Orc num primeiro teste fracassado do Anel Mestre por não dominar os segredos de Celebrimbor, enquanto recruta Khamûl. Temendo o sacrifício de sua espécie, o comandante Marnûkh deserta para Khazad-dûm em meio ao retorno de Thráin.",
+      "t3Impact": "Abre a corrida pelos segredos da forja élfica e reacende a crise sucessória entre Durin IV e Thráin."
+    },
+    {
+      "id": "e22",
+      "order": 22,
+      "season": "3",
+      "eraCol": 6,
+      "t3Ep": 2,
+      "episode": "T3 Ep.2 (\"The Gift of Men\")",
+      "title": "Repressão em Númenor e Sacrifício de Eärien",
+      "location": "numenor",
+      "characters": [
+        "pharazon",
+        "numenor_fiel",
+        "durin"
+      ],
+      "nextEvents": [
+        "e25"
+      ],
+      "summary": "Pharazôn persegue os Fiéis (com Elendil, Isildur e Anárion na resistência). Eärien é pega usando o palantír e escolhe atirar-se para a morte em vez de trair Míriel. Em Khazad-dûm, Thráin rejeita em público emissários dos Anéis, mas passa a conspirar em segredo.",
+      "t3Impact": "Aprofunda o abismo entre os Homens do Rei e os Fiéis antes da formação da grande armada."
+    },
+    {
+      "id": "e23",
+      "order": 23,
+      "season": "3",
+      "eraCol": 6,
+      "t3Ep": 3,
+      "episode": "T3 Ep.2–3 (\"The Secret Fire\")",
+      "title": "Aliança com Marnûkh e Aliciamento de Theo",
+      "location": "lindon",
+      "characters": [
+        "galadriel",
+        "southlands",
+        "marnukh",
+        "sauron"
+      ],
+      "nextEvents": [
+        "e24"
+      ],
+      "summary": "Entregue aos Elfos, Marnûkh alerta que Sauron busca forjar um Anel Mestre usando a ferreira sobrevivente Maitalë em Gundabad. Galadriel e Arondir marcham para o norte com ele, enquanto Sauron tenta corromper Theo no Sul.",
+      "t3Impact": "Coloca Galadriel e Arondir numa missão de risco profundo ao norte e aproxima Theo dos Nove."
+    },
+    {
+      "id": "e24",
+      "order": 24,
+      "season": "3",
+      "eraCol": 7,
+      "t3Ep": 4,
+      "episode": "T3 Ep.4 (\"Gundabad\")",
+      "title": "Infiltração em Gundabad e Descoberta de Celeborn",
+      "location": "gundabad",
+      "characters": [
+        "galadriel",
+        "celeborn",
+        "marnukh",
+        "southlands"
+      ],
+      "nextEvents": [
+        "e25",
+        "e27"
+      ],
+      "summary": "Galadriel e Arondir infiltram-se em Gundabad como prisioneiros de Marnûkh. Descobrem Maitalë morta, mas encontram Celeborn vivo nas masmorras. Uma fuga caótica com a águia Landroval e um choque com Theo corrompido termina com Marnûkh abatido.",
+      "t3Impact": "Traz Celeborn de volta à linha temporal e revela a queda de Theo sob influência dos anéis."
+    },
+    {
+      "id": "e25",
+      "order": 25,
+      "season": "3",
+      "eraCol": 7,
+      "t3Ep": 5,
+      "episode": "T3 Ep.5 (\"The Lady Lórien\")",
+      "title": "Reencontro em Lórien e A Armada de Pharazôn",
+      "location": "lothlorien",
+      "characters": [
+        "galadriel",
+        "celeborn",
+        "elrond",
+        "gilgalad",
+        "pharazon",
+        "numenor_fiel"
+      ],
+      "nextEvents": [
+        "e27",
+        "e28"
+      ],
+      "summary": "Galadriel e Celeborn processam os anos de separação em Lórien. Enquanto isso, Elrond e Gil-galad viajam a Númenor para negociar apoio militar; Pharazôn casa-se com Míriel, nomeia Kemen herdeiro e constrói uma armada colossal para \"humilhar\" Sauron.",
+      "t3Impact": "Une a resistência élfica ao avanço iminente da frota de Númenor sobre a Terra-média."
+    },
+    {
+      "id": "e26",
+      "order": 26,
+      "season": "3",
+      "eraCol": 7,
+      "t3Ep": 6,
+      "episode": "T3 Ep.6 (\"From Valinor\")",
+      "title": "O Fogo Secreto e o Propósito dos Istari",
+      "location": "rhun",
+      "characters": [
+        "gandalf",
+        "pallando",
+        "harfoots",
+        "sauron"
+      ],
+      "nextEvents": [
+        "e28"
+      ],
+      "summary": "Explorando o Fogo Secreto de Eru Ilúvatar, Gandalf descobre que a missão dos Istari vindos de Valinor vai além da força bruta. Sauron ainda tenta quebrar sua mente com uma ilusão de Nori, mas Gandalf mantém seu propósito firme.",
+      "t3Impact": "Prepara Gandalf espiritual e estrategicamente para o embate final no Leste."
+    },
+    {
+      "id": "e27",
+      "order": 27,
+      "season": "3",
+      "eraCol": 8,
+      "t3Ep": 7,
+      "episode": "T3 Ep.7 (\"Orodruin\")",
+      "title": "Forja do Um Anel e Invasão de Barad-dûr",
+      "location": "baraddur",
+      "characters": [
+        "sauron",
+        "galadriel",
+        "celeborn",
+        "celebrimbor",
+        "durin",
+        "southlands"
+      ],
+      "nextEvents": [
+        "e28"
+      ],
+      "summary": "Em Moria, Thráin bane Durin IV e Disa. Sauron visita o Balrog nas profundezas e forja o Um Anel em Orodruin com o martelo de Fëanor. Galadriel e Theo invadem Barad-dûr, onde ela encontra os restos de Celebrimbor e cura Celeborn usando Nenya.",
+      "t3Impact": "O Um Anel finalmente existe e vincula o destino de todos os outros Anéis de Poder."
+    },
+    {
+      "id": "e28",
+      "order": 28,
+      "season": "3",
+      "eraCol": 8,
+      "t3Ep": 8,
+      "episode": "T3 Ep.8 (\"The Doom of Men\")",
+      "title": "Queda de Pallando e Rendição Estratégica de Sauron",
+      "location": "umbar",
+      "characters": [
+        "sauron",
+        "pharazon",
+        "numenor_fiel",
+        "southlands",
+        "gandalf",
+        "pallando",
+        "khamul"
+      ],
+      "nextEvents": [],
+      "summary": "Em Rhûn, Pallando cai enfrentando Khamûl e Gandalf toma o anel do Mago Azul para libertar seus acólitos. Na costa da Terra-média, diante da armada imensa de Ar-Pharazôn (com Elendil e Isildur), Sauron ajoelha-se e se \"rende\" como prisioneiro com um sorriso contido, portando o Um Anel.",
+      "t3Impact": "Prepara a Temporada 4: Sauron embarca rumo a Númenor para corromper o reino insular por dentro."
+    }
+  ],
+  "routes": {
+    "galadriel": [
+      "forodwaith",
+      "belegaer",
+      "numenor",
+      "mordor",
+      "eregion",
+      "lindon",
+      "eregion",
+      "valfenda",
+      "gundabad",
+      "lothlorien",
+      "baraddur"
+    ],
+    "celeborn": [
+      "gundabad",
+      "lothlorien",
+      "baraddur"
+    ],
+    "sauron": [
+      "forodwaith",
+      "belegaer",
+      "numenor",
+      "mordor",
+      "eregion",
+      "mordor",
+      "baraddur",
+      "umbar"
+    ],
+    "elrond": [
+      "lindon",
+      "khazaddum",
+      "eregion",
+      "lindon",
+      "eregion",
+      "valfenda",
+      "numenor"
+    ],
+    "gilgalad": [
+      "lindon",
+      "eregion",
+      "valfenda",
+      "numenor"
+    ],
+    "gandalf": [
+      "rhovanion",
+      "rhun"
+    ],
+    "pallando": [
+      "rhun"
+    ],
+    "harfoots": [
+      "rhovanion",
+      "rhun"
+    ],
+    "numenor_fiel": [
+      "numenor",
+      "mordor",
+      "numenor",
+      "umbar"
+    ],
+    "pharazon": [
+      "numenor",
+      "pelargir",
+      "umbar"
+    ],
+    "southlands": [
+      "mordor",
+      "pelargir",
+      "eregion",
+      "gundabad",
+      "umbar"
+    ],
+    "adar": [
+      "forodwaith",
+      "mordor",
+      "eregion"
+    ],
+    "marnukh": [
+      "mordor",
+      "khazaddum",
+      "lindon",
+      "gundabad"
+    ],
+    "durin": [
+      "khazaddum"
+    ],
+    "celebrimbor": [
+      "eregion",
+      "baraddur"
+    ],
+    "khamul": [
+      "rhun",
+      "mordor"
+    ]
+  },
+  "i18n": {
+    "en": {
+      "seasons": {
+        "0": {
+          "label": "Prologue"
+        },
+        "1": {
+          "label": "Season 1"
+        },
+        "2": {
+          "label": "Season 2"
+        },
+        "3": {
+          "label": "Season 3"
+        }
+      },
+      "eras": {
+        "0": {
+          "label": "0 · Prologue",
+          "sub": "Before S1 / Flashback"
+        },
+        "1": {
+          "label": "1 · S1 Opening",
+          "sub": "Episodes 1 – 5"
+        },
+        "2": {
+          "label": "2 · S1 Climax",
+          "sub": "Episodes 6 – 8"
+        },
+        "3": {
+          "label": "3 · S2 Annatar",
+          "sub": "Episodes 1 – 5"
+        },
+        "4": {
+          "label": "4 · S2 Siege",
+          "sub": "Episodes 5 – 7"
+        },
+        "5": {
+          "label": "5 · S2 Finale",
+          "sub": "Episode 8"
+        },
+        "6": {
+          "label": "6 · S3 Opening",
+          "sub": "Eps. 1–3 (+5 years)"
+        },
+        "7": {
+          "label": "7 · S3 Middle",
+          "sub": "Eps. 4–6 (Gundabad & Lórien)"
+        },
+        "8": {
+          "label": "8 · S3 Climax",
+          "sub": "Eps. 7–8 (The One Ring)"
+        }
+      },
+      "characters": {
+        "galadriel": {
+          "role": "Elven Commander · Nenya · Lady of Lórien",
+          "t2Status": "Healed after her duel with Sauron; leaves for the refuge of Rivendell carrying Nenya.",
+          "latestStatus": "Rescues and reunites with Celeborn between Gundabad and Barad-dûr, healing him with Nenya; establishes Lórien as an Elven stronghold."
+        },
+        "celeborn": {
+          "role": "Elven Lord · Husband of Galadriel",
+          "t2Status": "Missing since the earlier wars against Morgoth/Sauron.",
+          "latestStatus": "Found alive in captivity (Gundabad / Barad-dûr), healed by Galadriel with Nenya and reunited with the Elves."
+        },
+        "sauron": {
+          "role": "Halbrand / Annatar / Dark Lord",
+          "t2Status": "Holds the Nine Rings and has taken command of the Orcs after Adar’s death.",
+          "latestStatus": "Forges the One Ring in Orodruin and, facing the armada of Númenor, strategically surrenders to Ar-Pharazôn to infiltrate the island in S4."
+        },
+        "elrond": {
+          "role": "Half-elven · Leader of Rivendell",
+          "t2Status": "Leads the survivors of Eregion in founding Rivendell (Imladris).",
+          "latestStatus": "Coordinates the Elven resistance from Rivendell and negotiates the great military alliance against Mordor in Númenor."
+        },
+        "celebrimbor": {
+          "role": "Master Smith of Eregion",
+          "t2Status": "Killed by Sauron in S2 E8 after forging the Three, the Seven and the Nine Rings.",
+          "latestStatus": "Galadriel discovers his body in Barad-dûr; his forging secrets become the key to the One Ring."
+        },
+        "gilgalad": {
+          "name": "Gil-galad & Círdan",
+          "role": "High King of Lindon & Lord of the Havens",
+          "t2Status": "Bearers of Vilya and Narya; they declare open war from Rivendell.",
+          "latestStatus": "Keep Lindon and Rivendell protected by the Three Rings and negotiate with Pharazôn the march of the armada to Middle-earth."
+        },
+        "durin": {
+          "name": "Durin IV, Disa & Thráin",
+          "role": "Dwarven Royalty of Khazad-dûm",
+          "t2Status": "Durin III sacrificed himself against the Balrog; Durin IV faces a succession dispute.",
+          "latestStatus": "The return of his elder brother Thráin and his scheming with the Rings’ emissaries end with Durin IV and Disa banished from Khazad-dûm."
+        },
+        "adar": {
+          "role": "Father of the Orcs (Uruks)",
+          "t2Status": "Betrayed and murdered by his own Orcs under Sauron’s influence in S2 E8.",
+          "latestStatus": "Dead at the end of S2; his legacy of rebellion among the Orcs echoes in Marnûkh’s desertion in S3."
+        },
+        "marnukh": {
+          "role": "Dissident Orc Commander",
+          "t2Status": "Commander in the ranks of Mordor after Adar’s fall.",
+          "latestStatus": "Deserts to Khazad-dûm, warns the Elves about the Master Ring and guides Galadriel and Arondir through Gundabad until he is struck down during the escape."
+        },
+        "gandalf": {
+          "name": "Gandalf (The Stranger)",
+          "role": "Istar · Grey Wizard",
+          "t2Status": "Confirmed his name as Gandalf in Rhûn after receiving his staff.",
+          "latestStatus": "Grasps the depth of the Secret Fire and, after Pallando falls before Khamûl, takes the Blue Wizard’s ring to free his acolytes."
+        },
+        "pallando": {
+          "name": "Dark Wizard (Pallando)",
+          "role": "Istar · Blue Wizard in Rhûn",
+          "t2Status": "Gandalf’s dark rival in the arid lands of Rhûn.",
+          "latestStatus": "Faces Gandalf and Khamûl in the climax in Rhûn and falls mortally wounded, leaving his ring for Gandalf to free his followers."
+        },
+        "harfoots": {
+          "role": "Harfoots (Hobbits)",
+          "t2Status": "In Rhûn with the Stoors; they say goodbye to Gandalf.",
+          "latestStatus": "On narrative pause in S3 after the farewell in Rhûn (Sauron uses an illusion of Nori to test Gandalf’s mind)."
+        },
+        "numenor_fiel": {
+          "role": "The Faithful of Númenor · Narsil",
+          "t2Status": "Míriel imprisoned by Pharazôn; Elendil escapes with Narsil.",
+          "latestStatus": "Eärien sacrifices herself after being caught with the palantír; Pharazôn forces Míriel into marriage while Elendil, Isildur and Anárion lead the Faithful to the coast."
+        },
+        "pharazon": {
+          "role": "Imperial Regime of Númenor",
+          "t2Status": "Pharazôn rules Númenor with an iron fist; Kemen occupies Pelargir.",
+          "latestStatus": "Marries Míriel, names Kemen his heir and leads a colossal armada to Middle-earth, where he accepts Sauron’s “surrender”."
+        },
+        "southlands": {
+          "role": "Southern Front / Pelargir / Coast",
+          "t2Status": "Survived the siege and face Kemen’s occupation of Pelargir.",
+          "latestStatus": "Arondir helps rescue Celeborn in Gundabad; Theo is corrupted by a ring under Sauron’s influence; Isildur continues in the Faithful’s campaign."
+        },
+        "khamul": {
+          "name": "Khamûl & The Nine",
+          "role": "Servants of the Nine Rings (Proto-Nazgûl)",
+          "t2Status": "The Nine Rings were seized by Sauron in Eregion.",
+          "latestStatus": "Recruited by Sauron in Rhûn as the centerpiece of the Nine; faces Gandalf and Pallando in the S3 finale."
+        }
+      },
+      "locations": {
+        "forodwaith": {
+          "name": "Northern Waste / Forodwaith",
+          "desc": "Frozen fortresses where Sauron and Adar split after the fall of Morgoth."
+        },
+        "gundabad": {
+          "name": "Mount Gundabad",
+          "desc": "Orc fortress at the far north of the Misty Mountains where Celeborn was held prisoner."
+        },
+        "belegaer": {
+          "name": "Belegaer (Sundering Seas)",
+          "desc": "The great ocean between Middle-earth and Valinor, where Galadriel leaps from the ship and meets Halbrand."
+        },
+        "lindon": {
+          "name": "Lindon & the Grey Havens",
+          "desc": "Coastal realm of the High Elves ruled by Gil-galad; healed by the power of the Three Rings."
+        },
+        "numenor": {
+          "name": "Númenor (Armenelos / Rómenna)",
+          "desc": "Island kingdom of Men. Stage of Ar-Pharazôn’s coup, the resistance of the Faithful and the departure of the Great Armada."
+        },
+        "eregion": {
+          "name": "Eregion (Ost-in-Edhil)",
+          "desc": "City of the Elven-smiths. Where the Rings of Power were forged and the devastating siege of S2 took place."
+        },
+        "khazaddum": {
+          "name": "Khazad-dûm (Moria)",
+          "desc": "Underground Dwarven realm beneath the Misty Mountains; source of mithril, home of the Balrog and stage of the dispute between Durin IV and Thráin."
+        },
+        "valfenda": {
+          "name": "Rivendell (Imladris)",
+          "desc": "Hidden valley on the slopes of the Misty Mountains where Elrond and Gil-galad found the main Elven refuge."
+        },
+        "lothlorien": {
+          "name": "Lothlórien (Lórien)",
+          "desc": "Golden wood east of the Misty Mountains associated with Galadriel and Celeborn."
+        },
+        "rhovanion": {
+          "name": "Rhovanion (Wilderland)",
+          "desc": "Plains and forests east of the Misty Mountains where the Stranger’s meteor fell."
+        },
+        "mordor": {
+          "name": "Southlands → Orodruin (Mordor)",
+          "desc": "Region turned into volcanic land by the eruption of Mount Doom, where the One Ring is forged."
+        },
+        "baraddur": {
+          "name": "Barad-dûr (Dark Tower)",
+          "desc": "Sauron’s fortress in Mordor, stage of Galadriel’s search and the Dark Lord’s war plans."
+        },
+        "pelargir": {
+          "name": "Pelargir (Mouths of Anduin)",
+          "desc": "Númenórean colony sheltering survivors from the South before Kemen’s military occupation."
+        },
+        "umbar": {
+          "name": "Umbar / Southern Coast",
+          "desc": "Coastal front where Ar-Pharazôn’s armada lands and receives Sauron’s strategic surrender."
+        },
+        "rhun": {
+          "name": "Desert of Rhûn (East)",
+          "desc": "Arid lands in the far east; stage of Gandalf’s journey, Pallando’s fall and Khamûl’s recruitment."
+        }
+      },
+      "events": {
+        "e01": {
+          "episode": "Prologue (S1 E1)",
+          "title": "Fall of Morgoth and Galadriel’s Oath",
+          "summary": "After Morgoth’s defeat in the First Age, Finrod dies hunting Sauron. Galadriel inherits his dagger and spends centuries scouring fortresses in the far north for the enemy’s mark.",
+          "t3Impact": "Explains Galadriel’s personal obsession and the emotional scar Sauron will exploit all the way to the final confrontations."
+        },
+        "e02": {
+          "episode": "Flashback (S2 E1)",
+          "title": "Adar’s Mutiny and Sauron’s Physical Fall",
+          "summary": "In the northern fortress, Adar rebels against the Orc sacrifices imposed by Sauron and stabs him with Morgoth’s crown. Sauron’s physical form disintegrates until he rebuilds himself over the ages.",
+          "t3Impact": "Sets up the deadly rivalry between Sauron and Adar that drives the whole siege of Eregion."
+        },
+        "e03": {
+          "episode": "S1 E1–2",
+          "title": "Leap into the Sea and Meeting Halbrand",
+          "summary": "Gil-galad sends Galadriel to Valinor declaring the war over, but she leaps from the ship in the middle of Belegaer. Adrift, she rescues Halbrand (Sauron in disguise) from a raft.",
+          "t3Impact": "The bond formed at sea was the starting point for Sauron to gain access to Númenor and Eregion."
+        },
+        "e04": {
+          "episode": "S1 E1–2",
+          "title": "The Meteor Falls and the Stranger Is Found",
+          "summary": "A man wrapped in fire falls from the sky in Rhovanion. Nori Brandyfoot and Poppy Proudfellow hide him from the Harfoot caravan and notice his magic is tied to the constellations.",
+          "t3Impact": "Begins the Istar’s journey in Middle-earth alongside the ancestors of the Hobbits."
+        },
+        "e05": {
+          "episode": "S1 E2–4",
+          "title": "Mithril Discovered in Khazad-dûm",
+          "summary": "Elrond reconciles with Prince Durin IV and Disa. They reveal the mithril in the depths; Lindon believes only the metal can halt the fading of the Elven light.",
+          "t3Impact": "Mithril becomes the essential raw material of the Rings and the crux of the crisis in Khazad-dûm."
+        },
+        "e06": {
+          "episode": "S1 E3–5",
+          "title": "Númenor, the Vision of the Wave and the Expedition",
+          "summary": "Elendil brings Galadriel and Halbrand to Númenor. After hesitating because of the anti-Elf hostility stirred up by Pharazôn, Míriel sees in the Palantír the island being swallowed and sails with a fleet (including Isildur) to the Southlands.",
+          "t3Impact": "Establishes the prophecy of Númenor’s downfall and sets Elendil and Isildur on the road to Middle-earth."
+        },
+        "e07": {
+          "episode": "S1 E6–7",
+          "title": "Orodruin Erupts and Mordor Is Born",
+          "summary": "The cavalry of Númenor aids Arondir and Bronwyn against Adar’s Orcs, but Waldreg uses the black sword-key to open the dam. Mount Doom explodes: Mordor is born, Míriel is blinded and Isildur is presumed dead.",
+          "t3Impact": "Turns the Southlands into Sauron’s permanent base and fractures the politics of Númenor."
+        },
+        "e08": {
+          "episode": "S1 E7–8",
+          "title": "Battle with the Mystics and Departure for Rhûn",
+          "summary": "Three white-robed cultists attack the caravan, believing the Stranger is Sauron. He destroys them and learns he is an Istar (“always follow your nose”). Nori decides to go with him toward Rhûn.",
+          "t3Impact": "Marks the Wizard’s conscious awakening to his power and his mission against evil in the East."
+        },
+        "e09": {
+          "episode": "S1 E8",
+          "title": "Halbrand Unmasked and the Three Rings Forged",
+          "summary": "Wounded, Halbrand is taken to Eregion and suggests metal alloys to Celebrimbor. Galadriel discovers that Halbrand is Sauron and he flees. The Elves forge Nenya, Narya and Vilya without his direct touch.",
+          "t3Impact": "The Three Rings stay free of Sauron’s direct hand, but their existence sets off S2 and S3."
+        },
+        "e10": {
+          "episode": "S2 E1–2",
+          "title": "Lindon Healed and Annatar Arrives",
+          "summary": "Over Elrond’s objection, Gil-galad, Círdan and Galadriel put on the Three Rings and restore Lindon. Sauron returns to Eregion as Annatar, the “Lord of Gifts”.",
+          "t3Impact": "Begins the psychological manipulation of Celebrimbor and splits the trust between Elrond and Galadriel."
+        },
+        "e11": {
+          "episode": "S2 E2–4",
+          "title": "The Dark Wizard, the Stoors and Tom Bombadil",
+          "summary": "In Rhûn, the Dark Wizard’s hunters split the group. Nori and Poppy find a hidden Stoor village, while the Stranger meets Tom Bombadil, who guides him toward his staff.",
+          "t3Impact": "Sets up the confrontation between the two Istari in the East."
+        },
+        "e12": {
+          "episode": "S2 E3–5",
+          "title": "The Eagle Coup and Ar-Pharazôn’s Usurpation",
+          "summary": "After Tar-Palantir’s death, a Great Eagle lands at Míriel’s ceremony. Ar-Pharazôn twists the sign to seize the throne, crack down on the Faithful (Kemen kills Valandil) and imprison Elendil.",
+          "t3Impact": "Númenor becomes an authoritarian, expansionist regime and breaks with the Elves for good."
+        },
+        "e13": {
+          "episode": "S2 E3–4",
+          "title": "Survivors in Pelargir and Galadriel Captured",
+          "summary": "Isildur survives and reunites with Arondir and Theo in Pelargir after Bronwyn’s death. Further north, Adar captures Galadriel while Elrond faces Barrow-wights on the way to Eregion.",
+          "t3Impact": "Consolidates Pelargir as a free human stronghold before the imperial occupation."
+        },
+        "e14": {
+          "episode": "S2 E3, 5",
+          "title": "The Seven Rings and Durin III’s Obsession",
+          "summary": "The mountain closes its light shafts after Mordor’s eruption. Annatar and Celebrimbor forge the Seven Rings for the Dwarves; Durin III accepts one and is consumed by greed.",
+          "t3Impact": "Breaks Khazad-dûm’s defense during the siege and opens the way to succession crises."
+        },
+        "e15": {
+          "episode": "S2 E5–7",
+          "title": "The Forge Illusion and the Making of the Nine",
+          "summary": "Annatar traps Celebrimbor in a mental illusion while Eregion is besieged. Under extreme pressure, the smith completes the Nine Rings for Men before trying to hide them.",
+          "t3Impact": "The Nine Rings exist and enable the future rise of the Nazgûl in S3."
+        },
+        "e16": {
+          "episode": "S2 E6, 8",
+          "title": "Trial in the Abyss and Elendil’s Escape with Narsil",
+          "summary": "Míriel takes Elendil’s place in the sea trial and is spared by the abyssal sea worm, but ends up imprisoned. Before fleeing to the west of the island, Elendil receives the sword Narsil from her.",
+          "t3Impact": "Elendil sets out to lead the Faithful, armed with Narsil."
+        },
+        "e17": {
+          "episode": "S2 E6–7",
+          "title": "Siege and Destruction of Eregion",
+          "summary": "Adar’s legions bring down the walls of Eregion. Elrond and Arondir fight desperately, but the Dwarven reinforcements do not arrive in time. Adar wounds Arondir and takes Nenya.",
+          "t3Impact": "The Elven forging center is destroyed and the military balance shifts for five years."
+        },
+        "e18": {
+          "episode": "S2 E8",
+          "title": "The Balrog Awakens and Durin III’s Sacrifice",
+          "summary": "Digging too deep for mithril, Durin III awakens the Balrog. At the last moment he pulls the ring from his finger and leaps at the monster to save Durin IV and seal the chamber.",
+          "t3Impact": "Leaves the throne of Moria open, setting up Thráin’s return in S3."
+        },
+        "e19": {
+          "episode": "S2 E8",
+          "title": "Adar’s Death, Sauron’s Duel and the Founding of Rivendell",
+          "summary": "Sauron executes Celebrimbor, recovers the Nine Rings after a duel with Galadriel (who keeps Nenya) and incites the Orcs to murder Adar. Rescued by Elrond and Gil-galad, Galadriel joins the founding of Rivendell.",
+          "t3Impact": "Sauron commands the Orcs and the Nine; the Elves regroup their defense in Rivendell."
+        },
+        "e20": {
+          "episode": "S2 E8",
+          "title": "Gandalf Named in Rhûn and Pelargir Occupied",
+          "summary": "The Stranger defeats the Dark Wizard’s followers, finds his staff and learns his name is Gandalf. In Pelargir, Kemen arrives to turn the village into one of Pharazôn’s military outposts and discovers Isildur alive.",
+          "t3Impact": "Defines the Eastern and Pelargir fronts for the five-year jump into S3."
+        },
+        "e21": {
+          "episode": "S3 E1 (“Marnûkh”)",
+          "title": "The One Ring’s Failed Test & Marnûkh’s Desertion",
+          "summary": "Five years after Eregion, Sauron incinerates an Orc in a failed first test of the Master Ring, unable to master Celebrimbor’s secrets, while he recruits Khamûl. Fearing the sacrifice of his kind, commander Marnûkh deserts to Khazad-dûm amid Thráin’s return.",
+          "t3Impact": "Starts the race for the secrets of Elven forging and reignites the succession crisis between Durin IV and Thráin."
+        },
+        "e22": {
+          "episode": "S3 E2 (“The Gift of Men”)",
+          "title": "Crackdown in Númenor and Eärien’s Sacrifice",
+          "summary": "Pharazôn hunts the Faithful (with Elendil, Isildur and Anárion in the resistance). Eärien is caught using the palantír and chooses to throw herself to her death rather than betray Míriel. In Khazad-dûm, Thráin publicly rejects the Rings’ emissaries but secretly begins to conspire.",
+          "t3Impact": "Deepens the rift between the King’s Men and the Faithful before the great armada is formed."
+        },
+        "e23": {
+          "episode": "S3 E2–3 (“The Secret Fire”)",
+          "title": "Alliance with Marnûkh and Theo Seduced",
+          "summary": "Handed over to the Elves, Marnûkh warns that Sauron seeks to forge a Master Ring using the surviving smith Maitalë in Gundabad. Galadriel and Arondir march north with him, while Sauron tries to corrupt Theo in the South.",
+          "t3Impact": "Sends Galadriel and Arondir on a perilous mission into the north and draws Theo closer to the Nine."
+        },
+        "e24": {
+          "episode": "S3 E4 (“Gundabad”)",
+          "title": "Infiltrating Gundabad and Finding Celeborn",
+          "summary": "Galadriel and Arondir slip into Gundabad posing as Marnûkh’s prisoners. They find Maitalë dead, but discover Celeborn alive in the dungeons. A chaotic escape with the eagle Landroval and a clash with a corrupted Theo ends with Marnûkh struck down.",
+          "t3Impact": "Brings Celeborn back into the timeline and reveals Theo’s fall under the influence of the rings."
+        },
+        "e25": {
+          "episode": "S3 E5 (“The Lady Lórien”)",
+          "title": "Reunion in Lórien and Pharazôn’s Armada",
+          "summary": "Galadriel and Celeborn come to terms with their years apart in Lórien. Meanwhile, Elrond and Gil-galad travel to Númenor to negotiate military support; Pharazôn marries Míriel, names Kemen his heir and builds a colossal armada to “humble” Sauron.",
+          "t3Impact": "Joins the Elven resistance to the imminent advance of Númenor’s fleet on Middle-earth."
+        },
+        "e26": {
+          "episode": "S3 E6 (“From Valinor”)",
+          "title": "The Secret Fire and the Purpose of the Istari",
+          "summary": "Exploring the Secret Fire of Eru Ilúvatar, Gandalf learns that the mission of the Istari sent from Valinor goes beyond brute force. Sauron still tries to break his mind with an illusion of Nori, but Gandalf holds firm to his purpose.",
+          "t3Impact": "Prepares Gandalf spiritually and strategically for the final clash in the East."
+        },
+        "e27": {
+          "episode": "S3 E7 (“Orodruin”)",
+          "title": "The One Ring Forged and Barad-dûr Invaded",
+          "summary": "In Moria, Thráin banishes Durin IV and Disa. Sauron visits the Balrog in the depths and forges the One Ring in Orodruin with the hammer of Fëanor. Galadriel and Theo break into Barad-dûr, where she finds Celebrimbor’s remains and heals Celeborn using Nenya.",
+          "t3Impact": "The One Ring finally exists and binds the fate of all the other Rings of Power."
+        },
+        "e28": {
+          "episode": "S3 E8 (“The Doom of Men”)",
+          "title": "Pallando’s Fall and Sauron’s Strategic Surrender",
+          "summary": "In Rhûn, Pallando falls facing Khamûl and Gandalf takes the Blue Wizard’s ring to free his acolytes. On the coast of Middle-earth, before Ar-Pharazôn’s immense armada (with Elendil and Isildur), Sauron kneels and “surrenders” as a prisoner with a restrained smile, bearing the One Ring.",
+          "t3Impact": "Sets up Season 4: Sauron sails for Númenor to corrupt the island kingdom from within."
+        }
+      }
+    }
+  }
+}

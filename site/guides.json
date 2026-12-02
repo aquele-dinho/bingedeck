@@ -1,0 +1,18 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/catalog.v1.json",
+  "format": "bingedeck-catalog/v1",
+  "guides": [
+    {
+      "id": "aneis-de-poder",
+      "path": "aneis-de-poder/",
+      "manifest": "aneis-de-poder/manifest.json",
+      "playable": true,
+      "title": { "pt": "Os Anéis de Poder", "en": "The Rings of Power" },
+      "meta": { "pt": "Temporadas 1–3 · Prime Video", "en": "Seasons 1–3 · Prime Video" },
+      "text": {
+        "pt": "Rede cronológica de eventos, mapa da Terra-média, arcos de personagens e cartas Super Trunfo.",
+        "en": "Chronological event network, map of Middle-earth, character arcs and trump cards."
+      }
+    }
+  ]
+}

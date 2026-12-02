@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aquele-dinho.github.io/bingedeck/schemas/catalog.v1.json",
+  "title": "BingeDeck — catálogo de guias (v1)",
+  "description": "guides.json na raiz do site. A página inicial e o servidor do jogo leem este arquivo.",
+  "type": "object",
+  "required": ["format", "guides"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "bingedeck-catalog/v1" },
+    "guides": {
+      "type": "array", "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "manifest", "playable", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+          "path": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/$" },
+          "manifest": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/manifest\\.json$" },
+          "playable": { "type": "boolean" },
+          "title": { "$ref": "#/$defs/localized" },
+          "meta": { "$ref": "#/$defs/localized" },
+          "text": { "$ref": "#/$defs/localized" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z]{2}$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}

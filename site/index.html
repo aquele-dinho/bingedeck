@@ -68,23 +68,16 @@
   <footer data-i18n="footer"></footer>
 </main>
 <script>
-  // Para adicionar um guia: crie a pasta <slug>/index.html e acrescente uma entrada aqui.
-  const GUIDES = [
-    {
-      slug: 'aneis-de-poder',
-      title: { pt: 'Os Anéis de Poder', en: 'The Rings of Power' },
-      meta: { pt: 'Temporadas 1–3 · Prime Video', en: 'Seasons 1–3 · Prime Video' },
-      text: {
-        pt: 'Rede cronológica de eventos, mapa da Terra-média, arcos de personagens e cartas Super Trunfo.',
-        en: 'Chronological event network, map of Middle-earth, character arcs and trump cards.'
-      }
-    }
-  ];
+  // A lista de guias vem de guides.json (o mesmo catálogo que o servidor do jogo lê).
+  let GUIDES = [];
+  let catalogError = false;
   const UI = {
     pt: { tagline: 'Guias interativos de séries, com controle de spoilers.', guides: 'Guias',
-          soon: 'Próximo guia', soonText: 'Em breve.', footer: 'Projeto de fã, sem vínculo com os estúdios.' },
+          soon: 'Próximo guia', soonText: 'Em breve.', footer: 'Projeto de fã, sem vínculo com os estúdios.',
+          loading: 'Carregando…', error: 'Não foi possível carregar a lista de guias. Recarregue a página.' },
     en: { tagline: 'Interactive TV series guides, with spoiler control.', guides: 'Guides',
-          soon: 'Next guide', soonText: 'Coming soon.', footer: 'Fan project, not affiliated with the studios.' }
+          soon: 'Next guide', soonText: 'Coming soon.', footer: 'Fan project, not affiliated with the studios.',
+          loading: 'Loading…', error: 'Could not load the list of guides. Please reload the page.' }
   };
   function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   function render(lang) {
@@ -92,8 +85,12 @@
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = u[el.dataset.i18n]; });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if (catalogError || !GUIDES.length) {
+      document.getElementById('guides').innerHTML = `<p role="${catalogError ? 'alert' : 'status'}">${esc(catalogError ? u.error : u.loading)}</p>`;
+      return;
+    }
     document.getElementById('guides').innerHTML = GUIDES.map(g => `
-      <a class="card" href="${g.slug}/#lang=${lang}">
+      <a class="card" href="${esc(g.path)}#lang=${lang}">
         <h3>${esc(g.title[lang])}</h3>
         <p class="meta">${esc(g.meta[lang])}</p>
         <p>${esc(g.text[lang])}</p>
@@ -111,7 +108,15 @@
     return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
-  render(initialLang());
+  let currentLang = initialLang();
+  const _render = render;
+  render = lang => { currentLang = lang; _render(lang); };
+  render(currentLang);
+  fetch('guides.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(c => { if (c.format !== 'bingedeck-catalog/v1') throw new Error('formato ' + c.format); GUIDES = c.guides; })
+    .catch(e => { console.error('guides.json:', e); catalogError = true; })
+    .finally(() => render(currentLang));
 </script>
 </body>
 </html>

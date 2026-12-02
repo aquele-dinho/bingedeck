@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aquele-dinho.github.io/bingedeck/schemas/deck.v1.json",
+  "title": "BingeDeck — baralho de Super Trunfo (v1)",
+  "description": "O servidor do jogo usa id, code, name, faction e stats de cada carta, além de attributes e rules. Os demais campos das cartas são de apresentação e ficam livres para cada guia.",
+  "type": "object",
+  "required": ["format", "id", "version", "defaultLanguage", "title", "attributes", "rules", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "bingedeck-deck/v1" },
+    "id": { "$ref": "#/$defs/slug" },
+    "version": { "$ref": "#/$defs/semver" },
+    "defaultLanguage": { "$ref": "#/$defs/lang" },
+    "title": { "$ref": "#/$defs/localized" },
+    "attributes": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "short", "higherWins"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "$ref": "#/$defs/key" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "short": { "type": "string", "minLength": 1, "maxLength": 12 },
+          "higherWins": { "type": "boolean" }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["tie", "special"],
+      "additionalProperties": false,
+      "properties": {
+        "tie": { "enum": ["pot"] },
+        "special": {
+          "type": "array", "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["type", "card", "losesToLetter"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "super-trunfo" },
+              "card": { "$ref": "#/$defs/key" },
+              "losesToLetter": { "type": "string", "pattern": "^[A-Z]$" }
+            }
+          }
+        }
+      }
+    },
+    "factions": {
+      "type": "object",
+      "description": "Apresentação: moldura de cada facção (cores e símbolo).",
+      "additionalProperties": { "type": "object" }
+    },
+    "cards": {
+      "type": "array", "minItems": 2, "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["id", "code", "name", "stats"],
+        "properties": {
+          "id": { "$ref": "#/$defs/key" },
+          "code": { "type": "string", "pattern": "^[0-9]{1,2}[A-Z]$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "faction": { "type": "string", "maxLength": 60 },
+          "stats": {
+            "type": "object",
+            "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 999 }
+          },
+          "art": { "type": "string", "description": "Opcional: imagem da carta (https em domínio permitido, ou caminho relativo)." },
+          "artCredit": { "type": "string" }
+        }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/lang" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "short": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "cards": {
+            "type": "object",
+            "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "key": { "type": "string", "pattern": "^[a-z0-9_]+$", "maxLength": 64 },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "localized": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/lang" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}
