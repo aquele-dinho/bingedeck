@@ -4,8 +4,8 @@ Pesquisa e plano do segundo guia do BingeDeck (issue #9). Nada aqui está public
 o rascunho do baralho fica em [`docs/star-wars-filmes/deck.json`](star-wars-filmes/deck.json)
 até o guia ser construído.
 
-Cada decisão em aberto tem uma **proposta padrão** (usada no rascunho) e entra na lista
-[Perguntas para confirmar](#perguntas-para-confirmar) no fim do documento.
+Cada decisão tinha uma **proposta padrão** (usada no rascunho); todas foram confirmadas
+(ver [Decisões confirmadas](#decisões-confirmadas) no fim do documento).
 
 ---
 
@@ -295,16 +295,15 @@ Pasta `site/star-wars-filmes/`, entrada em `site/guides.json`:
 
 ---
 
-## Perguntas para confirmar
+## Decisões confirmadas
 
-1. **Filmes:** 9 episódios + *Rogue One* + *Solo*, sem o *Clone Wars* de 2008? (proposta: sim)
-2. **Ordem de spoilers:** o leitor escolhe, com lançamento como padrão? (proposta: sim)
-3. **Jogo online:** tudo bem o baralho mostrar personagens de todos os filmes, com aviso no
-   saguão? (proposta: sim)
-4. **Tamanho:** ~44 eventos, ~20 personagens, ~18–22 planetas é aceitável, ou prefere manter
-   perto dos 28 eventos atuais (2–3 por filme)?
-5. **Cartas:** a lista de 28 está boa? Ficaram de fora General Grievous, Jango Fett, Qi'ra,
-   Cassian Andor, Rose Tico, BB-8 e Ahsoka.
-6. **Atributo "menor vence":** nenhum no primeiro baralho? (proposta: nenhum)
-7. **Super Trunfo:** Palpatine perdendo para a letra A? (proposta: sim)
-8. **Pasta/id:** `star-wars-filmes`, seguindo o padrão em português de `aneis-de-poder`?
+Confirmadas por Dinho em 2026-12-02 (comentário no PR #15): todas as propostas acima valem.
+
+1. **Filmes:** 9 episódios + *Rogue One* + *Solo*, sem o *Clone Wars* de 2008 e sem séries.
+2. **Ordem de spoilers:** o leitor escolhe; lançamento é o padrão; filtro por conjunto de filmes vistos.
+3. **Jogo online:** baralho completo, com aviso no saguão.
+4. **Tamanho:** ~44 eventos, ~20 personagens, ~18–22 planetas.
+5. **Cartas:** as 28 do rascunho.
+6. **Atributo "menor vence":** nenhum no primeiro baralho.
+7. **Super Trunfo:** Palpatine (3B), perde para a letra A.
+8. **Pasta/id:** `star-wars-filmes`.
