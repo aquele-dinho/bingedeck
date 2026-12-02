@@ -84,6 +84,33 @@ A cada mudança, cada jogador recebe o **seu** `state`:
     vazio).
 
   Fora da fase `over`, `reason` não aparece.
+- **Resumo da partida:** na fase `over`, o `state` também traz `"summary"`, igual para todos
+  os jogadores. O servidor calcula os números a partir das rodadas e os guarda só na memória
+  da sala (some na revanche ou quando a sala fecha):
+
+  ```json
+  "summary":{"end":"finished","rounds":42,"durationMs":512000,"winners":[0],"ties":3,"biggestPot":4,
+    "players":[{"seat":0,"cards":28,"roundsWon":25,"bestStreak":6,"favoriteAttr":"poder","favoriteTimes":11},
+               {"seat":1,"cards":0,"roundsWon":14,"bestStreak":3,"favoriteAttr":"estrategia","favoriteTimes":7}],
+    "mvp":{"card":"tc_galadriel","wins":7},
+    "superTrunfo":{"card":"tc_sauron","played":4,"wins":3,"losses":1}}
+  ```
+
+  - `end`: `finished` (alguém ficou com todas as cartas), `round-limit` (limite de 200 rodadas:
+    vence quem tem mais cartas), `forfeit` ou `abandoned` (como em `reason`).
+  - `winners`: quem recebe o troféu. Um assento; vários num empate; `[]` sem vencedor.
+  - `ties`: rodadas empatadas; `biggestPot`: maior monte de empate acumulado.
+  - `players[]`, um por assento: `cards` no fim, `roundsWon`, `bestStreak` (maior sequência de
+    rodadas vencidas) e `favoriteAttr` (o atributo que a pessoa mais escolheu, sem contar as
+    escolhas automáticas do servidor; no empate, o primeiro na ordem do baralho; ausente se
+    ela nunca escolheu).
+  - `mvp`: a carta que venceu mais rodadas (no empate, a que chegou primeiro a esse número);
+    ausente se nenhuma rodada teve vencedor.
+  - `superTrunfo`: rodadas em que o Super Trunfo foi à mesa (`played`), vitórias sem disputa
+    (`wins`) e derrotas para cartas com a letra da regra (`losses`); ausente se o baralho não
+    tem Super Trunfo.
+
+  O site guarda o último resumo na tela mesmo depois de receber `room_closed`.
 - **Cartas escondidas:** `topCard` é só a carta do topo de quem recebe. A ordem dos montes
   nunca é enviada. As cartas jogadas aparecem em `lastRound` depois da rodada.
 - **Resultado da rodada:** `outcome` é `attribute`, `super-trunfo`, `letter-beats` ou `tie`

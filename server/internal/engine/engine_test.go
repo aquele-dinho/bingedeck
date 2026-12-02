@@ -125,8 +125,15 @@ func TestMaxRounds(t *testing.T) {
 	g := fixed(d, 0, []string{"a", "x"}, []string{"b", "y"})
 	g.maxRounds = 1
 	g.Choose(0, "forca")
-	if !g.Over() || !reflect.DeepEqual(g.Winners(), []int{0}) {
-		t.Fatalf("limite de rodadas: over=%v winners=%v", g.Over(), g.Winners())
+	if !g.Over() || !reflect.DeepEqual(g.Winners(), []int{0}) || !g.ReachedRoundLimit() {
+		t.Fatalf("limite de rodadas: over=%v winners=%v limite=%v", g.Over(), g.Winners(), g.ReachedRoundLimit())
+	}
+
+	// Fim normal (um jogador com todas as cartas) não é limite de rodadas.
+	g = fixed(d, 0, []string{"a"}, []string{"b"})
+	g.Choose(0, "forca")
+	if !g.Over() || g.ReachedRoundLimit() {
+		t.Fatalf("fim normal: over=%v limite=%v", g.Over(), g.ReachedRoundLimit())
 	}
 }
 
