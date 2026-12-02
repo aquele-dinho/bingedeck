@@ -18,6 +18,7 @@ services:
       BINGEDECK_TRUST_PROXY: "true"
       BINGEDECK_ALLOWED_ORIGINS: aquele-dinho.github.io
       BINGEDECK_SITE_URL: https://aquele-dinho.github.io/bingedeck/
+      BINGEDECK_LOG_LEVEL: ${BINGEDECK_LOG_LEVEL:-info}
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

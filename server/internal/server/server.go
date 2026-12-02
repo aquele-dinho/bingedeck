@@ -361,8 +361,10 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 				c.Send(room.NewError(room.ErrBadRequest, "mensagem inválida"))
 				continue
 			}
+			s.log.Debug("conexão encerrada", "room", rm.ID, "assento", seat, "erro", err)
 			return
 		}
+		s.log.Debug("mensagem", "room", rm.ID, "assento", seat, "t", m.T)
 		if !limiter.take() {
 			strikes++
 			c.Send(room.NewError(room.ErrRateLimited, "devagar"))
