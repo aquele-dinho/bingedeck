@@ -133,6 +133,8 @@ type Room struct {
 	lastActivity time.Time
 	emptySince   time.Time
 	endReason    string // EndFinished, EndForfeit ou EndAbandoned quando phase == PhaseOver
+	stats        *gameStats
+	summary      *Summary // resumo da última partida (fase "over")
 }
 
 func randomString(nBytes int) string {
@@ -515,6 +517,8 @@ func (r *Room) startGame() {
 	r.game = g
 	r.phase = PhasePlaying
 	r.endReason = ""
+	r.stats = newGameStats(r.Deck.Deck, len(r.seats), r.now())
+	r.summary = nil
 	r.rematch = map[int]bool{}
 	now := r.now()
 	for i := range r.seats {
@@ -533,7 +537,7 @@ func (r *Room) startGame() {
 // play joga a rodada. auto indica jogada automática (prazo esgotado): ela não
 // conta como atividade da sala e soma na sequência de jogadas automáticas.
 func (r *Room) play(seatNo int, attr string, auto bool) error {
-	_, err := r.game.Choose(seatNo, attr)
+	res, err := r.game.Choose(seatNo, attr)
 	switch {
 	case errors.Is(err, engine.ErrNotYourTurn):
 		return coded(ErrNotYourTurn, "não é a sua vez")
@@ -542,6 +546,7 @@ func (r *Room) play(seatNo int, attr string, auto bool) error {
 	case err != nil:
 		return coded(ErrBadRequest, "%v", err)
 	}
+	r.stats.add(res, auto)
 	if auto {
 		// Quem está desconectado é coberto pelo prazo de tolerância (Grace);
 		// a sequência só conta para quem está conectado e não joga.
@@ -571,6 +576,15 @@ func (r *Room) finish(reason string) {
 		r.turnTimer.Stop()
 		r.turnTimer = nil
 	}
+	end := reason
+	if reason == EndFinished && r.game.ReachedRoundLimit() {
+		end = SummaryRoundLimit
+	}
+	counts := make([]int, r.game.Players())
+	for i := range counts {
+		counts[i] = r.game.Count(i)
+	}
+	r.summary = r.stats.summary(end, r.game.Winners(), counts, r.now())
 	r.log.Info("partida terminou", "motivo", reason, "rodadas", r.game.Round(), "vencedores", r.game.Winners())
 }
 
@@ -691,6 +705,7 @@ func (r *Room) broadcast() {
 		st := State{T: "state", You: i, Room: info, Rematch: rematch}
 		if r.phase == PhaseOver {
 			st.Reason = r.endReason
+			st.Summary = r.summary
 		}
 		if r.game != nil {
 			v, _ := r.game.View(i)
