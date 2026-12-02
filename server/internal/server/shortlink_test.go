@@ -54,6 +54,15 @@ func TestJoinByCodeAndShortLink(t *testing.T) {
 	if e := late.next("error"); e["code"] != room.ErrNotFound {
 		t.Fatalf("código depois do início: %v", e)
 	}
+	// O link curto também deixa de levar à sala (não confirma que ela existe).
+	res, err = noRedirect().Get(ts.URL + "/j/" + code)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusNotFound || res.Header.Get("Location") != "" {
+		t.Fatalf("link curto depois do início: %d %q", res.StatusCode, res.Header.Get("Location"))
+	}
 }
 
 func TestCodeGuessingIsLimited(t *testing.T) {

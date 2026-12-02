@@ -43,7 +43,7 @@ A resposta é `joined`:
 
 | Rota | Resposta |
 |---|---|
-| `GET /j/{código}` (ou `/J/…`) | `302` para `/<guia>/#convite=<código>`; `404` se não existir; `429` após muitas tentativas erradas |
+| `GET /j/{código}` (ou `/J/…`) | `302` para `/<guia>/#convite=<código>` enquanto a sala estiver no saguão com lugar livre; `404` se não existir, se a partida já começou ou se a sala encheu (sem distinguir os casos); `429` após muitas tentativas erradas |
 | `GET /qr/{código}.svg` | QR code do link curto (`HTTPS://BINGEDECK.TIODATI.DEV/J/<CÓDIGO>`, em maiúsculas para um desenho menor). Não consulta as salas |
 | `GET /healthz` | `{"ok":true,"rooms":N}` |
 | `GET /…` | Arquivos do site (pasta `site/`), sem listagem de diretório nem arquivos ocultos |

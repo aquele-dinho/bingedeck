@@ -16,7 +16,14 @@ import (
 // redireciona para o guia da sala com o código no fragmento (#convite=…).
 func (s *Server) handleShortLink(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
-	rm, err := s.findByCode(s.clientIP(r), r.PathValue("code"))
+	ip := s.clientIP(r)
+	rm, err := s.findByCode(ip, r.PathValue("code"))
+	if err == nil && !rm.AcceptsCode() {
+		// Partida já começou ou sala cheia: responde como código inexistente
+		// (e conta como tentativa errada), sem confirmar que a sala existe.
+		s.codeLimiter(ip).take()
+		err = &room.CodedError{Code: room.ErrNotFound, Msg: "convite não encontrado"}
+	}
 	if err != nil {
 		status := http.StatusNotFound
 		if room.CodeOf(err) == room.ErrRateLimited {

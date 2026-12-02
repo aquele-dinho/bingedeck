@@ -269,11 +269,25 @@ func (r *Room) Join(secret, name string, p Peer) (Joined, error) {
 // saguão: depois que a partida começa, a sala responde como se não existisse.
 func (r *Room) JoinByCode(name string, p Peer) (Joined, error) {
 	return r.join(name, p, "", func() error {
-		if r.phase != PhaseLobby || r.allTaken() {
+		if !r.openForCode() {
 			return coded(ErrNotFound, "convite não encontrado")
 		}
 		return nil
 	})
+}
+
+// openForCode diz se o código curto ainda vale: saguão com lugar livre.
+// Só deve ser chamado no laço da sala.
+func (r *Room) openForCode() bool { return r.phase == PhaseLobby && !r.allTaken() }
+
+// AcceptsCode diz, de fora da sala, se o código curto ainda leva a ela. Usado
+// pelo link curto para não confirmar a existência de partidas já começadas.
+func (r *Room) AcceptsCode() bool {
+	ok := false
+	if err := r.do(func() { ok = r.openForCode() }); err != nil {
+		return false
+	}
+	return ok
 }
 
 func (r *Room) join(name string, p Peer, secret string, check func() error) (Joined, error) {
