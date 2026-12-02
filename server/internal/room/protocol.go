@@ -61,6 +61,8 @@ type State struct {
 	// Reason diz por que a partida terminou (só na fase "over"):
 	// EndFinished, EndForfeit ou EndAbandoned.
 	Reason string `json:"reason,omitempty"`
+	// Summary é o resumo da partida com o troféu (só na fase "over").
+	Summary *Summary `json:"summary,omitempty"`
 }
 
 type RoomInfo struct {
