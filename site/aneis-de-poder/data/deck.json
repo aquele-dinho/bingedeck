@@ -112,7 +112,50 @@
       },
       "t2Bio": "Perseguiu Sauron por séculos, descobriu sua identidade como Halbrand e recebeu Nenya para proteger os Elfos.",
       "t3Bio": "Resgata Celeborn entre Gundabad e Barad-dûr, cura-o com Nenya e consolida Lórien diante da forja do Um Anel.",
-      "scene": "sea"
+      "scene": "sea",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Guerreira elfa e comandante dos exércitos élficos do Norte. Passa séculos caçando Sauron, carregando a adaga de Finrod, e acaba recebendo Nenya, um dos Três Anéis dos Elfos.",
+              "en": "Elven warrior and commander of the Elves’ northern armies. She spends centuries hunting Sauron, carrying Finrod’s dagger, and ends up bearing Nenya, one of the Three Rings of the Elves."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, resgata Celeborn e faz de Lórien um bastião élfico.",
+              "en": "In S3 she rescues Celeborn and makes Lórien an Elven stronghold."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Morfydd Clark nasceu na Suécia, cresceu em Penarth, no País de Gales, e é conhecida como atriz galesa. Fez Mina Harker em Drácula (2020) e ganhou o BAFTA Cymru de melhor atriz por Saint Maud.",
+              "en": "Morfydd Clark was born in Sweden, grew up in Penarth, Wales, and is known as a Welsh actress. She played Mina Harker in Dracula (2020) and won the BAFTA Cymru for Best Actress for Saint Maud."
+            },
+            "src": [
+              "wp-morfydd-clark"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Morfydd Clark e Robert Aramayo foram escalados como versões mais jovens de Galadriel e Elrond, personagens que já existem nos filmes de Peter Jackson. Nos filmes, Galadriel é interpretada por Cate Blanchett.",
+              "en": "Morfydd Clark and Robert Aramayo were cast as younger versions of Galadriel and Elrond, characters who already exist in Peter Jackson’s films. In the films Galadriel is played by Cate Blanchett."
+            },
+            "src": [
+              "wp-rop",
+              "wp-celeborn"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_elrond",
@@ -138,7 +181,37 @@
       },
       "t2Bio": "Descobriu o mithril com Durin IV, liderou a defesa de Eregion e fundou o refúgio de Valfenda.",
       "t3Bio": "Coordena a resistência élfica a partir de Valfenda e viaja a Númenor para costurar a grande aliança militar.",
-      "scene": "mountains"
+      "scene": "mountains",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Meio-elfo e arauto do Alto Rei Gil-galad. Descobre o mithril ao lado de Durin IV e, depois da guerra por Eregion, funda o refúgio de Valfenda.",
+              "en": "Half-Elf and herald of High King Gil-galad. He discovers mithril alongside Durin IV and, after the war for Eregion, founds the refuge of Rivendell."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, coordena a resistência élfica a partir de Valfenda e viaja a Númenor atrás de uma aliança militar.",
+              "en": "In S3 he coordinates the Elven resistance from Rivendell and travels to Númenor to build a military alliance."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Robert Aramayo é inglês, nascido em Kingston upon Hull. Interpretou o jovem Eddard Stark em Game of Thrones e estrelou Behind Her Eyes (2021). Venceu o BAFTA de melhor ator por I Swear e o prêmio Rising Star na mesma edição.",
+              "en": "Robert Aramayo is English, born in Kingston upon Hull. He played young Eddard Stark in Game of Thrones and starred in Behind Her Eyes (2021). He won the BAFTA for Best Actor for I Swear and the Rising Star award in the same year."
+            },
+            "src": [
+              "wp-robert-aramayo"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_gilgalad",
@@ -164,7 +237,50 @@
       },
       "t2Bio": "Usou Vilya para curar Lindon e ergueu a espada em Valfenda declarando guerra aberta a Sauron.",
       "t3Bio": "Sustenta os bastiões élficos com os Três Anéis e negocia diretamente com Ar-Pharazôn em Númenor.",
-      "scene": "harbor"
+      "scene": "harbor",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Alto Rei dos Elfos Noldor na Terra-média, governando a partir de Lindon. Usa Vilya, um dos Três Anéis, e declara guerra aberta a Sauron.",
+              "en": "High King of the Noldor Elves in Middle-earth, ruling from Lindon. He wields Vilya, one of the Three Rings, and declares open war on Sauron."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, sustenta os bastiões élficos com os Três Anéis e negocia diretamente com Ar-Pharazôn em Númenor.",
+              "en": "In S3 he sustains the Elven strongholds with the Three Rings and negotiates directly with Ar-Pharazôn in Númenor."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Benjamin Walker é americano, nascido na Geórgia. Estreou o papel-título do musical Bloody Bloody Andrew Jackson na Broadway e foi indicado ao Tony por All My Sons (2019).",
+              "en": "Benjamin Walker is an American actor born in Georgia. He originated the title role of the Broadway musical Bloody Bloody Andrew Jackson and was nominated for a Tony for All My Sons (2019)."
+            },
+            "src": [
+              "wp-benjamin-walker"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 8,
+            "text": {
+              "pt": "Gil-galad, Elendil e Isildur aparecem em flashbacks nos filmes de Peter Jackson; Benjamin Walker, Lloyd Owen e Maxim Baldry os interpretam na série. Segundo a história de Tolkien, Gil-galad e Elendil morrem no cerco de Barad-dûr durante a Última Aliança.",
+              "en": "Gil-galad, Elendil and Isildur appear in flashbacks in Peter Jackson’s films; Benjamin Walker, Lloyd Owen and Maxim Baldry play them in the series. In Tolkien’s story, Gil-galad and Elendil die at the siege of Barad-dûr during the Last Alliance."
+            },
+            "src": [
+              "wp-rop",
+              "wp-elendil"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_celebrimbor",
@@ -190,7 +306,50 @@
       },
       "t2Bio": "Forjou os Três, os Sete e os Nove Anéis; resistiu à tortura de Sauron antes de morrer no cerco de Eregion.",
       "t3Bio": "Seu corpo é encontrado por Galadriel em Barad-dûr; sua ciência de forja torna-se a chave para o Um Anel.",
-      "scene": "forge"
+      "scene": "forge",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Mestre ferreiro élfico de Ost-in-Edhil, em Eregion. Forja os Três, os Sete e os Nove Anéis, mas é enganado por Sauron e morre no cerco de Eregion depois de resistir à tortura.",
+              "en": "Master Elven smith of Ost-in-Edhil in Eregion. He forges the Three, the Seven and the Nine Rings, but is deceived by Sauron and dies in the siege of Eregion after resisting torture."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, o corpo de Celebrimbor é encontrado em Barad-dûr e o conhecimento de forja dele leva ao Um Anel.",
+              "en": "In S3, Celebrimbor’s body is found in Barad-dûr and his forging knowledge leads to the One Ring."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Charles Edwards é inglês, nascido em Haslemere, Surrey. Fez Michael Gregson em Downton Abbey e Sir Martin Charteris em The Crown, e dividiu dois prêmios do Sindicato dos Atores pelo elenco de The Crown.",
+              "en": "Charles Edwards is English, born in Haslemere, Surrey. He played Michael Gregson in Downton Abbey and Sir Martin Charteris in The Crown, and shared two Screen Actors Guild awards for The Crown’s ensemble."
+            },
+            "src": [
+              "wp-charles-edwards"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Charles Edwards entrou no papel de Celebrimbor depois que Tom Budge, escalado antes, saiu da produção com vários episódios da T1 já filmados.",
+              "en": "Charles Edwards took over as Celebrimbor after Tom Budge, cast earlier, left the production with several S1 episodes already filmed."
+            },
+            "src": [
+              "wp-rop",
+              "looper-celebrimbor"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_celeborn",
@@ -216,7 +375,49 @@
       },
       "t2Bio": "Considerado desaparecido por Galadriel desde as guerras anteriores.",
       "t3Bio": "Encontrado preso após anos em cativeiro e curado por Galadriel com Nenya, reunindo-se em Lothlórien.",
-      "scene": "forest"
+      "scene": "forest",
+      "xray": {
+        "role": [
+          {
+            "min": 4,
+            "text": {
+              "pt": "Elfo sinda, senhor de Lórien e marido de Galadriel. Na T2, Galadriel ainda o considera desaparecido desde as guerras anteriores.",
+              "en": "Sindarin Elf, lord of Lórien and Galadriel’s husband. In S2 Galadriel still believes him lost since the earlier wars."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, é encontrado preso depois de anos de cativeiro, curado por Galadriel com Nenya e reunido a ela em Lothlórien.",
+              "en": "In S3 he is found imprisoned after years of captivity, healed by Galadriel with Nenya and reunited with her in Lothlórien."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 4,
+            "text": {
+              "pt": "Jamie Campbell Bower é inglês, nascido em Londres. Fez Henry Creel/Vecna em Stranger Things, o jovem Grindelwald em Harry Potter e as Relíquias da Morte – Parte 1 e o rei Arthur na série Camelot.",
+              "en": "Jamie Campbell Bower is English, born in London. He played Henry Creel/Vecna in Stranger Things, young Grindelwald in Harry Potter and the Deathly Hallows – Part 1 and King Arthur in the series Camelot."
+            },
+            "src": [
+              "wp-jamie-campbell-bower"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 4,
+            "text": {
+              "pt": "Na obra de Tolkien, Celeborn e Galadriel governam Lothlórien juntos e têm uma filha, Celebrían, que se casa com Elrond.",
+              "en": "In Tolkien’s work Celeborn and Galadriel rule Lothlórien together and have a daughter, Celebrían, who marries Elrond."
+            },
+            "src": [
+              "wp-celeborn"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_cirdan",
@@ -242,7 +443,49 @@
       },
       "t2Bio": "Decidiu não destruir os Três Anéis e assumiu a guarda de Narya para conter o definhamento em Lindon.",
       "t3Bio": "Mantém os Portos Cinzentos seguros como elo naval dos Elfos durante a guerra.",
-      "scene": "harbor"
+      "scene": "harbor",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Senhor dos Portos Cinzentos, em Mithlond, e construtor de navios dos Elfos Teleri. Decide guardar Narya, o Anel do Fogo, para conter o definhamento de Lindon.",
+              "en": "Lord of the Grey Havens at Mithlond and shipwright of the Teleri Elves. He chooses to keep Narya, the Ring of Fire, to hold back Lindon’s fading."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, mantém os Portos Cinzentos seguros como elo naval dos Elfos durante a guerra.",
+              "en": "In S3 he keeps the Grey Havens safe as the Elves’ naval link during the war."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Ben Daniels é inglês, nascido em Nuneaton. Fez Adam Galloway em House of Cards e o general Bel Riose em Foundation, e ganhou o Olivier de melhor ator coadjuvante em 2001 por All My Sons.",
+              "en": "Ben Daniels is English, born in Nuneaton. He played Adam Galloway in House of Cards and General Bel Riose in Foundation, and won the 2001 Olivier Award for Best Supporting Actor for All My Sons."
+            },
+            "src": [
+              "wp-ben-daniels"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Círdan faz uma aparição breve nos filmes de Peter Jackson.",
+              "en": "Círdan makes a brief appearance in Peter Jackson’s films."
+            },
+            "src": [
+              "wp-rop"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_arondir",
@@ -268,7 +511,37 @@
       },
       "t2Bio": "Protegeu os camponeses do Sul, sobreviveu à erupção de Orodruin e aos ferimentos graves no cerco de Eregion.",
       "t3Bio": "Acompanha Galadriel na infiltração de Gundabad e enfrenta o dilema trágico de ver Theo corrompido.",
-      "scene": "forest"
+      "scene": "forest",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Elfo silvano, vigia nas Terras do Sul. Protege os camponeses da região, sobrevive à erupção de Orodruin e é gravemente ferido no cerco de Eregion.",
+              "en": "Silvan Elf and sentinel in the Southlands. He protects the region’s villagers, survives the eruption of Orodruin and is gravely wounded in the siege of Eregion."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, acompanha Galadriel na infiltração em Gundabad e enfrenta o dilema de ver Theo corrompido.",
+              "en": "In S3 he accompanies Galadriel on the infiltration of Gundabad and faces the dilemma of seeing Theo corrupted."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Ismael Cruz Córdova é porto-riquenho, nascido em Aguas Buenas. Ficou conhecido como Mando em Vila Sésamo (Sesame Street) e teve papel fixo na 3ª temporada de Berlin Station.",
+              "en": "Ismael Cruz Córdova is Puerto Rican, born in Aguas Buenas. He first gained attention as Mando on Sesame Street and had a main role in season 3 of Berlin Station."
+            },
+            "src": [
+              "wp-ismael-cruz-cordova"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_adar",
@@ -294,7 +567,39 @@
       },
       "t2Bio": "Abriu Mordor, liderou o cerco de Eregion e chegou a empunhar Nenya antes de ser traído por seus Orcs.",
       "t3Bio": "Morto no fim da T2, sua rebelião contra o sacrifício de Orcs inspira desertores como Marnûkh.",
-      "scene": "volcano"
+      "scene": "volcano",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Elfo corrompido que se tornou o líder dos Orcs, chamado de Pai dos Uruks. Abre o caminho para Mordor, comanda o cerco de Eregion e chega a empunhar Nenya antes de ser traído por seus próprios Orcs.",
+              "en": "A corrupted Elf who became the leader of the Orcs, called the Father of the Uruks. He opens the way to Mordor, leads the siege of Eregion and even wields Nenya before being betrayed by his own Orcs."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Morre no fim da T2, e sua rebelião contra o sacrifício de Orcs inspira desertores como Marnûkh.",
+              "en": "He dies at the end of S2, and his rebellion against sacrificing Orcs inspires deserters such as Marnûkh."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Adar teve dois atores: Joseph Mawle na T1 e Sam Hazeldine na T2. Mawle é inglês, nascido em Oxford, e fez Benjen Stark em Game of Thrones. Hazeldine é inglês, nascido em Londres, e atuou em The Last Duel (2021) e Peaky Blinders.",
+              "en": "Adar has had two actors: Joseph Mawle in S1 and Sam Hazeldine in S2. Mawle is English, born in Oxford, and played Benjen Stark in Game of Thrones. Hazeldine is English, born in London, and appeared in The Last Duel (2021) and Peaky Blinders."
+            },
+            "src": [
+              "wp-rop",
+              "wp-joseph-mawle",
+              "wp-sam-hazeldine"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_sauron",
@@ -320,7 +625,37 @@
       },
       "t2Bio": "Manipulou Celebrimbor como Annatar, criou os Sete e os Nove Anéis e tomou o exército Orc após a morte de Adar.",
       "t3Bio": "Forja o Um Anel em Orodruin e, diante da armada de Númenor, se rende estrategicamente a Pharazôn para destruir a ilha por dentro.",
-      "scene": "volcano"
+      "scene": "volcano",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "O Senhor do Escuro. Aparece primeiro como Halbrand, depois como Annatar, e manipula Celebrimbor para criar os Sete e os Nove Anéis. Ao fim da T2 toma o exército Orc depois da morte de Adar.",
+              "en": "The Dark Lord. He first appears as Halbrand, then as Annatar, and manipulates Celebrimbor into making the Seven and the Nine Rings. At the end of S2 he takes over the Orc army after Adar’s death."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, forja o Um Anel em Orodruin e, diante da armada de Númenor, se rende a Pharazôn de propósito para destruir a ilha por dentro.",
+              "en": "In S3 he forges the One Ring in Orodruin and, facing Númenor’s fleet, deliberately surrenders to Pharazôn to destroy the island from within."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Charlie Vickers é australiano, nascido em Melbourne e criado em Geelong. Fez Guglielmo Pazzi em Medici e Clem Hart em The Lost Flowers of Alice Hart (2023).",
+              "en": "Charlie Vickers is Australian, born in Melbourne and raised in Geelong. He played Guglielmo Pazzi in Medici and Clem Hart in The Lost Flowers of Alice Hart (2023)."
+            },
+            "src": [
+              "wp-charlie-vickers"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_khamul",
@@ -346,7 +681,25 @@
       },
       "t2Bio": "Os Nove Anéis caem em poder de Sauron ao término da T2.",
       "t3Bio": "Recrutado por Sauron em Rhûn para liderar os servos dos Nove; trava duelo decisivo contra Gandalf e Pallando.",
-      "scene": "desert"
+      "scene": "desert",
+      "xray": {
+        "role": [
+          {
+            "min": 1,
+            "text": {
+              "pt": "Senhor de Rhûn, um dos Homens que recebem os Nove Anéis. Ao fim da T2, os Nove Anéis caem em poder de Sauron.",
+              "en": "Lord of Rhûn, one of the Men who receive the Nine Rings. At the end of S2 the Nine Rings fall into Sauron’s hands."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, é recrutado por Sauron em Rhûn para liderar os servos dos Nove e trava um duelo decisivo contra Gandalf e Pallando.",
+              "en": "In S3 Sauron recruits him in Rhûn to lead the servants of the Nine, and he fights a decisive duel against Gandalf and Pallando."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "tc_marnukh",
@@ -372,7 +725,25 @@
       },
       "t2Bio": "Serviu nas legiões Orc após a queda de Adar.",
       "t3Bio": "Deserta para Khazad-dûm temendo os testes letais do Um Anel e guia Galadriel e Arondir em Gundabad.",
-      "scene": "mountains"
+      "scene": "mountains",
+      "xray": {
+        "role": [
+          {
+            "min": 1,
+            "text": {
+              "pt": "Comandante Orc que serviu nas legiões depois da queda de Adar.",
+              "en": "An Orc commander who served in the legions after Adar’s fall."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, deserta para Khazad-dûm com medo dos testes letais do Um Anel e guia Galadriel e Arondir em Gundabad.",
+              "en": "In S3 he deserts to Khazad-dûm, fearing the lethal tests of the One Ring, and guides Galadriel and Arondir in Gundabad."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "tc_pallando",
@@ -398,7 +769,37 @@
       },
       "t2Bio": "Caçou o Estranho em Rhûn buscando subjugar os outros Istari e dominar o Leste.",
       "t3Bio": "Recusa-se a ceder totalmente a Sauron no confronto final e tomba contra Khamûl, deixando seu anel para Gandalf.",
-      "scene": "desert"
+      "scene": "desert",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Mago Sombrio, um Istar que se afasta da missão dos outros. Na T2 caça o Estranho em Rhûn querendo subjugar os demais Istari e dominar o Leste.",
+              "en": "The Dark Wizard, an Istar who turns away from the mission of the others. In S2 he hunts the Stranger in Rhûn, seeking to subdue the other Istari and dominate the East."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, recusa-se a ceder totalmente a Sauron no confronto final, cai diante de Khamûl e deixa seu anel para Gandalf.",
+              "en": "In S3 he refuses to yield completely to Sauron in the final confrontation, falls to Khamûl and leaves his ring to Gandalf."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Ciarán Hinds é irlandês, nascido em Belfast. Fez Mance Rayder em Game of Thrones, dublou Grand Pabbie em Frozen e foi indicado ao Oscar de melhor ator coadjuvante por Belfast (2021).",
+              "en": "Ciarán Hinds is Irish, born in Belfast. He played Mance Rayder in Game of Thrones, voiced Grand Pabbie in Frozen and received an Oscar nomination for Best Supporting Actor for Belfast (2021)."
+            },
+            "src": [
+              "wp-ciaran-hinds"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_durin4",
@@ -424,7 +825,37 @@
       },
       "t2Bio": "Descobriu o mithril com Elrond, tentou conter a cobiça de seu pai e sobreviveu ao despertar do Balrog.",
       "t3Bio": "Enfrenta o retorno de seu irmão mais velho Thráin e acaba banido de Khazad-dûm após uma disputa sucessória.",
-      "scene": "halls"
+      "scene": "halls",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Príncipe herdeiro de Khazad-dûm (Moria). Descobre o mithril com Elrond, tenta conter a cobiça do pai e sobrevive ao despertar do Balrog.",
+              "en": "Crown prince of Khazad-dûm (Moria). He discovers mithril with Elrond, tries to restrain his father’s greed and survives the awakening of the Balrog."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, enfrenta o retorno do irmão mais velho, Thráin, e é banido de Khazad-dûm numa disputa de sucessão.",
+              "en": "In S3 he faces the return of his older brother Thráin and is banished from Khazad-dûm in a succession dispute."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Owain Arthur é galês, nascido em Bangor. Ficou famoso no teatro como Francis Henshall em One Man, Two Guvnors, no National Theatre, e fez Nathan Detroit em Guys and Dolls (2023).",
+              "en": "Owain Arthur is Welsh, born in Bangor. He rose to fame on stage as Francis Henshall in the National Theatre’s One Man, Two Guvnors, and played Nathan Detroit in Guys and Dolls (2023)."
+            },
+            "src": [
+              "wp-owain-arthur"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_disa",
@@ -450,7 +881,37 @@
       },
       "t2Bio": "Pressentiu o perigo oculto nas profundezas e foi a principal voz contra a corrupção do Anel em Moria.",
       "t3Bio": "Permanece ao lado de Durin IV contra as intrigas de Thráin e é banida com ele no Ep. 7.",
-      "scene": "halls"
+      "scene": "halls",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Princesa dos anões e cantora, esposa de Durin IV. Pressente o perigo escondido nas profundezas e é a principal voz contra a corrupção do Anel em Moria.",
+              "en": "Dwarven princess and singer, wife of Durin IV. She senses the danger hidden in the depths and is the main voice against the Ring’s corruption in Moria."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, fica ao lado de Durin IV contra as intrigas de Thráin e é banida com ele no Ep. 7.",
+              "en": "In S3 she stands by Durin IV against Thráin’s scheming and is banished with him in E7."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Sophia Nomvete é uma atriz inglesa, e Disa é seu papel de maior destaque na televisão.",
+              "en": "Sophia Nomvete is an English actress, and Disa is her best-known television role."
+            },
+            "src": [
+              "tg-sophia-nomvete"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_durin3",
@@ -476,7 +937,37 @@
       },
       "t2Bio": "Aceitou um dos Sete, despertou o Balrog por ganância e retirou o anel a tempo para se sacrificar pelo filho.",
       "t3Bio": "Sua morte abriu o vácuo sucessório explorado por Thráin na T3.",
-      "scene": "halls"
+      "scene": "halls",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Rei de Khazad-dûm e pai de Durin IV. Aceita um dos Sete Anéis, desperta o Balrog por ganância e, ao retirar o anel a tempo, se sacrifica pelo filho.",
+              "en": "King of Khazad-dûm and father of Durin IV. He accepts one of the Seven Rings, awakens the Balrog through greed and, taking the ring off in time, sacrifices himself for his son."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "A morte dele abre o vazio de sucessão que Thráin explora na T3.",
+              "en": "His death opens the succession gap that Thráin exploits in S3."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Peter Mullan é escocês, nascido em Peterhead. Apareceu em Trainspotting e Coração Valente, venceu o prêmio de melhor ator em Cannes (1998) por My Name Is Joe e ganhou o Leão de Ouro de Veneza como diretor de The Magdalene Sisters.",
+              "en": "Peter Mullan is Scottish, born in Peterhead. He appeared in Trainspotting and Braveheart, won Best Actor at Cannes (1998) for My Name Is Joe and won the Golden Lion at Venice as director of The Magdalene Sisters."
+            },
+            "src": [
+              "wp-peter-mullan"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_thrain",
@@ -502,7 +993,25 @@
       },
       "t2Bio": "Afastado da linha direta antes dos acontecimentos da T1 e T2.",
       "t3Bio": "Retorna após o vácuo deixado por Durin III, conspira em segredo com emissários dos Anéis e bane Durin IV e Disa.",
-      "scene": "mountains"
+      "scene": "mountains",
+      "xray": {
+        "role": [
+          {
+            "min": 1,
+            "text": {
+              "pt": "Irmão mais velho de Durin IV, afastado da linha direta de sucessão antes dos acontecimentos da T1 e da T2.",
+              "en": "Durin IV’s older brother, set aside from the direct line of succession before the events of S1 and S2."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, volta depois do vazio deixado por Durin III, conspira em segredo com emissários dos Anéis e bane Durin IV e Disa.",
+              "en": "In S3 he returns after the gap left by Durin III, secretly plots with envoys of the Rings and banishes Durin IV and Disa."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "tc_gandalf",
@@ -528,7 +1037,37 @@
       },
       "t2Bio": "Caiu em meteoro, foi guiado por Nori e Tom Bombadil em Rhûn e descobriu seu nome verdadeiro: Gandalf.",
       "t3Bio": "Compreende a missão espiritual dos Istari, resiste às ilusões de Sauron e toma o anel de Pallando para libertar acólitos.",
-      "scene": "night"
+      "scene": "night",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "O Estranho, um Istar (mago) que cai do céu num meteoro. Com a ajuda de Nori e de Tom Bombadil, atravessa Rhovanion até Rhûn e descobre seu nome verdadeiro: Gandalf.",
+              "en": "The Stranger, an Istar (wizard) who falls from the sky in a meteor. Helped by Nori and Tom Bombadil, he crosses Rhovanion to Rhûn and discovers his true name: Gandalf."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, compreende a missão espiritual dos Istari, resiste às ilusões de Sauron e toma o anel de Pallando para libertar acólitos.",
+              "en": "In S3 he grasps the Istari’s spiritual mission, resists Sauron’s illusions and takes Pallando’s ring to free acolytes."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Daniel Weyman é inglês, nascido em Newcastle upon Tyne. Atuou em Foyle’s War e Silent Witness e ganhou o prêmio Audible de melhor narrador de 2017.",
+              "en": "Daniel Weyman is English, born in Newcastle upon Tyne. He appeared in Foyle’s War and Silent Witness and won the Audible Best Narrator of 2017 award."
+            },
+            "src": [
+              "wp-daniel-weyman"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_bombadil",
@@ -554,7 +1093,49 @@
       },
       "t2Bio": "Acolheu Gandalf no deserto de Rhûn e o ensinou que o verdadeiro poder vem do propósito, não da dominação.",
       "t3Bio": "Permanece como força enigmática à margem das guerras pelo Anel.",
-      "scene": "forest"
+      "scene": "forest",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Figura ancestral e enigmática de Rhûn. Acolhe Gandalf no deserto e o ensina que o verdadeiro poder vem do propósito, não da dominação.",
+              "en": "An ancient, enigmatic figure of Rhûn. He takes Gandalf in in the desert and teaches him that true power comes from purpose, not domination."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, segue como uma força misteriosa à margem das guerras pelo Anel.",
+              "en": "In S3 he remains a mysterious force on the sidelines of the wars over the Ring."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Rory Kinnear é inglês, nascido em Londres. Fez Bill Tanner em quatro filmes de James Bond (de Skyfall a No Time to Die) e ganhou dois prêmios Olivier no National Theatre, um deles por Othello (2014).",
+              "en": "Rory Kinnear is English, born in London. He played Bill Tanner in four James Bond films (from Skyfall to No Time to Die) and won two Olivier Awards at the National Theatre, one of them for Othello (2014)."
+            },
+            "src": [
+              "wp-rory-kinnear"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Tom Bombadil apareceu impresso pela primeira vez no poema “The Adventures of Tom Bombadil” (1934). Ficou de fora dos filmes de Peter Jackson porque os realizadores acharam que ele pouco fazia a história avançar.",
+              "en": "Tom Bombadil first appeared in print in the poem “The Adventures of Tom Bombadil” (1934). He was left out of Peter Jackson’s films because the filmmakers felt he did little to advance the story."
+            },
+            "src": [
+              "wp-bombadil"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_nori",
@@ -580,7 +1161,37 @@
       },
       "t2Bio": "Ajudou o Estranho desde a queda do meteoro até os Cascalhos em Rhûn, onde se despediram.",
       "t3Bio": "Fora de tela na T3, mas tão marcante para Gandalf que Sauron assume sua imagem numa ilusão psicológica.",
-      "scene": "meadow"
+      "scene": "meadow",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Exploradora dos Pés-Peludos, curiosa e corajosa. Ajuda o Estranho desde a queda do meteoro até os Cascalhos, em Rhûn, onde os dois se despedem.",
+              "en": "A Harfoot explorer, curious and brave. She helps the Stranger from the meteor’s fall to the Stoors in Rhûn, where they part ways."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, não aparece diretamente, mas marcou tanto Gandalf que Sauron assume a imagem dela numa ilusão psicológica.",
+              "en": "In S3 she does not appear directly, but she left such a mark on Gandalf that Sauron takes her image in a psychological illusion."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Markella Kavenagh é australiana, nascida em 2000. Fez Myrtle em Picnic at Hanging Rock (2018) e Jane Cotter em True History of the Kelly Gang (2019).",
+              "en": "Markella Kavenagh is Australian, born in 2000. She played Myrtle in Picnic at Hanging Rock (2018) and Jane Cotter in True History of the Kelly Gang (2019)."
+            },
+            "src": [
+              "wp-markella-kavenagh"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_poppy",
@@ -606,7 +1217,37 @@
       },
       "t2Bio": "Cruzou Rhovanion até Rhûn para apoiar Nori e encontrou parentes entre os Cascalhos (Stoors).",
       "t3Bio": "Permanece com o povo pequeno em busca de um lar seguro longe da guerra.",
-      "scene": "meadow"
+      "scene": "meadow",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Pé-Peludo órfã e melhor amiga de Nori, sempre cantando pela estrada. Atravessa Rhovanion até Rhûn para apoiar a amiga e encontra parentes entre os Cascalhos.",
+              "en": "An orphaned Harfoot, Nori’s best friend, always singing along the road. She crosses Rhovanion to Rhûn to support her friend and finds relatives among the Stoors."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, fica com o povo pequeno em busca de um lar seguro, longe da guerra.",
+              "en": "In S3 she stays with the little folk in search of a safe home away from the war."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Megan Richards é uma atriz inglesa. Como Poppy, gravou a canção “This Wandering Day”, feita para a série.",
+              "en": "Megan Richards is an English actress. In character as Poppy, she recorded the song “This Wandering Day” for the series."
+            },
+            "src": [
+              "tg-megan-richards"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_elendil",
@@ -632,7 +1273,49 @@
       },
       "t2Bio": "Resgatou Galadriel no mar, lutou em Orodruin e fugiu de Númenor levando a espada Narsil confiada por Míriel.",
       "t3Bio": "Lidera a resistência dos Fiéis e desembarca na costa da Terra-média ao lado dos filhos na Grande Armada.",
-      "scene": "harbor"
+      "scene": "harbor",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Capitão naval de Númenor e líder dos Fiéis. Resgata Galadriel no mar, luta em Orodruin e foge de Númenor levando Narsil, a espada confiada por Míriel.",
+              "en": "Naval captain of Númenor and leader of the Faithful. He rescues Galadriel at sea, fights at Orodruin and flees Númenor carrying Narsil, the sword entrusted by Míriel."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, lidera a resistência dos Fiéis e desembarca na costa da Terra-média ao lado dos filhos na Grande Armada.",
+              "en": "In S3 he leads the Faithful’s resistance and lands on the shores of Middle-earth with his sons in the Great Armada."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Lloyd Owen é inglês, nascido em Londres, e se considera galês porque os dois pais eram galeses. Interpretou o pai de Indiana Jones em The Young Indiana Jones Chronicles.",
+              "en": "Lloyd Owen is English, born in London, and considers himself Welsh because both his parents were Welsh. He played Indiana Jones’s father in The Young Indiana Jones Chronicles."
+            },
+            "src": [
+              "wp-lloyd-owen"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Nos filmes de Peter Jackson, Elendil é interpretado por Peter McKenzie e aparece rapidamente no prólogo de A Sociedade do Anel. Seus filhos, na obra de Tolkien, são Isildur e Anárion.",
+              "en": "In Peter Jackson’s films Elendil is played by Peter McKenzie and appears briefly in the prologue of The Fellowship of the Ring. His sons, in Tolkien’s work, are Isildur and Anárion."
+            },
+            "src": [
+              "wp-elendil"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_miriel",
@@ -658,7 +1341,37 @@
       },
       "t2Bio": "Ficou cega em Orodruin, sobreviveu ao verme do abismo e entregou Narsil a Elendil antes de ser presa.",
       "t3Bio": "Forçada por Pharazôn a um casamento político para legitimar o regime enquanto os Fiéis resistem.",
-      "scene": "city"
+      "scene": "city",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Rainha regente de Númenor. Fica cega em Orodruin, sobrevive ao verme do abismo e entrega Narsil a Elendil antes de ser presa.",
+              "en": "Queen regent of Númenor. She is blinded at Orodruin, survives the abyssal worm and hands Narsil to Elendil before being imprisoned."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, é forçada por Pharazôn a um casamento político que legitima o regime enquanto os Fiéis resistem.",
+              "en": "In S3 Pharazôn forces her into a political marriage that legitimises his regime while the Faithful resist."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Cynthia Addai-Robinson nasceu em Londres, de mãe ganesa e pai americano, e se mudou aos 4 anos para os EUA. Fez Naevia em Spartacus, Amanda Waller em Arrow e Nadine Memphis em Shooter.",
+              "en": "Cynthia Addai-Robinson was born in London to a Ghanaian mother and an American father and moved to the US at age 4. She played Naevia in Spartacus, Amanda Waller in Arrow and Nadine Memphis in Shooter."
+            },
+            "src": [
+              "wp-cynthia-addai-robinson"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_isildur",
@@ -684,7 +1397,37 @@
       },
       "t2Bio": "Dado como morto em Orodruin, sobreviveu em Pelargir ao lado de Arondir e Theo até a chegada de Kemen.",
       "t3Bio": "Reintegra-se aos Fiéis com Elendil e Anárion na campanha naval rumo à Terra-média.",
-      "scene": "sea"
+      "scene": "sea",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Cavaleiro de Númenor, filho de Elendil. Dado como morto em Orodruin, sobrevive em Pelargir ao lado de Arondir e Theo até a chegada de Kemen.",
+              "en": "Knight of Númenor, son of Elendil. Presumed dead at Orodruin, he survives in Pelargir alongside Arondir and Theo until Kemen arrives."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, volta aos Fiéis com Elendil e Anárion na campanha naval rumo à Terra-média.",
+              "en": "In S3 he rejoins the Faithful with Elendil and Anárion on the naval campaign to Middle-earth."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Maxim Baldry é inglês, nascido em Redhill, Surrey, e teve o russo como primeira língua. Fez Viktor Goraya em Years and Years e Liam Donovan na novela Hollyoaks, e apareceu criança em Mr. Bean’s Holiday.",
+              "en": "Maxim Baldry is English, born in Redhill, Surrey, and spoke Russian as his first language. He played Viktor Goraya in Years and Years and Liam Donovan in the soap Hollyoaks, and appeared as a child in Mr. Bean’s Holiday."
+            },
+            "src": [
+              "wp-maxim-baldry"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_anarion",
@@ -710,7 +1453,25 @@
       },
       "t2Bio": "Atuava junto aos Fiéis nas regiões ocidentais de Númenor.",
       "t3Bio": "Entra na linha de frente da resistência ao lado de Elendil e Isildur.",
-      "scene": "city"
+      "scene": "city",
+      "xray": {
+        "role": [
+          {
+            "min": 2,
+            "text": {
+              "pt": "Filho fiel de Elendil e irmão de Isildur. Atua junto aos Fiéis nas regiões ocidentais de Númenor.",
+              "en": "Elendil’s faithful son and Isildur’s brother. He works with the Faithful in the western regions of Númenor."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, entra na linha de frente da resistência ao lado de Elendil e Isildur.",
+              "en": "In S3 he joins the front line of the resistance alongside Elendil and Isildur."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "tc_pharazon",
@@ -736,7 +1497,37 @@
       },
       "t2Bio": "Manipulou a Grande Águia para usurpar Míriel e transformou Pelargir em posto avançado imperial.",
       "t3Bio": "Casa-se com Míriel, ergue uma armada imensa para humilhar Sauron e cai na armadilha de aceitar sua rendição.",
-      "scene": "city"
+      "scene": "city",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Conselheiro de Míriel que usurpa o poder de Míriel em Númenor. Transforma Pelargir num posto avançado imperial.",
+              "en": "Míriel’s adviser who usurps Míriel’s power in Númenor. He turns Pelargir into an imperial outpost."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, casa-se com Míriel, ergue uma armada imensa para humilhar Sauron e cai na armadilha de aceitar a rendição dele.",
+              "en": "In S3 he marries Míriel, raises a vast armada to humble Sauron and falls into the trap of accepting his surrender."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Trystan Gravelle é galês, nascido em Trimsaran, Carmarthenshire. Fez Christopher Marlowe no filme Anonymous (2011) e Victor Colleano em Mr Selfridge, e foi eleito “Stars of Tomorrow” da Screen International em 2012.",
+              "en": "Trystan Gravelle is Welsh, born in Trimsaran, Carmarthenshire. He played Christopher Marlowe in the film Anonymous (2011) and Victor Colleano in Mr Selfridge, and was named one of Screen International’s “Stars of Tomorrow” in 2012."
+            },
+            "src": [
+              "wp-trystan-gravelle"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_kemen",
@@ -762,7 +1553,37 @@
       },
       "t2Bio": "Matou Valandil durante a repressão aos Fiéis e assumiu o controle militar de Pelargir.",
       "t3Bio": "É oficializado por Pharazôn como herdeiro enquanto o regime endurece contra os Fiéis.",
-      "scene": "harbor"
+      "scene": "harbor",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Filho de Pharazôn. Mata Valandil na repressão aos Fiéis e assume o controle militar de Pelargir.",
+              "en": "Pharazôn’s son. He kills Valandil in the crackdown on the Faithful and takes military control of Pelargir."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, é oficializado por Pharazôn como herdeiro enquanto o regime endurece contra os Fiéis.",
+              "en": "In S3 Pharazôn makes him official heir while the regime hardens against the Faithful."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Leon Wadham é neozelandês, nascido em Wellington em 1989. Atuou em Under the Mountain (2009) e na série Go Girls, e além de ator é roteirista e diretor.",
+              "en": "Leon Wadham is a New Zealander, born in Wellington in 1989. He appeared in Under the Mountain (2009) and the series Go Girls, and is also a writer and director."
+            },
+            "src": [
+              "wp-leon-wadham"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_earien",
@@ -788,7 +1609,37 @@
       },
       "t2Bio": "Alinhou-se inicialmente a Pharazôn, mas avisou Elendil a tempo de sua fuga com Narsil.",
       "t3Bio": "Revela ter ajudado os Fiéis às escondidas e escolhe sacrificar a própria vida no Ep. 2 para proteger Míriel.",
-      "scene": "city"
+      "scene": "city",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Filha de Elendil e irmã de Isildur, arquiteta da Guilda. Alinha-se de início a Pharazôn, mas avisa Elendil a tempo de ele fugir com Narsil.",
+              "en": "Elendil’s daughter and Isildur’s sister, an architect of the Guild. She first aligns with Pharazôn but warns Elendil in time for him to flee with Narsil."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, revela que ajudava os Fiéis às escondidas e sacrifica a própria vida no Ep. 2 para proteger Míriel.",
+              "en": "In S3 she reveals she had been secretly helping the Faithful and sacrifices her life in E2 to protect Míriel."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Ema Horvath é americana, nascida em 1994 e criada por pais eslovacos. Estrelou os filmes de terror The Gallows Act II e The Mortuary Collection e a série Don’t Look Deeper, do Quibi.",
+              "en": "Ema Horvath is American, born in 1994 and raised by Slovak parents. She starred in the horror films The Gallows Act II and The Mortuary Collection and in the Quibi series Don’t Look Deeper."
+            },
+            "src": [
+              "wp-ema-horvath"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tc_theo",
@@ -814,7 +1665,37 @@
       },
       "t2Bio": "Assumiu a liderança dos refugiados em Pelargir após a perda de Bronwyn.",
       "t3Bio": "Seduzido por promessas de poder de Sauron contra Númenor, sucumbe à influência de um anel e enfrenta Arondir.",
-      "scene": "volcano"
+      "scene": "volcano",
+      "xray": {
+        "role": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Jovem das Terras do Sul, filho de Bronwyn. Depois de perdê-la, assume a liderança dos refugiados em Pelargir.",
+              "en": "A young man of the Southlands, Bronwyn’s son. After losing her he takes over leadership of the refugees in Pelargir."
+            }
+          },
+          {
+            "min": 8,
+            "text": {
+              "pt": "Na T3, seduzido por promessas de poder de Sauron contra Númenor, sucumbe à influência de um anel e enfrenta Arondir.",
+              "en": "In S3, seduced by Sauron’s promises of power against Númenor, he succumbs to a ring’s influence and faces Arondir."
+            }
+          }
+        ],
+        "cast": [
+          {
+            "min": 0,
+            "text": {
+              "pt": "Tyroe Muhafidin é um ator australiano, e Theo é seu papel de maior destaque.",
+              "en": "Tyroe Muhafidin is an Australian actor, and Theo is his best-known role."
+            },
+            "src": [
+              "tg-tyroe-muhafidin"
+            ]
+          }
+        ]
+      }
     }
   ],
   "i18n": {

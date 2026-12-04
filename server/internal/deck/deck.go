@@ -2,7 +2,8 @@
 //
 // O servidor só depende do núcleo do baralho (atributos, regras e, em cada
 // carta, id, code, name, faction e stats). Os demais campos das cartas são de
-// apresentação, específicos de cada guia, e são ignorados aqui.
+// apresentação, específicos de cada guia, e são ignorados aqui. A exceção é o
+// bloco opcional "xray" (detalhes da carta), que só é conferido, nunca usado no jogo.
 package deck
 
 import (
@@ -75,7 +76,28 @@ type Card struct {
 	Faction string         `json:"faction"`
 	Stats   map[string]int `json:"stats"`
 	Art     string         `json:"art"`
+	XRay    *XRay          `json:"xray,omitempty"`
 }
+
+// XRay são os detalhes de uma carta (papel, elenco, curiosidades), mostrados no
+// modal "Detalhes". Cada item tem seu próprio ponto de liberação de spoiler:
+// "min" (guias de unidade linear, como o episódio da T3) ou "films" (guias em
+// que o leitor escolhe o que já viu). Nada disto trafega no jogo.
+type XRay struct {
+	Role  []XRayItem `json:"role"`
+	Cast  []XRayItem `json:"cast"`
+	Facts []XRayItem `json:"facts"`
+}
+
+type XRayItem struct {
+	Min   *int              `json:"min"`
+	Films []string          `json:"films"`
+	Text  map[string]string `json:"text"`
+	Src   []string          `json:"src"`
+}
+
+// MaxXRayMin é o maior valor aceito em "min".
+const MaxXRayMin = 99
 
 type DeckI18n struct {
 	Attributes map[string]struct {
@@ -242,6 +264,11 @@ func (d *Deck) Validate(opt Options) error {
 				add("%s: art: %v", where, err)
 			}
 		}
+		if c.XRay != nil {
+			for _, m := range d.checkXRay(c.XRay) {
+				add("%s: xray: %s", where, m)
+			}
+		}
 	}
 
 	// Regras
@@ -334,4 +361,44 @@ func checkArt(s string, hosts []string) error {
 		}
 	}
 	return fmt.Errorf("domínio %q não permitido", u.Hostname())
+}
+
+// checkXRay confere os itens de detalhes de uma carta: cada um precisa de ponto
+// de liberação, de texto em todos os idiomas do baralho e, se for papel de
+// elenco ou curiosidade (fatos do mundo real), de ao menos uma fonte.
+func (d *Deck) checkXRay(x *XRay) []string {
+	var p []string
+	check := func(name string, items []XRayItem, needSrc bool) {
+		for i, it := range items {
+			at := fmt.Sprintf("%s[%d]", name, i)
+			switch {
+			case it.Min != nil && (*it.Min < 0 || *it.Min > MaxXRayMin):
+				p = append(p, fmt.Sprintf("%s: min %d fora da faixa 0–%d", at, *it.Min, MaxXRayMin))
+			case it.Min == nil && len(it.Films) == 0:
+				p = append(p, fmt.Sprintf("%s: sem ponto de liberação (min ou films)", at))
+			}
+			for _, f := range it.Films {
+				if !keyRe.MatchString(f) {
+					p = append(p, fmt.Sprintf("%s: films %q inválido", at, f))
+				}
+			}
+			for lang := range d.Title {
+				if strings.TrimSpace(it.Text[lang]) == "" {
+					p = append(p, fmt.Sprintf("%s: falta o texto em %q", at, lang))
+				}
+			}
+			if needSrc && len(it.Src) == 0 {
+				p = append(p, fmt.Sprintf("%s: sem fonte (src)", at))
+			}
+			for _, s := range it.Src {
+				if !slugRe.MatchString(s) {
+					p = append(p, fmt.Sprintf("%s: src %q inválida", at, s))
+				}
+			}
+		}
+	}
+	check("role", x.Role, false)
+	check("cast", x.Cast, true)
+	check("facts", x.Facts, true)
+	return p
 }

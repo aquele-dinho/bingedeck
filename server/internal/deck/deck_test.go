@@ -38,6 +38,37 @@ func TestRealDeckIsValid(t *testing.T) {
 	}
 }
 
+// Todo item de detalhes (xray) da carta tem ponto de liberação, e nenhum é liberado
+// antes da própria carta (senão vazaria que ela existe).
+func TestRealDeckXRayReleasePoints(t *testing.T) {
+	var raw struct {
+		Cards []struct {
+			ID      string `json:"id"`
+			MinT3Ep int    `json:"minT3Ep"`
+			XRay    map[string][]struct {
+				Min *int `json:"min"`
+			} `json:"xray"`
+		} `json:"cards"`
+	}
+	if err := json.Unmarshal(realDeckBytes(t), &raw); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range raw.Cards {
+		if len(c.XRay["role"]) == 0 {
+			t.Errorf("%s: sem papel na história (xray.role)", c.ID)
+		}
+		for list, items := range c.XRay {
+			for i, it := range items {
+				if it.Min == nil {
+					t.Errorf("%s xray.%s[%d]: sem min", c.ID, list, i)
+				} else if *it.Min < c.MinT3Ep {
+					t.Errorf("%s xray.%s[%d]: min %d antes da carta (minT3Ep %d)", c.ID, list, i, *it.Min, c.MinT3Ep)
+				}
+			}
+		}
+	}
+}
+
 // mutate aplica uma alteração no JSON do baralho real e devolve os bytes.
 func mutate(t *testing.T, f func(m map[string]any)) []byte {
 	t.Helper()
@@ -85,6 +116,15 @@ func TestInvalidDecks(t *testing.T) {
 		{"tradução de carta inexistente", func(m map[string]any) {
 			m["i18n"].(map[string]any)["en"].(map[string]any)["cards"].(map[string]any)["tc_x"] = map[string]any{"name": "X"}
 		}, "carta desconhecida"},
+		{"xray sem ponto de liberação", func(m map[string]any) {
+			delete(xrayItem(card(m, 0), "role", 0), "min")
+		}, "sem ponto de liberação"},
+		{"xray sem texto em inglês", func(m map[string]any) {
+			delete(xrayItem(card(m, 0), "role", 0)["text"].(map[string]any), "en")
+		}, "falta o texto"},
+		{"xray fato sem fonte", func(m map[string]any) {
+			delete(xrayItem(card(m, 0), "cast", 0), "src")
+		}, "sem fonte"},
 		{"poucas cartas", func(m map[string]any) { m["cards"] = cardsOf(m)[:1] }, "carta(s)"},
 	}
 	for _, tc := range cases {
@@ -122,4 +162,9 @@ func TestLoadFromSiteDir(t *testing.T) {
 	if l.Deck.ID != "aneis-de-poder" || len(l.SHA256) != 64 {
 		t.Fatalf("carregado: %+v", l)
 	}
+}
+
+// xrayItem devolve o item i de card.xray.<lista>.
+func xrayItem(c map[string]any, list string, i int) map[string]any {
+	return c["xray"].(map[string]any)[list].([]any)[i].(map[string]any)
 }

@@ -195,6 +195,35 @@
     .mtg-pip.mtg-sym { font: 400 14px/1 'Segoe UI Symbol', 'Apple Symbols', system-ui, sans-serif; }
     .mtg-footer span:last-child { white-space: nowrap; flex-shrink: 0; }
     .mtg-footer span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mtg-info { position: relative; border: 0; cursor: pointer; font: italic 800 13px/1 'Cinzel', Georgia, serif; }
+    .mtg-info::after { content: ''; position: absolute; inset: -9px -5px; } /* alvo de toque maior que o desenho */
+    .mtg-info:hover { filter: brightness(1.1); }
+    .mtg-info:focus-visible { outline: 2px solid #1d160c; outline-offset: 2px; }
+
+    /* ---------- Modal de detalhes da carta (X-Ray) ---------- */
+    .xr-backdrop { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(0,0,0,.62); }
+    .xr-backdrop[hidden] { display: none; }
+    .xr-dialog {
+      display: flex; flex-direction: column; width: 100%; max-width: 520px; max-height: min(88vh, 720px);
+      background: var(--card); color: var(--foreground); border: 2px solid var(--xr-accent, var(--primary)); border-radius: 14px;
+      box-shadow: 0 24px 60px -12px rgba(0,0,0,.7); overflow: hidden; outline: none;
+      animation: xr-in .16s ease-out;
+    }
+    @keyframes xr-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .xr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--xr-accent, var(--primary)) 14%, transparent); }
+    .xr-title { margin: 0; font: 700 1.05rem/1.2 'Cinzel', Georgia, serif; }
+    .xr-sub { margin: 3px 0 0; font-size: .75rem; color: var(--muted-foreground); }
+    .xr-close { flex: none; min-width: 36px; min-height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); font-weight: 700; cursor: pointer; }
+    .xr-close:hover { color: var(--foreground); border-color: var(--primary); }
+    .xr-body { padding: 12px 14px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .xr-body:focus-visible, .xr-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .xr-body h4 { margin: 14px 0 5px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
+    .xr-body h4:first-child { margin-top: 0; }
+    .xr-body p { margin: 0 0 6px; font-size: .875rem; line-height: 1.5; }
+    .xr-body ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+    .xr-body li { font-size: .875rem; line-height: 1.5; margin-bottom: 6px; }
+    .xr-actor { font-weight: 700; }
 
     /* ---------- Mobile (< 768px) ---------- */
     #network-list { display: none; }
@@ -1056,6 +1085,13 @@
         'card.bestAria': ', maior valor',
         'card.actor': 'Intérprete: {name}',
         'card.illus': 'Ilus.: {name}',
+        'xray.btn': 'Detalhes',
+        'xray.btnAria': 'Detalhes de {name}',
+        'xray.close': 'Fechar detalhes',
+        'xray.role': 'Papel na história',
+        'xray.cast': 'Elenco',
+        'xray.facts': 'Curiosidades',
+        'xray.sub': 'Carta {code} · {faction}',
         'card.artLabel': 'Ilustração: brasão de {name} sobre {scene}',
         'card.artAlt': 'Ilustração de {name}',
         'card.sceneFallback': 'cenário',
@@ -1282,6 +1318,13 @@
         'card.bestAria': ', highest',
         'card.actor': 'Played by: {name}',
         'card.illus': 'Illus.: {name}',
+        'xray.btn': 'Details',
+        'xray.btnAria': 'Details for {name}',
+        'xray.close': 'Close details',
+        'xray.role': 'Role in the story',
+        'xray.cast': 'Cast',
+        'xray.facts': 'Fun facts',
+        'xray.sub': 'Card {code} · {faction}',
         'card.artLabel': 'Illustration: {name}’s emblem over {scene}',
         'card.artAlt': 'Illustration of {name}',
         'card.sceneFallback': 'a landscape',
@@ -1433,6 +1476,7 @@
       renderArcs();
       renderTrunfo();
       renderGame();
+      refreshXray();
     }
 
     // =========================================================================
@@ -1565,6 +1609,21 @@
         else if (!SCENE_PALETTES[CARD_SCENES[card.id]]) err(where, `cena '${CARD_SCENES[card.id]}' não existe em SCENE_PALETTES`);
         if (!FACTION_FRAMES[card.faction]) warn(where, `sem moldura para a facção '${card.faction}'`);
         if (card.art !== undefined && !isText(card.art)) err(where, "'art' deve ser uma URL de imagem (texto)");
+        if (card.xray !== undefined) {
+          XRAY_LISTS.forEach(list => {
+            const items = card.xray[list];
+            if (items === undefined) return;
+            if (!Array.isArray(items)) { err(where, `xray.${list} deve ser uma lista`); return; }
+            items.forEach((it, n) => {
+              const at = `${where} xray.${list}[${n}]`;
+              if (Array.isArray(it.films) && it.films.length) { /* ponto de liberação por filme: guias de outra série */ }
+              else if (!(Number.isInteger(it.min) && it.min >= 0 && it.min <= 8)) err(at, `'min' inválido (${it.min}): é o ponto de liberação, de 0 a 8`);
+              else if (it.min < card.minT3Ep) err(at, `'min' ${it.min} vem antes da própria carta (minT3Ep ${card.minT3Ep}): vazaria a existência dela`);
+              ['pt', 'en'].forEach(lang => { if (!isText(it.text?.[lang])) err(at, `texto em '${lang}' ausente`); });
+              if (list !== 'role' && !(Array.isArray(it.src) && it.src.length)) err(at, 'sem fonte (src): fatos do mundo real precisam de fonte');
+            });
+          });
+        }
         Object.keys(card.stats || {}).forEach(k => { if (!TRUMP_ATTRS.some(a => a.key === k)) warn(where, `atributo desconhecido '${k}'`); });
       });
       if (TRUMP_CARDS.filter(c => c.isSuperTrunfo).length !== 1) warn('TRUMP_CARDS', `esperada exatamente 1 carta Super Trunfo, há ${TRUMP_CARDS.filter(c => c.isSuperTrunfo).length}`);
@@ -1701,6 +1760,7 @@
       renderSeasonButtons();
       closeBalloon();
       refreshAllViews();
+      refreshXray();
     }
 
     function setView(viewName) {
@@ -2919,6 +2979,120 @@
     // Desenha uma carta no estilo Magic. Usada na grade e no jogo online.
     // opts: activeStatKey, topStatVal, extraClass, statAction (função chamada
     // ao clicar num atributo), statsDisabled.
+    // =========================================================================
+    // DETALHES DA CARTA (estilo X-Ray): papel, elenco e curiosidades num modal.
+    // Formato: card.xray = { role|cast|facts: [{ min, text: {pt, en}, src? }] } (docs/xray.md).
+    // Cada item tem o próprio ponto de liberação: 'min' = episódio da T3 (0 = até a T2),
+    // a mesma régua de minT3Ep. Itens além do limite de spoiler não são nem desenhados.
+    // =========================================================================
+    const XRAY_LISTS = ['role', 'cast', 'facts'];
+
+    function xrayMaxEp() {
+      return { all: 8, t3e6: 6, t3e3: 3, t2: 0 }[state.spoilerLimit] ?? 8;
+    }
+
+    function xrayVisibleItems(card, list) {
+      const items = (card.xray && card.xray[list]) || [];
+      return items.filter(it => Number.isInteger(it.min) && it.min <= xrayMaxEp());
+    }
+
+    function xrayHasContent(card) {
+      return XRAY_LISTS.some(l => xrayVisibleItems(card, l).length > 0);
+    }
+
+    function xrayText(item) {
+      return (item.text && (item.text[state.lang] || item.text.pt)) || '';
+    }
+
+    let xrayState = { cardId: null, opener: null };
+
+    function ensureXrayModal() {
+      let el = document.getElementById('xray-modal');
+      if (el) return el;
+      el = document.createElement('div');
+      el.id = 'xray-modal';
+      el.className = 'xr-backdrop';
+      el.hidden = true;
+      el.innerHTML = `<div class="xr-dialog" role="dialog" aria-modal="true" aria-labelledby="xray-title" tabindex="-1">
+        <div class="xr-head">
+          <div><h3 id="xray-title" class="xr-title"></h3><p id="xray-sub" class="xr-sub"></p></div>
+          <button type="button" id="xray-close" class="xr-close"></button>
+        </div>
+        <div id="xray-body" class="xr-body" tabindex="0"></div>
+      </div>`;
+      // clique fora fecha; Esc fecha só o modal (não o balão nem a folha do jogo)
+      el.addEventListener('click', e => { if (e.target === el) closeXray(true); });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeXray(true); }
+        else if (e.key === 'Tab') trapXrayFocus(e);
+      });
+      el.querySelector('#xray-close').addEventListener('click', () => closeXray(true));
+      document.body.appendChild(el);
+      return el;
+    }
+
+    function trapXrayFocus(e) {
+      const nodes = [...document.querySelectorAll('#xray-modal button, #xray-modal [tabindex="0"]')];
+      if (!nodes.length) return;
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!document.getElementById('xray-modal').contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+
+    function renderXray() {
+      const card = xrayState.cardId && cardById(xrayState.cardId);
+      if (!card || !xrayHasContent(card)) { closeXray(true); return; }
+      const el = ensureXrayModal();
+      const frame = FACTION_FRAMES[card.faction] || FACTION_FRAMES['Elfos'];
+      const dlg = el.querySelector('.xr-dialog');
+      dlg.style.setProperty('--xr-accent', frame.accent);
+      el.querySelector('#xray-title').textContent = card.name;
+      el.querySelector('#xray-sub').textContent = `${t('xray.sub', { code: card.code, faction: factionName(card.faction) })} · ${card.epithet}`;
+      const close = el.querySelector('#xray-close');
+      close.textContent = '✕';
+      close.setAttribute('aria-label', t('xray.close'));
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const role = xrayVisibleItems(card, 'role');
+      const cast = xrayVisibleItems(card, 'cast');
+      const facts = xrayVisibleItems(card, 'facts');
+      el.querySelector('#xray-body').innerHTML = [
+        role.length ? `<h4>${t('xray.role')}</h4>${role.map(i => `<p>${esc(xrayText(i))}</p>`).join('')}` : '',
+        cast.length ? `<h4>${t('xray.cast')}</h4><p class="xr-actor">${esc(card.actor)}</p>${cast.map(i => `<p>${esc(xrayText(i))}</p>`).join('')}` : '',
+        facts.length ? `<h4>${t('xray.facts')}</h4><ul>${facts.map(i => `<li>${esc(xrayText(i))}</li>`).join('')}</ul>` : ''
+      ].join('');
+    }
+
+    function openXray(cardId, opener) {
+      const card = cardById(cardId);
+      if (!card || !xrayHasContent(card)) return;
+      xrayState = { cardId, opener: opener || null };
+      closeBalloon();
+      const el = ensureXrayModal();
+      renderXray();
+      el.hidden = false;
+      document.body.style.overflow = 'hidden';
+      el.querySelector('#xray-close').focus({ preventScroll: true });
+    }
+
+    function closeXray(restoreFocus = false) {
+      const el = document.getElementById('xray-modal');
+      if (!el || el.hidden) return;
+      el.hidden = true;
+      document.body.style.overflow = '';
+      const { cardId, opener } = xrayState;
+      xrayState = { cardId: null, opener: null };
+      if (!restoreFocus) return;
+      // o jogo redesenha a carta várias vezes: se o botão sumiu, procura o da mesma carta
+      const target = opener && opener.isConnected ? opener : document.querySelector(`[data-xray="${cardId}"]`);
+      if (target) target.focus({ preventScroll: true });
+    }
+
+    function refreshXray() {
+      const el = document.getElementById('xray-modal');
+      if (el && !el.hidden) renderXray();
+    }
+
     function renderMtgCard(card, opts) {
       const { activeStatKey, topStatVal } = opts;
       const hideT3 = state.spoilerLimit !== 'all';
@@ -2938,6 +3112,8 @@
                     ${card.isSuperTrunfo ? `<span class="mtg-pip mtg-sym" title="${t('card.superTitle')}" style="background:#f7d774">★</span>` : ''}
                     <span class="mtg-pip mtg-sym" title="${factionName(card.faction)}" aria-label="${t('card.factionAria', { name: factionName(card.faction) })}">${frame.pip}</span>
                     <span class="mtg-pip" title="${t('card.codeTitle')}">${card.code}</span>
+                    ${xrayHasContent(card) ? `<button type="button" class="mtg-pip mtg-info" data-xray="${card.id}" onclick="openXray('${card.id}', this)"
+                      aria-haspopup="dialog" title="${t('xray.btn')}" aria-label="${t('xray.btnAria', { name: card.name })}">i</button>` : ''}
                   </span>
                 </header>
 
