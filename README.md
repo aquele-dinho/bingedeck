@@ -36,6 +36,8 @@ docs/pwa.md                app instalável (PWA): manifesto, service worker, cac
 docs/observabilidade.md    métricas (/metrics, Prometheus) e revisão dos logs do servidor
 docs/roadmap.md            próximos guias possíveis, em ordem de prioridade
 qrcodes/                   QR codes da página inicial e do guia
+CLAUDE.md, .claude/        instruções e harness de agentes para criar novos guias (harness/README.md)
+harness/                   pipeline, brief e estado das execuções de novos guias
 ```
 
 ## Guias

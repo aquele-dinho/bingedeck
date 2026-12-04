@@ -2,4 +2,7 @@
 .DS_Store
 # QR codes antigos (link do gist)
 aneis_de_poder_qrcode.*
-.claude/
+# Claude Code: o harness (agents, skills, commands, settings.json) é versionado; só o estado local fica de fora
+.claude/settings.local.json
+.claude/worktrees/
+.claude/launch.json
