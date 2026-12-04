@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14120e" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BingeDeck" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>BingeDeck</title>
   <meta name="description" content="Guias interativos de séries: linhas do tempo, mapas, personagens e cartas, com controle de spoilers." />
   <meta property="og:type" content="website" />
@@ -51,6 +60,11 @@
     .card.soon .follow { display: inline-block; margin-top: 10px; color: var(--accent); font-size: .95rem; }
     .card.soon .follow:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     @media (max-width: 480px) { .card.soon svg { width: 52px; height: 52px; } }
+    .install { margin: 0 0 12px; }
+    .install button { font: 600 .85rem Cinzel, serif; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+    .install button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .install .hint { margin: 0; }
     footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
     footer p { margin: 0 0 6px; }
     footer a { color: var(--accent); }
@@ -100,6 +114,10 @@
   </section>
 
   <footer>
+    <div class="install" id="install" hidden>
+      <button type="button" id="install-btn" data-i18n="install" hidden></button>
+      <p class="hint" id="install-ios" data-i18n="installIos" hidden></p>
+    </div>
     <p data-i18n="footer"></p>
     <p><a class="privacy" id="privacy-link" href="privacidade/" data-i18n="privacy"></a></p>
   </footer>
@@ -115,6 +133,7 @@
           nextFollow: 'Acompanhe o planejamento →',
           footer: 'Projeto de fã, sem vínculo com os estúdios (incluindo Lucasfilm e Disney). Marcas pertencem aos seus donos.',
           privacy: 'Privacidade: sem cookies, só contagem de visitas',
+          install: 'Instalar o app', installIos: 'Para instalar: toque em Compartilhar e depois em “Adicionar à Tela de Início”.',
           loading: 'Carregando…', error: 'Não foi possível carregar a lista de guias. Recarregue a página.' },
     en: { tagline: 'Interactive TV series guides, with spoiler control.', guides: 'Guides',
           soon: 'Next guide', nextMeta: 'The films · coming soon',
@@ -122,6 +141,7 @@
           nextFollow: 'Follow the planning →',
           footer: 'Fan project, not affiliated with the studios (including Lucasfilm and Disney). Trademarks belong to their owners.',
           privacy: 'Privacy: no cookies, visit counts only',
+          install: 'Install the app', installIos: 'To install: tap Share, then “Add to Home Screen”.',
           loading: 'Loading…', error: 'Could not load the list of guides. Please reload the page.' }
   };
   function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -157,6 +177,17 @@
   const _render = render;
   render = lang => { currentLang = lang; _render(lang); };
   render(currentLang);
+  // Instalação (PWA): botão onde o navegador oferece (Android/desktop), dica no Safari do iPhone/iPad.
+  const pwa = () => window.BingeDeckPWA;
+  function syncInstall() {
+    const p = pwa();
+    const btn = document.getElementById('install-btn'), ios = document.getElementById('install-ios');
+    btn.hidden = !(p && p.canPrompt);
+    ios.hidden = !(p && p.needsIosHint);
+    document.getElementById('install').hidden = btn.hidden && ios.hidden;
+  }
+  document.getElementById('install-btn').addEventListener('click', () => pwa().install().then(syncInstall));
+  window.addEventListener('load', () => { if (pwa()) { pwa().onChange(syncInstall); syncInstall(); } });
   fetch('guides.json')
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(c => { if (c.format !== 'bingedeck-catalog/v1') throw new Error('formato ' + c.format); GUIDES = c.guides; })
@@ -164,5 +195,6 @@
     .finally(() => render(currentLang));
 </script>
 <script src="assets/analytics.js" defer></script>
+<script src="assets/pwa.js" defer></script>
 </body>
 </html>

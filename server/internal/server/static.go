@@ -2,11 +2,18 @@ package server
 
 import (
 	"io/fs"
+	"mime"
 	"net/http"
 	"os"
 	"path"
 	"strings"
 )
+
+func init() {
+	// A imagem distroless não tem /etc/mime.types: sem isto o manifesto do app (PWA)
+	// sairia como application/octet-stream.
+	_ = mime.AddExtensionType(".webmanifest", "application/manifest+json")
+}
 
 // staticSite serve a pasta do site (guias, JSON, imagens) no mesmo endereço do
 // jogo. Regras de segurança:

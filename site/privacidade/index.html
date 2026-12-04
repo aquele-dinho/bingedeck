@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14120e" />
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BingeDeck" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Privacidade · BingeDeck</title>
   <meta name="description" content="O que o BingeDeck mede, o que não mede e o que fica no seu navegador. Sem cookies." />
   <link rel="canonical" href="https://bingedeck.tiodati.dev/privacidade/" />
@@ -72,6 +81,7 @@
     <ul>
       <li>O idioma escolhido e o último nome digitado no jogo, para você não precisar repetir.</li>
       <li>Uma chave da sala em que você está jogando, para voltar a ela se a página recarregar. Ela expira em 24 horas.</li>
+      <li>Uma cópia dos arquivos do site (páginas, guias e ícones) para o app abrir mesmo sem internet. Ela é atualizada sempre que você abre o site com conexão.</li>
       <li>Isso fica só no seu aparelho (armazenamento local, não cookies). Para apagar, limpe os dados do site no navegador.</li>
     </ul>
 
@@ -110,6 +120,7 @@
     <ul>
       <li>The language you chose and the last name you typed in the game, so you don't have to type it again.</li>
       <li>A key for the room you are playing in, so you can get back in if the page reloads. It expires after 24 hours.</li>
+      <li>A copy of the site's files (pages, guides and icons) so the app can open even without internet. It is refreshed whenever you open the site while online.</li>
       <li>This stays on your device only (local storage, not cookies). To remove it, clear the site's data in your browser.</li>
     </ul>
 
@@ -159,5 +170,6 @@
   render(initialLang());
 </script>
 <script src="../assets/analytics.js" defer></script>
+<script src="../assets/pwa.js" defer></script>
 </body>
 </html>
