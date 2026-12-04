@@ -1,6 +1,6 @@
 ---
 name: guide-research
-description: Playbook for the research stage of a new BingeDeck guide: turn a brief into the plan docs/guia-<id>.md with scope, spoiler model, data outline, map table, deck draft, art list and open questions. Use when planning a new series or movie guide.
+description: "Playbook for the research stage of a new BingeDeck guide: turn a brief into the plan docs/guia-<id>.md with scope, spoiler model, data outline, map table, deck draft, art list and open questions. Use when planning a new series or movie guide."
 ---
 
 # Stage: research

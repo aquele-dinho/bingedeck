@@ -1,6 +1,6 @@
 ---
 name: guide-data-author
-description: Writes site/<id>/data/guide.json (seasons, eras, characters, locations, events, routes, PT and EN) from the approved plan and frozen core, with a release point on every spoiler-bearing text. Use for the data and spoiler-gating stages.
+description: "Writes site/<id>/data/guide.json (seasons, eras, characters, locations, events, routes, PT and EN) from the approved plan and frozen core, with a release point on every spoiler-bearing text. Use for the data and spoiler-gating stages."
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---

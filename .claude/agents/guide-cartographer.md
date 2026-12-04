@@ -1,6 +1,6 @@
 ---
 name: guide-cartographer
-description: Defines locations (coordinates, regions) and character routes for a guide's map from the plan's map table. Use for the map stage of /new-guide, in parallel with data, deck and art.
+description: "Defines locations (coordinates, regions) and character routes for a guide's map from the plan's map table. Use for the map stage of /new-guide, in parallel with data, deck and art."
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---

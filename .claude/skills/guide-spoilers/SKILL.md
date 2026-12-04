@@ -1,6 +1,6 @@
 ---
 name: guide-spoilers
-description: Playbook for spoiler control in a BingeDeck guide: reveal list, release point on every revealing text, identity reveals, and what the UI may show for each watched/read set. Use while writing guide and deck data, and before auditing.
+description: "Playbook for spoiler control in a BingeDeck guide: reveal list, release point on every revealing text, identity reveals, and what the UI may show for each watched/read set. Use while writing guide and deck data, and before auditing."
 ---
 
 # Stage: spoiler gating

@@ -1,6 +1,6 @@
 ---
 name: guide-deck
-description: Playbook for the deck stage of a BingeDeck guide: build and balance the Super Trunfo deck (bingedeck-deck/v1), with factions, attributes, special rule, PT/EN texts and a simulate gate. Use after the plan's deck draft is approved.
+description: "Playbook for the deck stage of a BingeDeck guide: build and balance the Super Trunfo deck (bingedeck-deck/v1), with factions, attributes, special rule, PT/EN texts and a simulate gate. Use after the plan's deck draft is approved."
 ---
 
 # Stage: deck

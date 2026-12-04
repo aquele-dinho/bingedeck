@@ -1,6 +1,6 @@
 ---
 name: guide-spoiler-auditor
-description: Independent audit of a guide's text and data for spoilers placed before their release point, including identity reveals, translations and card texts. Read-only. Use after the data, deck and integration stages, in a fresh context.
+description: "Independent audit of a guide's text and data for spoilers placed before their release point, including identity reveals, translations and card texts. Read-only. Use after the data, deck and integration stages, in a fresh context."
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---

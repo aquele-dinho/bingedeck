@@ -1,6 +1,6 @@
 ---
 name: guide-deck-designer
-description: Builds and balances the Super Trunfo deck (site/<id>/data/deck.json) from the plan's draft: cards, factions, attributes, Super Trunfo rule, PT/EN texts, and a simulate run. Use for the deck stage of /new-guide.
+description: "Builds and balances the Super Trunfo deck (site/<id>/data/deck.json) from the plan's draft: cards, factions, attributes, Super Trunfo rule, PT/EN texts, and a simulate run. Use for the deck stage of /new-guide."
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---

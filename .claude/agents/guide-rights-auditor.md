@@ -1,6 +1,6 @@
 ---
 name: guide-rights-auditor
-description: Independent audit of a guide's facts, sources, rights and accessibility: unsourced claims, long quotes, copied text, external images, logos or stills, trademark strings, and basic a11y. Read-only. Use before the final human review.
+description: "Independent audit of a guide's facts, sources, rights and accessibility: unsourced claims, long quotes, copied text, external images, logos or stills, trademark strings, and basic a11y. Read-only. Use before the final human review."
 tools: Read, Grep, Glob, Bash, WebFetch
 model: inherit
 ---

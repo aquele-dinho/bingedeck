@@ -1,5 +1,5 @@
 ---
-description: Start, resume or check the pipeline that builds a new BingeDeck guide (series or film saga) with agents
+description: "Start, resume or check the pipeline that builds a new BingeDeck guide (series or film saga) with agents"
 argument-hint: "[guide-id] [--status | --stage <name>]"
 ---
 

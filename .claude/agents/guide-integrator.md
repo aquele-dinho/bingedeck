@@ -1,6 +1,6 @@
 ---
 name: guide-integrator
-description: Assembles a finished guide for publishing: PT/EN completeness, catalog entry, manifest hashes, QR code, README row, footer, analytics and privacy link, service-worker cache list, and the final PR. Use for the publish stage of /new-guide.
+description: "Assembles a finished guide for publishing: PT/EN completeness, catalog entry, manifest hashes, QR code, README row, footer, analytics and privacy link, service-worker cache list, and the final PR. Use for the publish stage of /new-guide."
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---

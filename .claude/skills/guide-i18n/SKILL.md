@@ -1,6 +1,6 @@
 ---
 name: guide-i18n
-description: Playbook for PT/EN completeness of a BingeDeck guide: same keys in both languages, UI labels, deck labels, catalog text, fallbacks and tone. Use before publishing a guide.
+description: "Playbook for PT/EN completeness of a BingeDeck guide: same keys in both languages, UI labels, deck labels, catalog text, fallbacks and tone. Use before publishing a guide."
 ---
 
 # Stage: i18n

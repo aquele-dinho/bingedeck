@@ -1,6 +1,6 @@
 ---
 name: guide-researcher
-description: Researches a new series or movie saga and writes the guide plan (scope, spoiler model, data outline, map table, deck draft, art list) from a brief. Use for the research stage of /new-guide, before any guide data exists.
+description: "Researches a new series or movie saga and writes the guide plan (scope, spoiler model, data outline, map table, deck draft, art list) from a brief. Use for the research stage of /new-guide, before any guide data exists."
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch
 model: inherit
 ---

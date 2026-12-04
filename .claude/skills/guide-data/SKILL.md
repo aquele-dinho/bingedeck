@@ -1,6 +1,6 @@
 ---
 name: guide-data
-description: Playbook for writing a BingeDeck guide's guide.json (bingedeck-guide/v1): seasons, eras, characters, events, PT text and EN translations, with counts and references checked. Use after the plan is approved and the core is frozen.
+description: "Playbook for writing a BingeDeck guide's guide.json (bingedeck-guide/v1): seasons, eras, characters, events, PT text and EN translations, with counts and references checked. Use after the plan is approved and the core is frozen."
 ---
 
 # Stage: data

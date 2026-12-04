@@ -1,6 +1,6 @@
 ---
 name: guide-art-director
-description: Creates original SVG scenes and sigils for a guide's cards and map, with PT/EN names, and checks rights and rendering. Use for the art stage of /new-guide, after the deck's scene and sigil list is known.
+description: "Creates original SVG scenes and sigils for a guide's cards and map, with PT/EN names, and checks rights and rendering. Use for the art stage of /new-guide, after the deck's scene and sigil list is known."
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---

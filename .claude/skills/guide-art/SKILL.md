@@ -1,6 +1,6 @@
 ---
 name: guide-art
-description: Playbook for the art stage of a BingeDeck guide: original SVG card scenes and sigils, PT/EN names, rights rules and render checks. Use after the deck's scene and sigil list exists.
+description: "Playbook for the art stage of a BingeDeck guide: original SVG card scenes and sigils, PT/EN names, rights rules and render checks. Use after the deck's scene and sigil list exists."
 ---
 
 # Stage: art

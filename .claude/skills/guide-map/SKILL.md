@@ -1,6 +1,6 @@
 ---
 name: guide-map
-description: Playbook for the map stage of a BingeDeck guide: original stylised map, location coordinates, regions and character routes with a release point per leg. Use in parallel with data, deck and art once ids are frozen.
+description: "Playbook for the map stage of a BingeDeck guide: original stylised map, location coordinates, regions and character routes with a release point per leg. Use in parallel with data, deck and art once ids are frozen."
 ---
 
 # Stage: map

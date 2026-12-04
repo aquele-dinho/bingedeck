@@ -1,6 +1,6 @@
 ---
 name: guide-publish
-description: Playbook for publishing a finished BingeDeck guide: catalog entry, manifest hashes, QR code, README row, roadmap status, footer, analytics and privacy link, PWA cache, and the PR. Use as the last stage of /new-guide.
+description: "Playbook for publishing a finished BingeDeck guide: catalog entry, manifest hashes, QR code, README row, roadmap status, footer, analytics and privacy link, PWA cache, and the PR. Use as the last stage of /new-guide."
 ---
 
 # Stage: publish
