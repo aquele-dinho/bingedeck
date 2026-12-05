@@ -47,6 +47,10 @@
     code { font-size: .85em; overflow-wrap: anywhere; }
     footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
     [hidden] { display: none !important; }
+      .forget { font: inherit; font-size: .85rem; margin-left: 6px; padding: 2px 10px; border-radius: 6px; cursor: pointer;
+      color: var(--accent); background: transparent; border: 1px solid var(--border); }
+    .forget:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .forget:disabled { color: var(--muted); cursor: default; }
   </style>
 </head>
 <body>
@@ -80,6 +84,7 @@
     <h2>O que fica no seu navegador</h2>
     <ul>
       <li>O idioma escolhido e o último nome digitado no jogo, para você não precisar repetir.</li>
+      <li>Onde você parou: o último guia aberto, a visão (rede, mapa, arcos ou cartas), o limite de spoilers, os filtros, a busca e a posição da rolagem, para o app reabrir do mesmo jeito. Vale por 30 dias; o app instalado só volta ao último guia se você o usou nas últimas 12 horas. <button type="button" class="forget" id="forget-pt" data-i18n="forget">Esquecer onde parei</button></li>
       <li>Uma chave da sala em que você está jogando, para voltar a ela se a página recarregar. Ela expira em 24 horas.</li>
       <li>Uma cópia dos arquivos do site (páginas, guias e ícones) para o app abrir mesmo sem internet. Ela é atualizada sempre que você abre o site com conexão.</li>
       <li>Isso fica só no seu aparelho (armazenamento local, não cookies). Para apagar, limpe os dados do site no navegador.</li>
@@ -119,6 +124,7 @@
     <h2>What stays in your browser</h2>
     <ul>
       <li>The language you chose and the last name you typed in the game, so you don't have to type it again.</li>
+      <li>Where you left off: the last guide you opened, the view (network, map, arcs or cards), the spoiler limit, filters, search and scroll position, so the app reopens the way you left it. It is kept for 30 days; the installed app only goes back to the last guide if you used it in the last 12 hours. <button type="button" class="forget" id="forget-en" data-i18n="forget">Forget where I left off</button></li>
       <li>A key for the room you are playing in, so you can get back in if the page reloads. It expires after 24 hours.</li>
       <li>A copy of the site's files (pages, guides and icons) so the app can open even without internet. It is refreshed whenever you open the site while online.</li>
       <li>This stays on your device only (local storage, not cookies). To remove it, clear the site's data in your browser.</li>
@@ -144,8 +150,8 @@
 </main>
 <script>
   const UI = {
-    pt: { title: 'Privacidade', lead: 'Sem conta, sem cookies, nada guardado sobre jogadores depois da partida.', back: '← Voltar ao BingeDeck' },
-    en: { title: 'Privacy', lead: 'No accounts, no cookies, nothing kept about players after a game.', back: '← Back to BingeDeck' }
+    pt: { title: 'Privacidade', lead: 'Sem conta, sem cookies, nada guardado sobre jogadores depois da partida.', back: '← Voltar ao BingeDeck', forget: 'Esquecer onde parei', forgotten: 'Esquecido.' },
+    en: { title: 'Privacy', lead: 'No accounts, no cookies, nothing kept about players after a game.', back: '← Back to BingeDeck', forget: 'Forget where I left off', forgotten: 'Forgotten.' }
   };
   function render(lang) {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
@@ -166,9 +172,15 @@
     return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.querySelectorAll('.forget').forEach(b => b.addEventListener('click', () => {
+    if (window.BingeDeckResume) BingeDeckResume.clear();
+    b.textContent = UI[document.documentElement.lang === 'pt-BR' ? 'pt' : 'en'].forgotten;
+    b.disabled = true;
+  }));
   window.addEventListener('hashchange', () => { const m = location.hash.match(/lang=(pt|en)/); if (m) render(m[1]); });
   render(initialLang());
 </script>
+<script src="../assets/bingedeck-resume.js"></script>
 <script src="../assets/analytics.js" defer></script>
 <script src="../assets/pwa.js" defer></script>
 </body>

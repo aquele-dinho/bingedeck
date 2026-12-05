@@ -767,10 +767,13 @@
     </main>
 
     <footer class="text-center text-xs text-[var(--muted-foreground)] py-2">
+      <a href="../" id="home-link" class="hover:text-[var(--foreground)]"><span lang="pt-BR">← Início</span> · <span lang="en">← Home</span></a>
+      <span aria-hidden="true"> · </span>
       <a href="../privacidade/" id="privacy-link" class="hover:text-[var(--foreground)]"><span lang="pt-BR">Privacidade</span> · <span lang="en">Privacy</span></a>
     </footer>
   </div>
 
+  <script src="../assets/bingedeck-resume.js"></script>
   <script src="../assets/bingedeck-client.js"></script>
   <script src="../assets/analytics.js" defer></script>
   <script src="../assets/pwa.js" defer></script>
@@ -1685,10 +1688,85 @@
       document.body.prepend(banner);
     }
 
+    // =========================================================================
+    // VOLTAR DE ONDE PAROU (docs/retomar.md) — armazenamento em ../assets/bingedeck-resume.js
+    // Guarda visão, spoilers, filtros, busca, ordenação, painel de filtros, rolagem e se o
+    // painel do jogo estava aberto. Tudo fica no aparelho. Valores fora do esperado são ignorados.
+    // =========================================================================
+    const RESUME_ID = 'aneis-de-poder';
+    const resume = { saved: null, ready: false, timer: null };
+
+    function sanitizeResume(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const out = {};
+      const optionValues = id => [...document.querySelectorAll(`#${id} option`)].map(o => o.value);
+      if (['network', 'map', 'arcs', 'trunfo'].includes(raw.view)) out.view = raw.view;
+      if (['all', 't3e6', 't3e3', 't2'].includes(raw.spoilerLimit)) out.spoilerLimit = raw.spoilerLimit;
+      if (raw.seasonFilter === 'all' || SEASONS.some(x => x.id === raw.seasonFilter)) out.seasonFilter = raw.seasonFilter;
+      if (Array.isArray(raw.charFilters)) {
+        const ids = new Set(CHARACTERS.map(c => c.id));
+        out.charFilters = [...new Set(raw.charFilters.filter(id => typeof id === 'string' && ids.has(id)))];
+      }
+      if (typeof raw.searchQuery === 'string') out.searchQuery = raw.searchQuery.slice(0, 100);
+      if (optionValues('trunfo-faction').includes(raw.trunfoFaction)) out.trunfoFaction = raw.trunfoFaction;
+      if (optionValues('trunfo-sort').includes(raw.trunfoSort)) out.trunfoSort = raw.trunfoSort;
+      if (typeof raw.filtersOpen === 'boolean') out.filtersOpen = raw.filtersOpen;
+      if (Number.isFinite(raw.scroll) && raw.scroll >= 0 && raw.scroll < 1e6) out.scroll = raw.scroll;
+      if (typeof raw.game === 'boolean') out.game = raw.game;
+      return out;
+    }
+
+    function collectResume() {
+      return {
+        view: state.view, spoilerLimit: state.spoilerLimit, seasonFilter: state.seasonFilter,
+        charFilters: state.charFilters.slice(), searchQuery: state.searchQuery,
+        trunfoFaction: state.trunfoFaction, trunfoSort: state.trunfoSort,
+        filtersOpen: document.getElementById('filters-panel').classList.contains('open'),
+        scroll: Math.max(0, Math.round(window.scrollY)),
+        game: !!game.open
+      };
+    }
+    function saveResumeNow() {
+      clearTimeout(resume.timer);
+      if (resume.ready && window.BingeDeckResume) BingeDeckResume.save(RESUME_ID, collectResume());
+    }
+    function scheduleResume() {
+      if (!resume.ready) return;
+      clearTimeout(resume.timer);
+      resume.timer = setTimeout(saveResumeNow, 400);
+    }
+    // Aplica o estado guardado nos dados (antes da primeira pintura) e depois nos controles.
+    function restoreResumeState(saved) {
+      ['spoilerLimit', 'seasonFilter', 'charFilters', 'searchQuery', 'trunfoFaction', 'trunfoSort'].forEach(k => {
+        if (saved[k] !== undefined) state[k] = saved[k];
+      });
+      if (state.spoilerLimit === 't2' && state.seasonFilter === '3') state.seasonFilter = 'all';
+      if (state.charFilters.length === CHARACTERS.length) state.charFilters = [];
+    }
+    function restoreResumeControls(saved) {
+      document.getElementById('spoiler-limit').value = state.spoilerLimit;
+      document.getElementById('header-badge').textContent = state.spoilerLimit === 't2' ? t('header.badgeNoT3') : t('header.badge');
+      document.getElementById('search-input').value = state.searchQuery;
+      document.getElementById('trunfo-faction').value = state.trunfoFaction;
+      document.getElementById('trunfo-sort').value = state.trunfoSort;
+      if (saved.filtersOpen) toggleFiltersPanel(true);
+      if (saved.view && saved.view !== state.view) setView(saved.view);
+      if (saved.scroll) requestAnimationFrame(() => window.scrollTo(0, saved.scroll));
+    }
+    function startResume() {
+      resume.ready = true;
+      window.addEventListener('scroll', scheduleResume, { passive: true });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveResumeNow(); });
+      window.addEventListener('pagehide', saveResumeNow);
+      scheduleResume();
+    }
+
     function init() {
       try { validateData(); } catch (e) { console.error('[Validador de dados] falhou:', e); }
       snapshotPortugueseData();
       state.lang = detectInitialLanguage();
+      resume.saved = window.BingeDeckResume ? sanitizeResume(BingeDeckResume.load(RESUME_ID)) : null;
+      if (resume.saved) restoreResumeState(resume.saved);
       applyDataLanguage(state.lang);
       applyStaticI18n();
       renderSeasonButtons();
@@ -1702,6 +1780,8 @@
       setupNetworkPan();
       setNetMobileMode('list');
       updateFiltersSummary();
+      if (resume.saved) restoreResumeControls(resume.saved);
+      startResume();
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeBalloon(true);
       });
@@ -1765,6 +1845,7 @@
 
     function setView(viewName) {
       state.view = viewName;
+      scheduleResume();
       ['network', 'map', 'arcs', 'trunfo'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
@@ -1883,6 +1964,7 @@
 
     function refreshAllViews() {
       updateFiltersSummary();
+      scheduleResume();
       if (state.view === 'network') renderNetwork();
       if (state.view === 'map') renderMap();
       if (state.view === 'arcs') renderArcs();
@@ -2191,6 +2273,7 @@
       panel.classList.toggle('open', open);
       document.getElementById('filters-toggle').setAttribute('aria-expanded', String(open));
       document.getElementById('filters-chevron').textContent = open ? '▴' : '▾';
+      scheduleResume();
     }
 
     // Resumo dos filtros ativos, exibido no botão recolhido (mobile)
@@ -3156,6 +3239,7 @@
     }
 
     function renderTrunfo() {
+      scheduleResume();
       const grid = document.getElementById('trunfo-grid');
       const arena = document.getElementById('trunfo-duel-arena');
       if (!grid || !arena) return;
@@ -3467,6 +3551,14 @@
         renderGame();
       } else if (sala) {
         setHashParam('sala', null);
+      } else if (resume.saved && resume.saved.game) {
+        // Reabriu o app no meio de uma partida (sem hash na barra de endereço): volta à última sala deste guia.
+        const last = BingeDeckClient.lastSession();
+        if (last && last.token && last.guide === GAME_GUIDE_ID) {
+          game.open = true; game.autoResume = true;
+          setView('trunfo');
+          try { (await ensureClient()).resume(last); } catch (e) { resetGame(); }
+        }
       }
       clearInterval(game.ticker);
       game.ticker = setInterval(updateGameTimer, 500);
@@ -3716,6 +3808,7 @@
     }
 
     function renderGame() {
+      scheduleResume();
       const panel = document.getElementById('game-panel');
       if (!panel) return;
       const btn = document.getElementById('game-open-btn');
