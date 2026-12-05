@@ -19,8 +19,8 @@
     },
     "deck": {
       "path": "data/deck.json",
-      "sha256": "439a02aae68a40cc43ee33d065b71f06f245c956ad64dd6b64d13abc29f85eb9",
-      "bytes": 81259
+      "sha256": "caebd765972ca1bf4b0c40061afa655531e350c4801a0b6c40650b3d06c3012c",
+      "bytes": 82016
     }
   }
 }

@@ -21,6 +21,23 @@ type ClientMsg struct {
 	Code    string `json:"code,omitempty"` // código curto de convite (join)
 	Token   string `json:"token,omitempty"`
 	Attr    string `json:"attr,omitempty"`
+	// Filter (só em create) limita o baralho a alguns grupos de cartas. Nulo:
+	// baralho inteiro, como nas versões anteriores.
+	Filter *FilterMsg `json:"filter,omitempty"`
+}
+
+// FilterMsg é a escolha de tema do anfitrião: ids de grupo do baralho.
+type FilterMsg struct {
+	Groups []string `json:"groups"`
+}
+
+// ThemeInfo diz a todos na sala qual tema está sendo jogado.
+type ThemeInfo struct {
+	Groups []string `json:"groups"`
+	Cards  int      `json:"cards"`
+	// SpecialDropped: o Super Trunfo ficou de fora do tema ou sem carta que o
+	// vença, então a regra especial não vale nesta partida.
+	SpecialDropped bool `json:"specialDropped,omitempty"`
 }
 
 // Tipos de mensagem do cliente.
@@ -75,6 +92,8 @@ type RoomInfo struct {
 	// atributo sozinho se quem tem a vez não escolher.
 	DeadlineMs int64 `json:"deadlineMs,omitempty"`
 	TurnMs     int64 `json:"turnMs"`
+	// Theme só existe em salas criadas com tema.
+	Theme *ThemeInfo `json:"theme,omitempty"`
 }
 
 type SeatInfo struct {
@@ -98,6 +117,7 @@ const (
 	ErrRateLimited    = "rate_limited"
 	ErrServerFull     = "server_full"
 	ErrDeck           = "deck_unavailable"
+	ErrDeckTooSmall   = "deck_too_small" // tema com menos cartas que o mínimo
 	ErrNotYourTurn    = "not_your_turn"
 	ErrGameOver       = "game_over"
 	ErrWrongPhase     = "wrong_phase"

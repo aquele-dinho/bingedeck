@@ -45,6 +45,7 @@ type Deck struct {
 	Title           map[string]string   `json:"title"`
 	Attributes      []Attribute         `json:"attributes"`
 	Rules           Rules               `json:"rules"`
+	Groups          []Group             `json:"groups"`
 	Cards           []Card              `json:"cards"`
 	I18n            map[string]DeckI18n `json:"i18n"`
 }
@@ -75,6 +76,7 @@ type Card struct {
 	Name    string         `json:"name"`
 	Faction string         `json:"faction"`
 	Stats   map[string]int `json:"stats"`
+	Tags    []string       `json:"tags"`
 	Art     string         `json:"art"`
 	XRay    *XRay          `json:"xray,omitempty"`
 }
@@ -270,6 +272,8 @@ func (d *Deck) Validate(opt Options) error {
 			}
 		}
 	}
+
+	d.checkGroups(add)
 
 	// Regras
 	if d.Rules.Tie != "pot" {

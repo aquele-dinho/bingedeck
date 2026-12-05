@@ -255,6 +255,21 @@
     .game-field input, .game-field select { padding: 6px 10px; border-radius: 8px; font-size: .9rem; min-width: 0;
       background: var(--background); color: var(--foreground); border: 1px solid var(--border); }
     .game-field input:focus, .game-field select:focus { outline: none; border-color: var(--primary); }
+    .theme-box > summary { cursor: pointer; padding: 4px 10px; border-radius: 6px; font-size: .75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--background); color: var(--foreground); list-style: none; }
+    .theme-box > summary::-webkit-details-marker { display: none; }
+    .theme-box > summary:hover, .theme-box[open] > summary { border-color: var(--primary); }
+    .theme-box { position: relative; }
+    .theme-box .theme-pop { position: absolute; z-index: 20; top: 100%; left: 0; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--card); width: max-content; max-width: min(22rem, 90vw); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+    .theme-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; min-width: 0; }
+    .theme-fieldset legend { font-size: .75rem; color: var(--muted-foreground); padding: 0; margin-bottom: 6px; }
+    .theme-opt { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; cursor: pointer; min-height: 28px; }
+    .theme-opt.off { opacity: .5; cursor: not-allowed; }
+    .theme-n { color: var(--muted-foreground); font-size: .7rem; }
+    .theme-sum { font-size: .75rem; color: var(--muted-foreground); margin-top: 6px; }
+    .theme-sum.bad { color: var(--destructive, #c0392b); }
+    .theme-opt input:focus-visible, .theme-box > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .game-btn { padding: 7px 14px; border-radius: 8px; font-size: .85rem; font-weight: 600; cursor: pointer;
       border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
     .game-btn:hover { border-color: var(--primary); }
@@ -705,6 +720,10 @@
                 <option value="Istari & Hobbits" data-i18n="faction.option.Istari & Hobbits">Istari, Ancestrais & Hobbits</option>
               </select>
             </label>
+            <details class="theme-box" id="theme-box" ontoggle="themeOpen = this.open">
+              <summary id="theme-summary"></summary>
+              <div class="theme-pop" id="theme-grid"></div>
+            </details>
             <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
               <span data-i18n="trunfo.sortLabel">Ordenar por:</span>
               <select id="trunfo-sort" onchange="setTrunfoSort(this.value)"
@@ -778,6 +797,7 @@
 
   <script src="../assets/bingedeck-crumbs.js"></script>
   <script src="../assets/bingedeck-resume.js"></script>
+  <script src="../assets/bingedeck-themes.js"></script>
   <script src="../assets/bingedeck-client.js"></script>
   <script src="../assets/analytics.js" defer></script>
   <script src="../assets/pwa.js" defer></script>
@@ -818,6 +838,7 @@
       mapStepOrder: 0,
       mapTourTimer: null,
       trunfoFaction: 'all',
+      theme: [], // grupos de cartas escolhidos (vazio = todas as cartas); ver bingedeck-themes.js
       trunfoSort: 'code',
       duelCards: [],          // up to 2 card IDs
       duelAttr: 'poder'
@@ -980,6 +1001,18 @@
         'trunfo.factionLabel': 'Ordem / Raça:',
         'trunfo.factionAll': 'Todas as Facções',
         'trunfo.sortLabel': 'Ordenar por:',
+        'theme.title': 'Tema',
+        'theme.all': 'Todas as cartas',
+        'theme.legend': 'Jogar só com as cartas de:',
+        'theme.unrelated': 'Não combina com os grupos já escolhidos',
+        'theme.count': '{n} cartas',
+        'theme.summary': '{names} · {n} cartas',
+        'theme.clear': 'Limpar tema',
+        'theme.small': 'Poucas cartas para uma partida (mínimo {min}). Junte outro grupo que combine.',
+        'theme.ok': '{n} cartas na partida',
+        'theme.noSpecial': 'Sem Super Trunfo nesta partida.',
+        'theme.playing': 'Tema: {names} · {n} cartas',
+        'game.err.deck_too_small': 'Poucas cartas nesse tema. Escolha mais um grupo.',
         'trunfo.sortCode': 'Código (1A → 7D)',
         'trunfo.none': 'Nenhuma ficha corresponde aos filtros atuais.',
         'game.open': 'Jogar online',
@@ -1217,6 +1250,18 @@
         'trunfo.factionLabel': 'Order / Race:',
         'trunfo.factionAll': 'All Factions',
         'trunfo.sortLabel': 'Sort by:',
+        'theme.title': 'Theme',
+        'theme.all': 'All cards',
+        'theme.legend': 'Play only with the cards of:',
+        'theme.unrelated': 'Does not go with the groups already chosen',
+        'theme.count': '{n} cards',
+        'theme.summary': '{names} · {n} cards',
+        'theme.clear': 'Clear theme',
+        'theme.small': 'Too few cards for a game (minimum {min}). Add another group that fits.',
+        'theme.ok': '{n} cards in the game',
+        'theme.noSpecial': 'No Super Trunfo in this game.',
+        'theme.playing': 'Theme: {names} · {n} cards',
+        'game.err.deck_too_small': 'Too few cards in that theme. Pick one more group.',
         'trunfo.sortCode': 'Code (1A → 7D)',
         'trunfo.none': 'No cards match the current filters.',
         'game.open': 'Play online',
@@ -1603,6 +1648,16 @@
       });
       CHARACTERS.forEach(c => { if (!CHARACTER_ROUTES[c.id]) warn(`CHARACTER_ROUTES`, `sem rota para '${c.id}'`); });
 
+      // --- Temas (grupos de cartas) ---
+      const themeIds = new Set(THEMES.ids);
+      THEME_GROUPS.forEach((g, i) => {
+        const where = `groups[${i}] ${g.id}`;
+        if (!themeIds.has(g.id)) err(where, 'grupo sem carta (nenhuma carta o usa)');
+        if (!g.id.startsWith('faction:') && !(g.label && isText(g.label.pt) && isText(g.label.en))) err(where, 'falta o rótulo em PT e EN');
+        (g.related || []).forEach(r => { if (!themeIds.has(r)) err(where, `related '${r}' não existe`); });
+      });
+      TRUMP_CARDS.forEach(c => (c.tags || []).forEach(tag => { if (!themeIds.has(tag)) err(`TRUMP_CARDS ${c.id}`, `tag '${tag}' não tem grupo`); }));
+
       // --- Super Trunfo ---
       const factionOpts = new Set([...document.querySelectorAll('#trunfo-faction option')].map(o => o.value));
       const seenCard = new Set(), seenCode = new Set();
@@ -1723,6 +1778,10 @@
       if (typeof raw.searchQuery === 'string') out.searchQuery = raw.searchQuery.slice(0, 100);
       if (optionValues('trunfo-faction').includes(raw.trunfoFaction)) out.trunfoFaction = raw.trunfoFaction;
       if (optionValues('trunfo-sort').includes(raw.trunfoSort)) out.trunfoSort = raw.trunfoSort;
+      if (Array.isArray(raw.theme) && THEMES) {
+        const th = [...new Set(raw.theme.filter(id => typeof id === 'string'))].slice(0, BingeDeckThemes.MAX_GROUPS);
+        if (th.length && THEMES.resolve(th).ok) out.theme = th;
+      }
       if (typeof raw.filtersOpen === 'boolean') out.filtersOpen = raw.filtersOpen;
       if (Number.isFinite(raw.scroll) && raw.scroll >= 0 && raw.scroll < 1e6) out.scroll = raw.scroll;
       if (typeof raw.game === 'boolean') out.game = raw.game;
@@ -1733,7 +1792,7 @@
       return {
         view: state.view, spoilerLimit: state.spoilerLimit, seasonFilter: state.seasonFilter,
         charFilters: state.charFilters.slice(), searchQuery: state.searchQuery,
-        trunfoFaction: state.trunfoFaction, trunfoSort: state.trunfoSort,
+        trunfoFaction: state.trunfoFaction, trunfoSort: state.trunfoSort, theme: state.theme.slice(),
         filtersOpen: document.getElementById('filters-panel').classList.contains('open'),
         scroll: Math.max(0, Math.round(window.scrollY)),
         game: !!game.open
@@ -1750,7 +1809,7 @@
     }
     // Aplica o estado guardado nos dados (antes da primeira pintura) e depois nos controles.
     function restoreResumeState(saved) {
-      ['spoilerLimit', 'seasonFilter', 'charFilters', 'searchQuery', 'trunfoFaction', 'trunfoSort'].forEach(k => {
+      ['spoilerLimit', 'seasonFilter', 'charFilters', 'searchQuery', 'trunfoFaction', 'trunfoSort', 'theme'].forEach(k => {
         if (saved[k] !== undefined) state[k] = saved[k];
       });
       if (state.spoilerLimit === 't2' && state.seasonFilter === '3') state.seasonFilter = 'all';
@@ -1969,6 +2028,7 @@
       state.mapStepOrder = 0;
       state.trunfoFaction = 'all';
       state.trunfoSort = 'code';
+      state.theme = [];
       document.getElementById('search-input').value = '';
       document.getElementById('map-scrubber').value = 0;
       const tf = document.getElementById('trunfo-faction');
@@ -3017,6 +3077,83 @@
     }
 
     let STAT_SHORT; // carregado de data/*.json (veja loadGuideData)
+    let THEMES;       // BingeDeckThemes.create(...) com os grupos do baralho
+    let THEME_GROUPS = []; // grupos declarados no deck.json
+    let THEME_LABELS; // rótulos PT/EN dos grupos extras (as facções usam faction.*)
+    let themeOpen = false;
+    let themeFocus = null; // id do checkbox a refocar depois de repintar
+
+    function themeLabel(id) {
+      if (id.startsWith('faction:')) return factionName(id.slice(8));
+      const l = THEME_LABELS[id];
+      return l ? (l[state.lang] || l.pt || id) : id;
+    }
+    // Cartas visíveis no limite de spoilers de quem está lendo: grupos e contagens só usam estas.
+    function themeVisible(card) { return isTrumpCardAllowedBySpoiler(card); }
+    function themeResult() { return state.theme.length ? THEMES.resolve(state.theme) : null; }
+    function isInTheme(card) {
+      const r = themeResult();
+      return !r || !r.ok || r.cards.some(c => c.id === card.id);
+    }
+    // Tira da escolha o que ficou sem carta visível (limite de spoilers mais estrito) ou deixou de valer.
+    function pruneTheme() {
+      const keep = state.theme.filter(id => THEMES.ids.includes(id) && THEMES.membersOf(id).some(themeVisible));
+      const ok = keep.length && THEMES.resolve(keep).ok;
+      state.theme = ok ? keep : [];
+    }
+    function themeSummaryText() {
+      const r = themeResult();
+      if (!r || !r.ok) return t('theme.all');
+      const n = r.cards.filter(themeVisible).length;
+      return t('theme.summary', { names: r.groups.map(themeLabel).join(' + '), n });
+    }
+    function themePickerHtml(prefix) {
+      return THEMES.render({
+        selection: state.theme, prefix, label: themeLabel, visible: themeVisible, onToggle: 'toggleThemeGroup',
+        text: { legend: t('theme.legend'), unrelated: t('theme.unrelated'), count: n => t('theme.count', { n }) }
+      });
+    }
+    function toggleThemeGroup(id, domId) {
+      const i = state.theme.indexOf(id);
+      if (i >= 0) state.theme.splice(i, 1); else if (THEMES.canAdd(state.theme, id)) state.theme.push(id);
+      themeFocus = domId;
+      renderTrunfo();
+      if (game.open && !game.joined) renderGame();
+      refocusTheme();
+    }
+    function clearTheme() {
+      state.theme = [];
+      renderTrunfo();
+      if (game.open && !game.joined) renderGame();
+    }
+    function refocusTheme() {
+      const el = themeFocus && document.getElementById(themeFocus);
+      themeFocus = null;
+      if (el) el.focus();
+    }
+    function closeThemeBox() {
+      themeOpen = false;
+      const box = document.getElementById('theme-box');
+      if (box) box.open = false;
+    }
+    // O quadro de temas fecha com Esc ou ao clicar fora (ele é uma camada sobre a tela).
+    document.addEventListener('click', e => {
+      const box = document.getElementById('theme-box');
+      if (box && box.open && !box.contains(e.target)) closeThemeBox();
+    });
+    document.addEventListener('keydown', e => {
+      const box = document.getElementById('theme-box');
+      if (e.key === 'Escape' && box && box.open) { closeThemeBox(); document.getElementById('theme-summary').focus(); }
+    });
+    function renderThemeToolbar() {
+      const sum = document.getElementById('theme-summary'), box = document.getElementById('theme-grid');
+      if (!sum || !box) return;
+      sum.textContent = `${t('theme.title')}: ${themeSummaryText()}`;
+      box.innerHTML = themePickerHtml('tg') + (state.theme.length
+        ? `<button type="button" class="game-btn" style="margin-top:8px" onclick="clearTheme()">${t('theme.clear')}</button>` : '');
+      document.getElementById('theme-box').open = themeOpen;
+      if (themeFocus) refocusTheme();
+    }
 
     function setTrunfoFaction(val) {
       state.trunfoFaction = val;
@@ -3266,8 +3403,11 @@
       const q = state.searchQuery.trim().toLowerCase();
       const hideT3 = state.spoilerLimit !== 'all';
 
+      pruneTheme();
+      renderThemeToolbar();
       let cards = TRUMP_CARDS.filter(card => {
         if (!isTrumpCardAllowedBySpoiler(card)) return false;
+        if (!isInTheme(card)) return false;
         if (state.trunfoFaction !== 'all' && card.faction !== state.trunfoFaction) return false;
         if (state.charFilters.length > 0 && !state.charFilters.includes(card.hubId)) return false;
         if (q) {
@@ -3286,7 +3426,7 @@
       const topStatVal = cards.length ? Math.max(...cards.map(c => c.stats[activeStatKey])) : 100;
 
       // Render Duel Arena if 1 or 2 cards selected
-      const validDuelIds = state.duelCards.filter(id => TRUMP_CARDS.some(c => c.id === id && isTrumpCardAllowedBySpoiler(c)));
+      const validDuelIds = state.duelCards.filter(id => TRUMP_CARDS.some(c => c.id === id && isTrumpCardAllowedBySpoiler(c) && isInTheme(c)));
       state.duelCards = validDuelIds;
 
       if (validDuelIds.length > 0) {
@@ -3471,6 +3611,7 @@
 
     function openGamePanel() {
       game.open = true;
+      closeThemeBox();
       renderGame();
       const panel = document.getElementById('game-panel');
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3484,11 +3625,32 @@
       renderGame();
     }
 
+    // Com tema escolhido, só cria se tiver cartas para jogar (o servidor confere de novo).
+    function themeCanCreate() {
+      const r = themeResult();
+      return !r || (r.ok && r.enough);
+    }
+    // Tema da sala (todos os jogadores veem o mesmo) e aviso de que não há Super Trunfo.
+    function themeLine(r) {
+      const th = r && r.theme;
+      if (!th) return '';
+      const names = (th.groups || []).map(themeLabel).join(' + ');
+      return `<p class="game-muted theme-line">${t('theme.playing', { names: gEsc(names), n: th.cards })}${th.specialDropped ? ` · ${t('theme.noSpecial')}` : ''}</p>`;
+    }
+    function themeStatusHtml() {
+      const r = themeResult();
+      if (!r || !r.ok) return '';
+      const n = r.cards.filter(themeVisible).length;
+      if (!r.enough) return `<p class="theme-sum bad" role="status">${t('theme.small', { min: BingeDeckThemes.MIN_CARDS })}</p>`;
+      return `<p class="theme-sum" role="status">${t('theme.ok', { n })}${r.specialDropped ? ` ${t('theme.noSpecial')}` : ''}</p>`;
+    }
     async function gameCreate() {
       const name = document.getElementById('game-name').value.trim();
       const players = Number(document.getElementById('game-players').value);
       rememberName(name);
-      try { (await ensureClient()).create(name, players); }
+      const r = themeResult();
+      if (r && !(r.ok && r.enough)) return;
+      try { (await ensureClient()).create(name, players, r ? r.groups : null); }
       catch (e) { console.error(e); game.error = 'connect'; renderGame(); }
     }
     async function gameJoin() {
@@ -3866,8 +4028,9 @@
             <p class="game-muted">${t('game.intro')}</p>
             <div class="game-row" style="margin-top:10px">${nameField}
               <label class="game-field">${t('game.players')}
-                <select id="game-players">${[2, 3, 4].map(n => `<option value="${n}">${n}</option>`).join('')}</select></label>
-              <button type="button" class="game-btn primary" onclick="gameCreate()" ${busy ? 'disabled' : ''}>${t('game.create')}</button></div>
+                <select id="game-players" onchange="game.playersDraft = this.value">${[2, 3, 4].map(n => `<option value="${n}" ${String(n) === String(game.playersDraft || 2) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+              <button type="button" class="game-btn primary" onclick="gameCreate()" ${busy || !themeCanCreate() ? 'disabled' : ''}>${t('game.create')}</button></div>
+            <div class="theme-game" style="margin-top:12px">${themePickerHtml('tp')}${themeStatusHtml()}</div>
             <form class="game-row" style="margin-top:14px" onsubmit="event.preventDefault(); gameJoinWithCode()">
               <label class="game-field">${t('game.haveCode')}
                 <input id="game-code" class="game-code-input" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"
@@ -3915,6 +4078,7 @@
             ${inviteQR() ? `<img class="game-qr" src="${gEsc(inviteQR())}" width="132" height="132" alt="${t('game.qrAlt')}">` : ''}
           </div>
           <div class="game-seats">${seats}</div>
+          ${themeLine(r)}
           <p class="game-turn" role="status">${t('game.waiting', { n: taken, total: r.players })}</p>
           ${mismatch}${status}`;
         return;
@@ -3969,6 +4133,7 @@
       if (isPhoneLayout()) {
         panel.innerHTML = `<div class="game-head"><h3>${t('game.title')}</h3></div>
           <p class="game-muted">${t('game.inProgress')}</p>
+          ${themeLine(r)}
           <div class="game-row" style="margin-top:8px"><button type="button" class="game-btn primary" onclick="showGameSheet()">${t('game.backToGame')}</button></div>`;
         renderGameSheet({ st, g, r, you, top, lr, status: mismatch + status });
         return;
@@ -3981,6 +4146,7 @@
             ${r.phase === 'playing' && r.deadlineMs ? `<span id="game-timer" class="game-timer" aria-hidden="true"></span>` : ''}
             <button type="button" class="game-btn" onclick="gameLeave()">${t('game.leave')}</button></div></div>
         <div class="game-seats">${seats}</div>
+        ${themeLine(r)}
         ${g.pot ? `<p class="game-muted">${t('game.pot', { n: g.pot })}</p>` : ''}
         <div class="game-board">
           <div>${cardHtml}</div>
@@ -4040,6 +4206,9 @@
       TRUMP_ATTRS = deck.attributes.map(a => ({ key: a.key, label: a.label }));
       STAT_SHORT = Object.fromEntries(deck.attributes.map(a => [a.key, a.short]));
       FACTION_FRAMES = deck.factions;
+      THEMES = BingeDeckThemes.create({ cards: deck.cards, groups: deck.groups, rules: deck.rules });
+      THEME_GROUPS = deck.groups || [];
+      THEME_LABELS = Object.fromEntries((deck.groups || []).filter(g => g.label).map(g => [g.id, g.label]));
       CARD_SCENES = Object.fromEntries(deck.cards.map(c => [c.id, c.scene]));
       TRUMP_CARDS = deck.cards.map(({ scene, ...c }) => ({ ...c, isSuperTrunfo: superIds.has(c.id) }));
 

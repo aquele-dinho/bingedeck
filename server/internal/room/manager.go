@@ -3,6 +3,7 @@ package room
 import (
 	"context"
 	crand "crypto/rand"
+	"errors"
 	"log/slog"
 	"math/big"
 	"math/rand/v2" // a semente global de math/rand/v2 já vem de crypto/rand
@@ -39,8 +40,15 @@ func (m *Manager) Count() int {
 	return len(m.rooms)
 }
 
-// Create abre uma sala para o guia e devolve a sala e o segredo do convite.
+// Create abre uma sala com o baralho inteiro do guia.
 func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Room, string, error) {
+	return m.CreateThemed(ctx, guideID, players, nil)
+}
+
+// CreateThemed abre uma sala para o guia e devolve a sala e o segredo do convite.
+// Com groups (não nulo), a partida usa só as cartas desses grupos do baralho
+// (ver deck.Deck.Subset); a escolha vale para a vida toda da sala.
+func (m *Manager) CreateThemed(ctx context.Context, guideID string, players int, groups []string) (*Room, string, error) {
 	if players < engine.MinPlayers || players > engine.MaxPlayers {
 		return nil, "", coded(ErrBadRequest, "jogadores deve ser de %d a %d", engine.MinPlayers, engine.MaxPlayers)
 	}
@@ -55,6 +63,23 @@ func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Roo
 		// guideID vem do navegador: entra no log, mas curto.
 		m.Log.Warn("baralho indisponível", "guide", clip(guideID, 64), "erro", clip(err.Error(), 300))
 		return nil, "", coded(ErrDeck, "baralho %q indisponível", guideID)
+	}
+	var theme *ThemeInfo
+	if groups != nil {
+		t, err := d.Deck.Subset(groups)
+		if err != nil {
+			var te *deck.ThemeError
+			if errors.As(err, &te) && te.TooSmall {
+				return nil, "", coded(ErrDeckTooSmall, "%s", te.Msg)
+			}
+			return nil, "", coded(ErrBadRequest, "tema inválido: %v", err)
+		}
+		// A sala usa o baralho reduzido; versão e hash continuam os do baralho
+		// publicado, que é o que o navegador confere.
+		sub := *d
+		sub.Deck = t.Deck
+		d = &sub
+		theme = &ThemeInfo{Groups: t.Groups, Cards: len(t.Deck.Cards), SpecialDropped: t.SpecialDropped}
 	}
 	if len(d.Deck.Cards) < players {
 		return nil, "", coded(ErrBadRequest, "baralho pequeno demais para %d jogadores", players)
@@ -88,10 +113,10 @@ func (m *Manager) Create(ctx context.Context, guideID string, players int) (*Roo
 	if obs == nil {
 		obs = nopObserver{}
 	}
-	r := newRoom(id, code, secret, d, players, m.Timeouts, m.Log, obs, m.remove)
+	r := newRoom(id, code, secret, d, theme, players, m.Timeouts, m.Log, obs, m.remove)
 	m.rooms[id] = r
 	m.codes[code] = r
-	m.Log.Info("sala criada", "room", id, "guide", guideID, "jogadores", players, "deck", d.Version)
+	m.Log.Info("sala criada", "room", id, "guide", guideID, "jogadores", players, "deck", d.Version, "cartas", len(d.Deck.Cards), "tema", theme != nil)
 	obs.RoomCreated(guideID, d.Version, players)
 	return r, secret, nil
 }

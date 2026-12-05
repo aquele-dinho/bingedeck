@@ -50,6 +50,43 @@
       }
     ]
   },
+  "groups": [
+    {
+      "id": "faction:Elfos",
+      "related": [
+        "faction:Anões",
+        "faction:Númenor & Homens",
+        "faction:Sombra & Mordor"
+      ]
+    },
+    {
+      "id": "faction:Anões",
+      "related": [
+        "faction:Elfos"
+      ]
+    },
+    {
+      "id": "faction:Númenor & Homens",
+      "related": [
+        "faction:Elfos",
+        "faction:Sombra & Mordor"
+      ]
+    },
+    {
+      "id": "faction:Sombra & Mordor",
+      "related": [
+        "faction:Elfos",
+        "faction:Númenor & Homens",
+        "faction:Istari & Hobbits"
+      ]
+    },
+    {
+      "id": "faction:Istari & Hobbits",
+      "related": [
+        "faction:Sombra & Mordor"
+      ]
+    }
+  ],
   "factions": {
     "Elfos": {
       "a": "#efe8cf",
@@ -548,6 +585,9 @@
       "hubId": "adar",
       "code": "2D",
       "faction": "Sombra & Mordor",
+      "tags": [
+        "faction:Elfos"
+      ],
       "name": "Adar",
       "epithet": "Pai dos Uruks · Criador de Mordor",
       "race": "Moriondor (Elfo Corrompido)",

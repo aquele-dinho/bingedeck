@@ -18,6 +18,7 @@ A primeira mensagem precisa chegar em até 15 s e ser uma destas:
 | Mensagem | Quando |
 |---|---|
 | `{"t":"create","v":1,"guide":"aneis-de-poder","players":2,"name":"Ana"}` | Criar sala (2 a 4 jogadores). Quem cria fica no assento 0 |
+| `{"t":"create","v":1,"guide":"aneis-de-poder","players":2,"name":"Ana","filter":{"groups":["faction:Elfos","faction:Anões"]}}` | O mesmo, mas a partida usa só as cartas desses grupos ([temas.md](temas.md)). `filter` é opcional: sem ele, o baralho inteiro, como antes |
 | `{"t":"join","v":1,"code":"K7P3XQ9M","name":"Bia"}` | Entrar pelo código curto (link `/j/…`, QR code ou digitado) |
 | `{"t":"join","v":1,"room":"<id>","secret":"<segredo>","name":"Bia"}` | Entrar pelo link longo (`#sala=<id>.<segredo>`, versão anterior) |
 | `{"t":"resume","v":1,"room":"<id>","token":"<token>"}` | Voltar ao próprio assento (conexão caiu, página recarregada) |
@@ -38,6 +39,7 @@ A resposta é `joined`:
 - **Token:** pessoal, guardado no navegador (`localStorage`) por até 24 h. Também só o hash
   fica no servidor.
 - **Baralho:** `sha256` permite ao site avisar se a versão do servidor for diferente da carregada.
+  Numa sala com tema, `deck` continua sendo o do baralho inteiro (versão e `sha256` publicados); o servidor só distribui as cartas do tema.
 
 ## Rotas HTTP
 
@@ -74,6 +76,11 @@ A cada mudança, cada jogador recebe o **seu** `state`:
  "rematch":[]}
 ```
 
+- **Tema:** numa sala criada com `filter`, `room.theme` aparece em todo `state` (inclusive no saguão e no fim),
+  igual para todos: `{"groups":["faction:Anões","faction:Elfos"],"cards":12,"specialDropped":true}`.
+  `cards` é o tamanho do baralho da partida; `specialDropped` avisa que o Super Trunfo ficou de fora
+  (ou sem carta que o vença) e a regra especial não vale. Sem filtro, `theme` não existe. O tema não muda
+  durante a vida da sala. Detalhes em [temas.md](temas.md).
 - **Fases:** `lobby` (esperando jogadores) → `playing` → `over` → (revanche) `playing`.
 - **Motivo do fim:** na fase `over`, o `state` traz `"reason"`:
   - `finished` — a partida terminou pelas regras (um jogador ficou com todas as cartas,
@@ -139,6 +146,7 @@ A cada mudança, cada jogador recebe o **seu** `state`:
 | `unauthorized` | Convite ou token inválido | sim |
 | `full` | Sala cheia ou partida já começou | sim |
 | `deck_unavailable` | Baralho do guia indisponível | sim |
+| `deck_too_small` | O tema escolhido em `create` tem menos de 8 cartas | sim |
 | `server_full` | Limite de salas atingido | sim |
 | `unsupported_version` | Protocolo diferente; recarregar a página | sim |
 | `room_closed` | Sala encerrada | sim |

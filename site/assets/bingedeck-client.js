@@ -6,6 +6,7 @@
 //
 //   const client = new BingeDeckClient({ serverUrl, guide, on: { joined, state, error, status } });
 //   client.create('Ana', 2);  client.join(room, secret, 'Bia');  client.choose('poder');
+//   client.create('Ana', 2, ['faction:Anões', 'faction:Elfos']);  // sala só com as cartas desses grupos
 (function () {
   'use strict';
 
@@ -71,7 +72,12 @@
     _emit(name, arg) { try { this.on[name] && this.on[name](arg); } catch (e) { console.error(e); } }
     _setStatus(s) { this.status = s; this._emit('status', s); }
 
-    create(name, players) { this._start({ t: 'create', v: PROTOCOL, guide: this.guide, players, name }); }
+    // groups (opcional): ids de grupo de cartas; o servidor joga só com essas cartas (docs/temas.md).
+    create(name, players, groups) {
+      const msg = { t: 'create', v: PROTOCOL, guide: this.guide, players, name };
+      if (Array.isArray(groups) && groups.length) msg.filter = { groups };
+      this._start(msg);
+    }
     join(room, secret, name) { this._start({ t: 'join', v: PROTOCOL, room, secret, name }); }
     joinByCode(code, name) { this._start({ t: 'join', v: PROTOCOL, code, name }); }
     resume(session) { this.session = session; this._start({ t: 'resume', v: PROTOCOL, room: session.room, token: session.token }); }
