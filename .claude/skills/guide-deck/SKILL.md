@@ -19,6 +19,7 @@ description: "Playbook for the deck stage of a BingeDeck guide: build and balanc
    ```bash
    go run ./cmd/bingedeck validate -site ../site
    for p in 2 3 4; do go run ./cmd/bingedeck simulate -site ../site -guide <id> -players $p -games 5000 -seed 42; done
+   go run ./cmd/bingedeck check-balance -site ../site -reports ../harness/runs/<id>/reports <id>   # the thresholds below, as a gate
    ```
 8. Write `harness/runs/<id>/reports/simulate.md`: the three result tables, top and bottom winners, and what you changed because of them.
 
@@ -30,7 +31,7 @@ description: "Playbook for the deck stage of a BingeDeck guide: build and balanc
 | Top card's round wins vs the 5th card in the "cartas que mais vencem rodadas" line | at most 1.5 times (Rings of Power: 1.3) |
 | Wins per seat (2 players, 5000 games) | within 53/47 (Rings of Power: ~50/50) |
 
-If a threshold fails, change numbers (a few points on the dominant card, a little lift for the weakest) and re-run **only the failing player count** first, then all three once at the end.
+`check-balance` implements this table (`check.DefaultThresholds()`) and reports which player count failed. If a threshold fails, change numbers (a few points on the dominant card, a little lift for the weakest) and re-run **only the failing player count** first, then all three once at the end.
 
 ## Done when
-`validate` passes, the thresholds pass for 2, 3 and 4 players, the report is written, and every card has a release point and EN text.
+`validate`, `check-guide` and `check-balance` pass, the thresholds pass for 2, 3 and 4 players, the report is written, and every card has a release point and EN text.

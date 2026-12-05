@@ -1,0 +1,45 @@
+name: Guias (verificações)
+
+# Nos pull requests que mexem em guias ou no harness: as verificações de docs/verificacoes.md,
+# mais a renderização em 4 tamanhos de tela (Playwright), com as capturas como artefato.
+on:
+  pull_request:
+    paths: ["site/**", "server/**", "harness/**", "scripts/check-render.mjs", ".github/workflows/guides.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.mod
+      - name: Verificações (todos os guias do catálogo)
+        working-directory: server
+        run: go run ./cmd/bingedeck check -site ../site -all -strict -reports ../reports
+
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalar Playwright e Chromium
+        run: |
+          npm i --no-save --prefix "$RUNNER_TEMP/pw" playwright
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Renderização dos guias do catálogo
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          for id in $(node -e "console.log(require('./site/guides.json').guides.map(g => g.id).join(' '))"); do
+            node scripts/check-render.mjs "$id" --out "render/$id"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render
+          path: render/
+          retention-days: 14

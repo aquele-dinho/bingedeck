@@ -1,0 +1,36 @@
+{
+  "format": "bingedeck-reveals/v1",
+  "guide": "aneis-de-poder",
+  "units": [
+    { "id": "0", "label": "Até a T2" },
+    { "id": "1", "label": "T3 Ep.1" },
+    { "id": "2", "label": "T3 Ep.2" },
+    { "id": "3", "label": "T3 Ep.3" },
+    { "id": "4", "label": "T3 Ep.4" },
+    { "id": "5", "label": "T3 Ep.5" },
+    { "id": "6", "label": "T3 Ep.6" },
+    { "id": "7", "label": "T3 Ep.7" },
+    { "id": "8", "label": "T3 completa" }
+  ],
+  "release": {
+    "events": { "fields": ["t3Ep"], "default": "0", "text": { "t3Impact": "8" } },
+    "characters": { "default": "0", "text": { "latestStatus": "8" } },
+    "locations": { "default": "0" },
+    "cards": { "fields": ["minT3Ep"], "default": "0", "text": { "t3Bio": "8" } },
+    "xray": { "fields": ["min", "films"] }
+  },
+  "terms": [
+    {
+      "id": "iluvatar",
+      "terms": { "pt": ["Ilúvatar"], "en": ["Ilúvatar"] },
+      "release": "6",
+      "note": "Regressão: termo tirado dos próprios dados. Só aparece no resumo do evento e26 (T3 Ep.6)."
+    },
+    {
+      "id": "doom-of-men",
+      "terms": { "pt": ["The Doom of Men"], "en": ["The Doom of Men"] },
+      "release": "8",
+      "note": "Regressão: título do episódio final da T3; só aparece no evento e28 (T3 Ep.8)."
+    }
+  ]
+}

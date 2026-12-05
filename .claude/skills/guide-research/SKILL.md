@@ -26,13 +26,13 @@ description: "Playbook for the research stage of a new BingeDeck guide: turn a b
    9. Issues de construção (one per stage) and **Perguntas para confirmar**, each with a default.
 4. Draft the machine-readable files:
    - `core.json`: `{ "id", "units": [ {id, label, order} ], "characters": [ids], "locations": [ids], "factions": [names], "scenes": [names] }`. Ids match `^[a-z0-9_]+$`. This is the **frozen core** after G1.
-   - `reveals.json`: `[ { "term", "aliases": [], "lang": "pt|en", "release": "<unit id>", "note" } ]`, one per identity or plot reveal in the spoiler table.
+   - `reveals.json` (format `bingedeck-reveals/v1`, spec and example in `docs/verificacoes.md`): `units` (the release ruler, in order, same as `core.json`), `release` (where each collection keeps its release point, and its default) and `terms` (one per identity or plot reveal in the spoiler table: terms per language, including nicknames and spoiler titles, and the unit that releases it). `bingedeck scaffold -only run <id>` writes a skeleton.
    - the draft deck in `docs/<id>/deck.json`, validated by temporarily placing it in a scratch site (see how #9 did it) and running `simulate`.
 5. Re-read the plan once as a stranger: could the data author build from it without asking anything? Fix gaps.
 
 ## Done when
 - The plan has all nine sections, every factual claim has a source id, open questions have defaults.
-- `core.json` and `reveals.json` parse and agree with the plan's tables.
+- `core.json` and `reveals.json` parse and agree with the plan's tables (`bingedeck check-spoilers` loads `reveals.json` strictly: a typo in a field name is an error).
 - Status for this stage is `needs-human` (G1). **Stop; do not start building.**
 
 ## Mistakes seen before

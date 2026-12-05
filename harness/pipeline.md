@@ -71,10 +71,23 @@ Estados: `todo` → `running` → `passed` | `failed` | `needs-human`. `failed` 
 
 ## Verificações
 
-Hoje: `bingedeck validate`, `manifest`, `simulate` e `go test ./...` (limiares do baralho na skill `guide-deck`),
-mais a leitura do validador do navegador (`validateData()`). Previstas na issue #30 e ainda **não implementadas**:
-`bingedeck check-guide`, `check-spoilers`, rights lint, render check com Playwright e `bingedeck scaffold`.
-As skills dizem o que fazer à mão enquanto elas não existem.
+Todas descritas em [`docs/verificacoes.md`](../docs/verificacoes.md); o orquestrador as roda e grava a saída em `reports/`.
+
+| Comando (de `server/`, exceto o último) | Quando | Relatório |
+|---|---|---|
+| `bingedeck check -site ../site -reports ../harness/runs/<id>/reports <id>` | depois de cada etapa que mexe em dados | `check-manifest/guide/spoilers/rights/balance.json` |
+| `bingedeck check-guide ../site/<id>` | etapa data, i18n | `check-guide.json` |
+| `bingedeck check-spoilers ../site/<id>` | etapa spoilers; precisa de `reveals.json` | `check-spoilers.json` |
+| `bingedeck check-balance ../site/<id>` | etapa deck | `check-balance.json` |
+| `bingedeck check -strict … <id>` | etapa publish (aviso também reprova) | idem |
+| `node scripts/check-render.mjs <id>` (raiz) | etapas map, art, publish | `render/check-render.json` + capturas |
+| `bingedeck scaffold … <id>` | G0 (`-only run`) e depois do G1 (cria `site/<id>`) | — |
+
+O CI roda `check -all -strict` (job `validate` de `pages.yml`) e, nos PRs, a renderização (`guides.yml`).
+Um agente que diz "pronto" mas reprova numa verificação não passou: vale o relatório. As leituras dos auditores
+(`reports/spoilers.json`, `reports/rights.json`) são a segunda opinião, não substituem as verificações.
+
+Ainda **não** implementado (fase B): conjunto de fixtures ruins rodado também no `validateData()` do navegador.
 
 ## Regras que todo papel herda
 Estão no `CLAUDE.md`: fatos com fonte, palavras próprias, arte original, spoilers só depois do ponto de liberação,

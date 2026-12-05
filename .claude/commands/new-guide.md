@@ -13,7 +13,9 @@ the gates and the status values. Do not skip them.
 - `<guide-id>`: use `harness/runs/<guide-id>/`. If it does not exist, create it from `harness/brief.template.md`:
   copy the template to `brief.md`, fill in what the person already said, and **ask for the missing
   required fields** (title PT/EN, scope in/out, spoiler unit, reading order, deck size). Do not invent them.
-  Create `status.json` with every stage `todo` (shape in `harness/pipeline.md`).
+  Create `status.json` with every stage `todo` (shape in `harness/pipeline.md`): run
+  `go run ./cmd/bingedeck scaffold -only run <id>` from `server/` and then fill the brief. After G1, the data stage starts
+  with `go run ./cmd/bingedeck scaffold -title-pt … -title-en … <id>` to create `site/<id>/`.
 
 ## 2. Pick the next stage
 Follow the dependency graph in `harness/pipeline.md`. Stages whose inputs are ready and whose state is
@@ -25,8 +27,9 @@ Follow the dependency graph in `harness/pipeline.md`. Stages whose inputs are re
    `guide-deck-designer`, `guide-art-director`, `guide-integrator`) with a prompt that names the guide id,
    the run folder, the skill to follow and the files it owns. Give parallel stages their own branch
    `claude/guide-<id>-<stage>` (and a git worktree if more than one runs at once).
-3. When it returns, run the checks the stage's skill lists (from `server/`: `validate`, `simulate`, `go test ./...`)
-   and save their output under `harness/runs/<id>/reports/`.
+3. When it returns, run the checks the stage's skill lists (from `server/`: `validate`, `check -reports ../harness/runs/<id>/reports <id>`,
+   `go test ./...`; from the root, `node scripts/check-render.mjs <id>` for map, art and publish). The reports are saved under
+   `harness/runs/<id>/reports/`; the `findings` are what you send back to the author. Check table in `harness/pipeline.md`.
 4. Audit stages (`guide-spoiler-auditor`, `guide-rights-auditor`) run in a fresh subagent after the author
    finishes. Save their JSON verdict to `reports/spoilers.json` and `reports/rights.json`. An author never audits its own work.
 5. If a check or audit fails: send the report back to the author agent for a fix. **At most 2 retries** per stage;

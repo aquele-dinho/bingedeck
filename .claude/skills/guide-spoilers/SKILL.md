@@ -18,11 +18,12 @@ description: "Playbook for spoiler control in a BingeDeck guide: reveal list, re
 2. Write texts so that the *short* fields (names, epithets, event titles, card bios, route labels) never contain a revealing term before its release point. Put the reveal itself in a long, gated field (arc text, status at that unit).
 3. Give each gated field its release point in the same object. Per-unit status fields (like `status.ep5`) are gated by their own key.
 4. Re-read the whole guide as someone who has seen only the first unit. Anything that makes them ask "wait, what does that mean?" is a leak.
-5. Hand over to the auditor: list the reveals and where you put the gated text; **do not** audit your own work.
+5. Run `go run ./cmd/bingedeck check-spoilers ../site/<id>` (from `server/`). It fails on any term from `reveals.json` found in a text released earlier, in PT or EN, on any item without a release point and on any X-Ray item released before its card. Fix every finding; the format of `reveals.json` is in `docs/verificacoes.md`.
+6. Hand over to the auditor: list the reveals and where you put the gated text; **do not** audit your own work.
 
 ## Done when
 - Every spoiler-bearing field has a release point; `reveals.json` is complete and matches the plan.
-- The auditor's `spoilers.json` report passes with no high-severity finding.
+- `check-spoilers` passes with no error, and the auditor's `spoilers.json` report has no high-severity finding. The mechanical check only knows the terms in `reveals.json`: the auditor still looks for hints it does not list.
 
 ## Mistakes seen before
 - Epithet or card name that gives the reveal away ("Anakin" on Vader's card before the reveal).
