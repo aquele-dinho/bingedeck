@@ -22,5 +22,5 @@ Before you start, read `CLAUDE.md`, `harness/pipeline.md`, `README.md` ("Editar 
 - hide a failing check: if something fails after two attempts, set the stage to `needs-human` and say why.
 
 ## Done when
-`go test ./...` and `validate` pass, the page opens at both `/` and `/bingedeck/` paths, the PR is open
+`go test ./...`, `validate`, `check -strict` and `scripts/check-render.mjs` pass, the page opens at both `/` and `/bingedeck/` paths, the PR is open
 from `claude/guide-<id>-publish` with the checks' results in the description, and the status file is updated.

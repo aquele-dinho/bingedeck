@@ -6,6 +6,12 @@
 //	    Recalcula tamanho e sha256 dos arquivos no manifest.json da pasta do guia.
 //	bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
 //	    Joga partidas aleatórias e mostra estatísticas (para checar o equilíbrio).
+//	bingedeck check [-site DIR] [-reports DIR] [-strict] [-skip-balance] GUIA|PASTA...
+//	    Todas as verificações de um guia: manifesto, referências, spoilers, direitos e equilíbrio.
+//	bingedeck check-guide|check-spoilers|check-rights|check-balance PASTA
+//	    Uma verificação só (veja docs/verificacoes.md).
+//	bingedeck scaffold [-site DIR] [-title-pt T] [-title-en T] ID
+//	    Cria site/ID e harness/runs/ID a partir do guia de referência, já passando nas verificações.
 //	bingedeck serve
 //	    Servidor do jogo (HTTP + WebSocket). Configuração por variáveis de
 //	    ambiente: veja serve.go.
@@ -22,7 +28,6 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"math/rand/v2"
 	"os"
 	"path/filepath"
 	"strings"
@@ -31,6 +36,7 @@ import (
 	"github.com/aquele-dinho/bingedeck/server/internal/deck"
 	"github.com/aquele-dinho/bingedeck/server/internal/engine"
 	"github.com/aquele-dinho/bingedeck/server/internal/server"
+	"github.com/aquele-dinho/bingedeck/server/internal/sim"
 	"rsc.io/qr"
 )
 
@@ -49,6 +55,12 @@ func main() {
 		err = cmdManifest(os.Args[2:])
 	case "simulate":
 		err = cmdSimulate(os.Args[2:])
+	case "check":
+		err = cmdCheck(os.Args[2:])
+	case "check-guide", "check-spoilers", "check-rights", "check-balance":
+		err = cmdCheckOne(os.Args[1], os.Args[2:])
+	case "scaffold":
+		err = cmdScaffold(os.Args[2:])
 	case "serve":
 		err = cmdServe(os.Args[2:])
 	case "healthcheck":
@@ -73,6 +85,9 @@ func usage() {
   bingedeck validate [-site DIR | -url URL] [-art-host HOST]...
   bingedeck manifest DIR
   bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
+  bingedeck check [-site DIR] [-reports DIR] [-strict] [-skip-balance] GUIA|PASTA...
+  bingedeck check-guide|check-spoilers|check-rights|check-balance PASTA
+  bingedeck scaffold [-site DIR] [-title-pt T] [-title-en T] ID
   bingedeck serve          (configuração por variáveis BINGEDECK_*)
   bingedeck qr URL ARQUIVO.svg|ARQUIVO.png
   bingedeck healthcheck`)
@@ -218,7 +233,7 @@ func cmdSimulate(args []string) error {
 	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "semente")
 	strategy := fs.String("strategy", "smart", "como escolher o atributo: random ou smart (o melhor da própria carta)")
 	fs.Parse(args)
-	if *strategy != "random" && *strategy != "smart" {
+	if *strategy != sim.StrategyRandom && *strategy != sim.StrategySmart {
 		return fmt.Errorf("strategy %q: use random ou smart", *strategy)
 	}
 	src, err := sourceFrom(*site, *url)
@@ -229,91 +244,17 @@ func cmdSimulate(args []string) error {
 	if err != nil {
 		return err
 	}
-	d := l.Deck
-	rng := rand.New(rand.NewPCG(*seed, *seed+1))
-	byID := map[string]deck.Card{}
-	for _, c := range d.Cards {
-		byID[c.ID] = c
-	}
-	// percentile[attr][valor] = fração de cartas que esse valor vence no atributo.
-	percentile := func(attr deck.Attribute, v int) float64 {
-		beats := 0
-		for _, c := range d.Cards {
-			o := c.Stats[attr.Key]
-			if (attr.HigherWins && v > o) || (!attr.HigherWins && v < o) {
-				beats++
-			}
-		}
-		return float64(beats) / float64(len(d.Cards))
-	}
-	choose := func(g *engine.Game) string {
-		if *strategy == "random" {
-			return d.Attributes[rng.IntN(len(d.Attributes))].Key
-		}
-		v, _ := g.View(g.Chooser())
-		top := byID[v.TopCard]
-		best, bestP := d.Attributes[0].Key, -1.0
-		for _, a := range d.Attributes {
-			if p := percentile(a, top.Stats[a.Key]); p > bestP {
-				best, bestP = a.Key, p
-			}
-		}
-		return best
-	}
-	var rounds, draws, byLimit int
-	wins := make([]int, *players)
-	cardWins := map[string]int{}
-	for i := 0; i < *games; i++ {
-		g, err := engine.New(d, engine.Options{Players: *players, Seed: rng.Uint64()})
-		if err != nil {
-			return err
-		}
-		for !g.Over() {
-			r, err := g.Choose(g.Chooser(), choose(g))
-			if err != nil {
-				return err
-			}
-			if r.Winner >= 0 {
-				for _, p := range r.Played {
-					if p.Seat == r.Winner {
-						cardWins[p.Card]++
-					}
-				}
-			}
-		}
-		rounds += g.Round()
-		w := g.Winners()
-		if len(w) != 1 {
-			draws++
-		} else {
-			wins[w[0]]++
-		}
-		if g.Round() >= engine.DefaultMaxRounds {
-			byLimit++
-		}
+	res, err := sim.Run(l.Deck, sim.Options{Players: *players, Games: *games, Seed: *seed, Strategy: *strategy})
+	if err != nil {
+		return err
 	}
 	fmt.Printf("%s@%s (%s…) · %d partidas · %d jogadores · estratégia %s · semente %d\n", l.GuideID, l.Version, l.SHA256[:12], *games, *players, *strategy, *seed)
-	fmt.Printf("rodadas por partida (média): %.1f\n", float64(rounds)/float64(*games))
-	fmt.Printf("terminaram pelo limite de %d rodadas: %d · empates: %d\n", engine.DefaultMaxRounds, byLimit, draws)
-	fmt.Printf("vitórias por assento: %v\n", wins)
-	type cw struct {
-		id string
-		n  int
-	}
-	var top []cw
-	for id, n := range cardWins {
-		top = append(top, cw{id, n})
-	}
-	for i := range top {
-		for j := i + 1; j < len(top); j++ {
-			if top[j].n > top[i].n {
-				top[i], top[j] = top[j], top[i]
-			}
-		}
-	}
+	fmt.Printf("rodadas por partida (média): %.1f\n", res.AvgRounds)
+	fmt.Printf("terminaram pelo limite de %d rodadas: %d · empates: %d\n", engine.DefaultMaxRounds, res.ByLimit, res.Draws)
+	fmt.Printf("vitórias por assento: %v\n", res.SeatWins)
 	fmt.Print("cartas que mais vencem rodadas:")
-	for i := 0; i < len(top) && i < 5; i++ {
-		fmt.Printf(" %s(%d)", top[i].id, top[i].n)
+	for i := 0; i < len(res.TopCards) && i < 5; i++ {
+		fmt.Printf(" %s(%d)", res.TopCards[i].ID, res.TopCards[i].N)
 	}
 	fmt.Println()
 	return nil

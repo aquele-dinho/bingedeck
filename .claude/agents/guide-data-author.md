@@ -23,6 +23,6 @@ Use `site/aneis-de-poder/data/guide.json` as the shape reference. Then follow th
 - hand-edit hashes in `manifest.json` (the integrator regenerates them).
 
 ## Done when
-`go run ./cmd/bingedeck validate -site ../site` passes from `server/`, counts match the plan,
+`go run ./cmd/bingedeck validate -site ../site` and `go run ./cmd/bingedeck check-guide ../site/<id>` pass from `server/`, `check-spoilers` has no error, counts match the plan,
 and every event, character status and description has its release point. Report the counts and
 anything you had to decide.

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/guide.v1.json",
+  "format": "bingedeck-guide/v1",
+  "id": {{q .ID}},
+  "version": "0.1.0",
+  "defaultLanguage": "pt",
+  "seasons": [
+    { "id": "1", "label": "TODO unidade 1" }
+  ],
+  "eras": [
+    { "col": 0, "season": "1", "label": "1 · TODO", "sub": "TODO", "w": 255 }
+  ],
+  "characters": [
+{{- range $i, $n := .Four}}
+    {
+      "id": "personagem_{{$n}}",
+      "name": "TODO Personagem {{$n}}",
+      "role": "TODO papel",
+      "color": "var(--chart-{{$n}})",
+      "t2Status": "TODO situação até a unidade 1.",
+      "latestStatus": "TODO situação mais recente."
+    }{{if lt $i 3}},{{end}}
+{{- end}}
+  ],
+  "locations": [
+    { "id": "local_1", "name": "TODO Local 1", "x": 550, "y": 320, "desc": "TODO descrição do local." }
+  ],
+  "events": [
+    {
+      "id": "e01",
+      "order": 1,
+      "season": "1",
+      "eraCol": 0,
+      "episode": "TODO unidade 1",
+      "title": "TODO primeiro evento",
+      "location": "local_1",
+      "characters": ["personagem_1", "personagem_2", "personagem_3", "personagem_4"],
+      "nextEvents": [],
+      "summary": "TODO resumo do evento, com palavras suas.",
+      "t3Impact": "TODO o que este evento muda mais adiante."
+    }
+  ],
+  "routes": {
+{{- range $i, $n := .Four}}
+    "personagem_{{$n}}": ["local_1"]{{if lt $i 3}},{{end}}
+{{- end}}
+  },
+  "i18n": {
+    "en": {
+      "seasons": { "1": { "label": "TODO unit 1" } },
+      "eras": { "0": { "label": "1 · TODO", "sub": "TODO" } },
+      "characters": {
+{{- range $i, $n := .Four}}
+        "personagem_{{$n}}": { "role": "TODO role", "t2Status": "TODO status up to unit 1.", "latestStatus": "TODO latest status." }{{if lt $i 3}},{{end}}
+{{- end}}
+      },
+      "locations": {
+        "local_1": { "name": "TODO Place 1", "desc": "TODO place description." }
+      },
+      "events": {
+        "e01": { "episode": "TODO unit 1", "title": "TODO first event", "summary": "TODO event summary, in our own words.", "t3Impact": "TODO what this event changes later on." }
+      }
+    }
+  }
+}

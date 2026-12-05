@@ -106,7 +106,7 @@ npx tailwindcss@3.4.17 --content site/<guia>/index.html -o tailwind.min.css --mi
 
 ## Validação
 
-- **No push:** `bingedeck validate` confere catálogo, manifestos, hashes e baralhos (GitHub Actions).
+- **No push:** `bingedeck validate` confere catálogo, manifestos, hashes e baralhos, e `bingedeck check -all -strict` as referências, os spoilers, os direitos e o equilíbrio (GitHub Actions; [docs/verificacoes.md](docs/verificacoes.md)).
 - **No navegador:** cada guia valida as referências dos próprios dados ao carregar; erros aparecem num aviso vermelho no topo.
 
 ---

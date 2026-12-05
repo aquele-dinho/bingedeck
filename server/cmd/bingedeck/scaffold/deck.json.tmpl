@@ -1,0 +1,55 @@
+{
+  "$schema": "https://aquele-dinho.github.io/bingedeck/schemas/deck.v1.json",
+  "format": "bingedeck-deck/v1",
+  "id": {{q .ID}},
+  "version": "0.1.0",
+  "defaultLanguage": "pt",
+  "title": { "pt": {{q (printf "%s — Super Trunfo" .TitlePT)}}, "en": {{q (printf "%s — Top Trumps" .TitleEN)}} },
+  "attributes": [
+    { "key": "poder", "label": "Poder", "short": "Poder", "higherWins": true },
+    { "key": "astucia", "label": "Astúcia", "short": "Astúc.", "higherWins": true },
+    { "key": "influencia", "label": "Influência", "short": "Infl.", "higherWins": true }
+  ],
+  "rules": { "tie": "pot", "special": [ { "type": "super-trunfo", "card": "tc_personagem_1", "losesToLetter": "D" } ] },
+  "factions": {
+    "Elfos": { "a": "#efe8cf", "b": "#b9ad85", "accent": "#b8963e", "ink": "#2b2416", "pip": "✦" }
+  },
+  "cards": [
+{{- range $i, $n := .Four}}
+    {
+      "id": "tc_personagem_{{$n}}",
+      "hubId": "personagem_{{$n}}",
+      "code": "1{{index $.Letters $i}}",
+      "faction": "Elfos",
+      "name": "TODO Personagem {{$n}}",
+      "epithet": "TODO epíteto",
+      "race": "TODO",
+      "realm": "TODO",
+      "actor": "TODO ator ou atriz",
+      "artifact": "TODO",
+      "debut": "TODO",
+      "minT3Ep": 0,
+      "color": "var(--chart-{{$n}})",
+      "sigil": "star",
+      "stats": { "poder": {{index $.Stats $i 0}}, "astucia": {{index $.Stats $i 1}}, "influencia": {{index $.Stats $i 2}} },
+      "t2Bio": "TODO resumo da carta até a unidade 1.",
+      "t3Bio": "TODO resumo completo da carta.",
+      "scene": "sea"
+    }{{if lt $i 3}},{{end}}
+{{- end}}
+  ],
+  "i18n": {
+    "en": {
+      "attributes": {
+        "poder": { "label": "Power", "short": "Power" },
+        "astucia": { "label": "Cunning", "short": "Cunning" },
+        "influencia": { "label": "Influence", "short": "Infl." }
+      },
+      "cards": {
+{{- range $i, $n := .Four}}
+        "tc_personagem_{{$n}}": { "epithet": "TODO epithet", "race": "TODO", "realm": "TODO", "artifact": "TODO", "t2Bio": "TODO card summary up to unit 1.", "t3Bio": "TODO full card summary." }{{if lt $i 3}},{{end}}
+{{- end}}
+      }
+    }
+  }
+}

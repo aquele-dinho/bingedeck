@@ -18,4 +18,4 @@ description: "Playbook for the map stage of a BingeDeck guide: original stylised
 
 ## Done when
 - Every location has coordinates inside the `viewBox` and no overlaps; all routes reference existing ids.
-- `validate` passes and the map renders without console errors.
+- `validate` and `check-guide` pass (coordinates inside 1100×640, routes reference real ids) and `node scripts/check-render.mjs <id>` passes: the map renders without console errors or horizontal scroll.

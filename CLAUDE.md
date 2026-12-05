@@ -20,10 +20,13 @@ go test ./...                                               # testes do servidor
 go run ./cmd/bingedeck validate -site ../site               # catálogo, manifestos, hashes, baralhos
 go run ./cmd/bingedeck manifest ../site/<guia>              # recalcula tamanho e sha256 dos dados
 go run ./cmd/bingedeck simulate -site ../site -guide <id> -players 2 -games 5000   # equilíbrio do baralho
+go run ./cmd/bingedeck check -site ../site <guia>           # referências, spoilers, direitos, equilíbrio (docs/verificacoes.md)
+go run ./cmd/bingedeck scaffold -title-pt … -title-en … <id> # guia novo, já passando nas verificações
+node scripts/check-render.mjs <guia>                        # renderização em 4 telas (Playwright)
 python3 -m http.server 8765 --directory site                # só o site (o guia carrega dados por fetch)
 ```
 
-Depois de editar qualquer `data/*.json`, rode `manifest` e `validate`: o CI recusa hash desatualizado.
+Depois de editar qualquer `data/*.json`, rode `manifest`, `validate` e `check`: o CI recusa hash desatualizado e guia que reprova em `check -strict`.
 Tailwind é pré-compilado dentro de `index.html`; comando no README (seção CSS).
 
 ## Regras que valem para qualquer mudança

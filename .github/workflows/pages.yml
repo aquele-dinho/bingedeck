@@ -25,6 +25,9 @@ jobs:
       - name: Validar catálogo, manifestos e baralhos
         working-directory: server
         run: go run ./cmd/bingedeck validate -site ../site
+      - name: Verificar guias (referências, spoilers, direitos, equilíbrio)
+        working-directory: server
+        run: go run ./cmd/bingedeck check -site ../site -all -strict
 
   deploy:
     needs: validate

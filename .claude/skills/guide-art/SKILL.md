@@ -20,4 +20,4 @@ description: "Playbook for the art stage of a BingeDeck guide: original SVG card
 5. Ask yourself for each scene: could this be mistaken for a frame from the work or for its logo? If yes, redraw.
 
 ## Done when
-Every scene and sigil named in the deck renders; PT/EN names exist; the rights auditor finds nothing; no console errors.
+Every scene and sigil named in the deck renders; PT/EN names exist; `go run ./cmd/bingedeck check-rights ../site/<id>` passes (no raster files, no third-party image hosts, no trademark symbols); the rights auditor finds nothing; `node scripts/check-render.mjs <id>` passes (4 screen sizes, no console errors).
