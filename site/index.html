@@ -71,6 +71,14 @@
     footer a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
   </style>
+  <!-- App instalado: reabre no último guia (docs/retomar.md). Link comum para esta página nunca redireciona. -->
+  <script src="assets/bingedeck-resume.js"></script>
+  <script>
+    (function () {
+      var R = window.BingeDeckResume, to = R && R.launchTarget();
+      if (to) location.replace(to + '/'); else if (R) R.visitHome();
+    })();
+  </script>
 </head>
 <body>
 <main>
