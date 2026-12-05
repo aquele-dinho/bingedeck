@@ -15,7 +15,7 @@
 'use strict';
 
 // Mude só se a lista de arquivos do casco mudar ou para forçar limpeza geral dos caches.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = 'bingedeck-site-' + VERSION;
 const FONT_CACHE = 'bingedeck-fonts-' + VERSION;
 
@@ -24,7 +24,7 @@ const rel = path => new URL(path, SCOPE).href;
 
 const SHELL = [
   './', 'privacidade/', 'guides.json', 'game.json', 'manifest.webmanifest',
-  'assets/analytics.js', 'assets/bingedeck-client.js', 'assets/bingedeck-resume.js', 'assets/pwa.js',
+  'assets/analytics.js', 'assets/bingedeck-client.js', 'assets/bingedeck-crumbs.js', 'assets/bingedeck-resume.js', 'assets/pwa.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 const NEVER = ['v1/', 'j/', 'qr/', 'healthz', 'metrics'];
