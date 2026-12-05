@@ -58,3 +58,5 @@ client.create(name, players, ['faction:Elfos', 'faction:Anões']);
 ```
 
 Equilíbrio por tema: `go run ./cmd/bingedeck simulate -site ../site -guide <id> -players 2 -groups "faction:Elfos,faction:Anões"`.
+
+Teste de navegador: `node scripts/test-themes.mjs` (Playwright, servidor no ar; instruções no cabeçalho do script).
