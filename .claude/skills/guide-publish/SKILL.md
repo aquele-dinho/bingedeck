@@ -11,7 +11,7 @@ description: "Playbook for publishing a finished BingeDeck guide: catalog entry,
 1. `site/guides.json`: add the entry (`id`, `path` ending in `/`, `manifest`, `playable: true` if there is a deck, `title`, `meta`, `text` in PT and EN). Do not change other entries.
 2. `go run ./cmd/bingedeck manifest ../site/<id>` (recomputes sizes and sha256). Run it again after **any** later edit of `data/*.json`.
 3. `go run ./cmd/bingedeck validate -site ../site` and `go test ./...`.
-4. `index.html` of the guide: `<script src="../assets/analytics.js" defer></script>`, a link to `../privacidade/`, the fan-project footer, and the Tailwind block rebuilt if new classes were used (README, CSS section).
+4. `index.html` of the guide: the breadcrumb (`<div data-bd-crumbs data-guide="<id>">` at the top plus `<script src="../assets/bingedeck-crumbs.js">`, wired as in `docs/breadcrumbs.md`), `<script src="../assets/analytics.js" defer></script>`, a link to `../privacidade/`, the fan-project footer, and the Tailwind block rebuilt if new classes were used (README, CSS section).
 5. QR code: `go run ./cmd/bingedeck qr https://bingedeck.tiodati.dev/<id>/ ../qrcodes/<id>.svg` and the same for `.png`.
 6. README: add the row to the "Guias" table; `docs/roadmap.md`: set the status to **publicado** and link the plan.
 7. PWA: if the guide's files are not covered by the service worker's rules, add them as `docs/pwa.md` says and bump `VERSION` in `site/sw.js`.

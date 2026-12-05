@@ -18,6 +18,7 @@ O mesmo código serve os dois endereços, na raiz (`https://bingedeck.tiodati.de
 | `site/sw.js` | Service worker, na raiz para o escopo cobrir todos os guias |
 | `site/assets/bingedeck-themes.js` | Grupos e temas do baralho: valida a escolha e desenha o seletor (ver `docs/temas.md`) |
 | `site/assets/bingedeck-resume.js` | Guarda onde a pessoa estava e abre o último guia ao iniciar o app instalado (ver `docs/retomar.md`) |
+| `site/assets/bingedeck-crumbs.js` | Trilha de navegação dos guias (ver `docs/breadcrumbs.md`); fica na lista do casco do `sw.js` |
 | `site/assets/pwa.js` | Registra o service worker e guarda o convite de instalação; expõe `window.BingeDeckPWA` |
 | `site/index.html` | Botão "Instalar o app" (onde o navegador oferece) e dica "Compartilhar → Adicionar à Tela de Início" no iOS, em PT/EN |
 | `server/internal/server/static.go` | Serve `.webmanifest` como `application/manifest+json` (a imagem distroless não tem `/etc/mime.types`) |

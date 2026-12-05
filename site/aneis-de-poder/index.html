@@ -388,6 +388,9 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-[1440px] mx-auto p-3 sm:p-5 space-y-4">
 
+    <!-- Trilha de navegação (assets/bingedeck-crumbs.js) -->
+    <div data-bd-crumbs data-guide="aneis-de-poder"></div>
+
     <!-- Header & Controls -->
     <header class="relative bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
       <!-- Seletor de idioma -->
@@ -792,6 +795,7 @@
     </footer>
   </div>
 
+  <script src="../assets/bingedeck-crumbs.js"></script>
   <script src="../assets/bingedeck-resume.js"></script>
   <script src="../assets/bingedeck-themes.js"></script>
   <script src="../assets/bingedeck-client.js"></script>
@@ -917,6 +921,10 @@
         'tabs.map': 'Mapa da Terra-média',
         'tabs.arcs': 'Arcos por Personagem',
         'tabs.trunfo': 'Super Trunfo (Fichas)',
+        'crumb.network': 'Rede',
+        'crumb.map': 'Mapa',
+        'crumb.arcs': 'Arcos',
+        'crumb.trunfo': 'Super Trunfo',
         'filters.toggle': 'Filtros e spoilers',
         'filters.phaseAria': 'Filtrar por fase',
         'filters.phase': 'Fase:',
@@ -1162,6 +1170,10 @@
         'tabs.map': 'Map of Middle-earth',
         'tabs.arcs': 'Character Arcs',
         'tabs.trunfo': 'Top Trumps (Cards)',
+        'crumb.network': 'Network',
+        'crumb.map': 'Map',
+        'crumb.arcs': 'Arcs',
+        'crumb.trunfo': 'Cards',
         'filters.toggle': 'Filters & spoilers',
         'filters.phaseAria': 'Filter by phase',
         'filters.phase': 'Phase:',
@@ -1477,6 +1489,7 @@
       document.getElementById('play-tour-text').textContent = state.mapTourTimer ? t('map.pause') : t('map.play');
       document.documentElement.lang = LANGS[state.lang].htmlLang;
       document.title = t('doc.title');
+      syncCrumbs();
       document.querySelectorAll('.lang-btn').forEach(b => {
         const on = b.dataset.lang === state.lang;
         b.setAttribute('aria-pressed', String(on));
@@ -1902,8 +1915,14 @@
       refreshXray();
     }
 
+    // Trilha de navegação: idioma e visão atuais (assets/bingedeck-crumbs.js)
+    function syncCrumbs() {
+      if (window.BingeDeckCrumbs) BingeDeckCrumbs.set({ lang: state.lang, view: t(`crumb.${state.view}`) });
+    }
+
     function setView(viewName) {
       state.view = viewName;
+      syncCrumbs();
       scheduleResume();
       ['network', 'map', 'arcs', 'trunfo'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
@@ -3665,10 +3684,16 @@
     function gameRematch() { game.client && game.client.rematch(); }
     function gameLeave() {
       const playing = game.state && game.state.room.phase === 'playing';
-      if (playing && !confirm(t('game.leaveConfirm'))) return;
+      if (playing && !confirm(t('game.leaveConfirm'))) return false;
       if (game.client) game.client.leave();
       resetGame(); game.open = false; game.sheetHidden = false; renderGame();
+      return true;
     }
+    // Sair do guia pela trilha no meio de uma partida pergunta o mesmo que "Sair da partida".
+    if (window.BingeDeckCrumbs) BingeDeckCrumbs.beforeLeave(() => {
+      const playing = game.open && game.state && game.state.room.phase === 'playing';
+      return playing ? gameLeave() : true;
+    });
     async function gameCopyInvite() {
       try { await navigator.clipboard.writeText(inviteLink()); game.copied = true; renderGame(); setTimeout(() => { game.copied = false; renderGame(); }, 2000); }
       catch (e) { const el = document.getElementById('game-invite-link'); el.select(); }
