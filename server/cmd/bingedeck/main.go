@@ -4,7 +4,7 @@
 //	    Confere catálogo, manifestos, hashes e baralhos de todos os guias.
 //	bingedeck manifest DIR
 //	    Recalcula tamanho e sha256 dos arquivos no manifest.json da pasta do guia.
-//	bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
+//	bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N] [-groups A,B]
 //	    Joga partidas aleatórias e mostra estatísticas (para checar o equilíbrio).
 //	bingedeck serve
 //	    Servidor do jogo (HTTP + WebSocket). Configuração por variáveis de
@@ -72,7 +72,7 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `uso:
   bingedeck validate [-site DIR | -url URL] [-art-host HOST]...
   bingedeck manifest DIR
-  bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N]
+  bingedeck simulate [-site DIR] -guide ID [-players N] [-games N] [-seed N] [-groups A,B]
   bingedeck serve          (configuração por variáveis BINGEDECK_*)
   bingedeck qr URL ARQUIVO.svg|ARQUIVO.png
   bingedeck healthcheck`)
@@ -217,6 +217,7 @@ func cmdSimulate(args []string) error {
 	games := fs.Int("games", 1000, "partidas")
 	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "semente")
 	strategy := fs.String("strategy", "smart", "como escolher o atributo: random ou smart (o melhor da própria carta)")
+	groups := fs.String("groups", "", "grupos de cartas (tema), separados por vírgula; vazio: baralho inteiro")
 	fs.Parse(args)
 	if *strategy != "random" && *strategy != "smart" {
 		return fmt.Errorf("strategy %q: use random ou smart", *strategy)
@@ -230,6 +231,14 @@ func cmdSimulate(args []string) error {
 		return err
 	}
 	d := l.Deck
+	if *groups != "" {
+		th, err := d.Subset(strings.Split(*groups, ","))
+		if err != nil {
+			return err
+		}
+		d = th.Deck
+		fmt.Printf("tema %v: %d cartas, regra especial retirada: %v\n", th.Groups, len(d.Cards), th.SpecialDropped)
+	}
 	rng := rand.New(rand.NewPCG(*seed, *seed+1))
 	byID := map[string]deck.Card{}
 	for _, c := range d.Cards {

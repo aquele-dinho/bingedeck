@@ -32,6 +32,7 @@ server/                    Go: site, motor de regras, salas, WebSocket, convites
 docs/regras.md             regras do Super Trunfo implementadas pelo motor
 docs/protocolo.md          protocolo do jogo online (WebSocket, mensagens, erros)
 docs/analytics.md          analytics do site: decisão, o que mede, como ligar
+docs/temas.md              temas: jogar só com parte do baralho (grupos, `related`, mínimo de cartas, protocolo)
 docs/xray.md               detalhes da carta (X-Ray): formato do bloco `xray`, spoilers por item, fontes
 docs/pwa.md                app instalável (PWA): manifesto, service worker, cache offline, ícones
 docs/observabilidade.md    métricas (/metrics, Prometheus) e revisão dos logs do servidor

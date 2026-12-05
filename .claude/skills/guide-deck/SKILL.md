@@ -15,12 +15,13 @@ description: "Playbook for the deck stage of a BingeDeck guide: build and balanc
 4. `factions`: colours and pip per faction (presentation only). Spread colours so factions are distinguishable in both themes.
 5. Texts: epithet, bio, actor/role where the reference deck has them. Short, own words, gated by release point. EN in `i18n.en.cards.<id>`.
 6. Stats: avoid ties in series; non-powered characters get low but different values in power-like attributes. Distinct niches: every card should be the best at something against some opponents.
-7. Run from `server/`:
+7. Themes (optional, `docs/temas.md`): every faction is already a group. Add `groups[]` entries to say which factions are `related` (themes only combine related groups, at least 8 cards), and extra groups with `tags` on cards only where a faction is not enough (PT and EN labels; labels must not spoil). Check each offered theme with `simulate -groups`.
+8. Run from `server/`:
    ```bash
    go run ./cmd/bingedeck validate -site ../site
    for p in 2 3 4; do go run ./cmd/bingedeck simulate -site ../site -guide <id> -players $p -games 5000 -seed 42; done
    ```
-8. Write `harness/runs/<id>/reports/simulate.md`: the three result tables, top and bottom winners, and what you changed because of them.
+9. Write `harness/runs/<id>/reports/simulate.md`: the three result tables, top and bottom winners, and what you changed because of them.
 
 ## Balance thresholds (defaults, calibrated on the Rings of Power deck: ~68 rounds, 3% at the cap; and the Star Wars draft: ~65 rounds, ≤3.5%)
 | Metric | Pass |

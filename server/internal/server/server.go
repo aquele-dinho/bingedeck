@@ -405,7 +405,14 @@ func (s *Server) serveClient(ctx context.Context, c *client, ip string) {
 			return
 		}
 		var secret string
-		rm, secret, err = s.rooms.Create(ctx, hello.Guide, hello.Players)
+		var groups []string
+		if hello.Filter != nil {
+			groups = hello.Filter.Groups
+			if groups == nil {
+				groups = []string{}
+			}
+		}
+		rm, secret, err = s.rooms.CreateThemed(ctx, hello.Guide, hello.Players, groups)
 		if err == nil {
 			var j room.Joined
 			j, err = rm.Join(secret, hello.Name, c)

@@ -112,7 +112,8 @@ type Room struct {
 	ID         string
 	Code       string // código curto de convite, válido só no saguão
 	Guide      string
-	Deck       *deck.Loaded
+	Deck       *deck.Loaded // com tema, Deck.Deck já é o baralho reduzido
+	Theme      *ThemeInfo   // nil: baralho inteiro
 	secretHash [32]byte
 
 	cmds   chan func()
@@ -149,7 +150,7 @@ func randomString(nBytes int) string {
 
 func hash(s string) [32]byte { return sha256.Sum256([]byte(s)) }
 
-func newRoom(id, code, secret string, d *deck.Loaded, players int, to Timeouts, log *slog.Logger, obs Observer, onEnd func(*Room)) *Room {
+func newRoom(id, code, secret string, d *deck.Loaded, theme *ThemeInfo, players int, to Timeouts, log *slog.Logger, obs Observer, onEnd func(*Room)) *Room {
 	var seed [16]byte
 	rand.Read(seed[:])
 	r := &Room{
@@ -157,6 +158,7 @@ func newRoom(id, code, secret string, d *deck.Loaded, players int, to Timeouts, 
 		Code:       code,
 		Guide:      d.GuideID,
 		Deck:       d,
+		Theme:      theme,
 		secretHash: hash(secret),
 		cmds:       make(chan func(), 64),
 		closed:     make(chan struct{}),
@@ -696,7 +698,7 @@ func (r *Room) autoChoose(round int) {
 }
 
 func (r *Room) broadcast() {
-	info := RoomInfo{ID: r.ID, Guide: r.Guide, Players: len(r.seats), Phase: r.phase, TurnMs: r.to.Turn.Milliseconds()}
+	info := RoomInfo{ID: r.ID, Guide: r.Guide, Players: len(r.seats), Phase: r.phase, TurnMs: r.to.Turn.Milliseconds(), Theme: r.Theme}
 	if !r.deadline.IsZero() {
 		info.DeadlineMs = r.deadline.UnixMilli()
 	}

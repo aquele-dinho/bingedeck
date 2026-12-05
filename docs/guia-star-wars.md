@@ -187,6 +187,10 @@ Força, Combate, Pilotagem, Estratégia, Influência — todos "maior vence".
 Leia, Han e Chewbacca. A leitura temática: quem derruba Palpatine nos filmes (Vader no VI,
 Rey e Ben no IX) e o núcleo rebelde que o enfrenta.
 
+### Temas (issue #33)
+
+As seis facções já viram grupos de tema sem declarar nada (`docs/temas.md`). Ao montar o baralho final (#22), diga em `groups[]` quais facções combinam (por exemplo Jedi com Sith & Separatistas e com Rebelião & Resistência) e, se fizer sentido, grupos extras por `tags` (droides, wookiees). Todo tema precisa de 8 cartas ou mais, e os rótulos não podem ser spoiler de nenhum filme.
+
 ### Equilíbrio (`bingedeck simulate`)
 
 O rascunho foi validado e simulado num site temporário (5000 partidas, estratégia `smart`,

@@ -7,6 +7,9 @@ cartas, regras especiais) vem do próprio `deck.json`.
 ## Preparação
 
 - **Jogadores:** de 2 a 4.
+- **Baralho:** o baralho inteiro do guia, ou, numa sala criada com tema, só as cartas dos grupos
+  escolhidos (mínimo de 8 cartas; veja [temas.md](temas.md)). Se o Super Trunfo ou todas as cartas
+  da letra que o vence ficarem de fora do tema, a regra do Super Trunfo não vale naquela partida.
 - **Embaralhar:** o baralho é embaralhado a partir de uma semente. No servidor a semente é
   aleatória e secreta; nos testes é fixa, para a partida ser reproduzível.
 - **Distribuir:** as cartas são distribuídas uma a uma, em ordem de assento, até acabarem.
