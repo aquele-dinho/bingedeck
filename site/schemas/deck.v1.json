@@ -68,7 +68,8 @@
             "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 999 }
           },
           "art": { "type": "string", "description": "Opcional: imagem da carta (https em domínio permitido, ou caminho relativo)." },
-          "artCredit": { "type": "string" }
+          "artCredit": { "type": "string" },
+          "xray": { "$ref": "#/$defs/xray" }
         }
       }
     },
@@ -103,6 +104,35 @@
     "key": { "type": "string", "pattern": "^[a-z0-9_]+$", "maxLength": 64 },
     "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "lang": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "xrayItem": {
+      "type": "object",
+      "description": "Um trecho dos detalhes da carta, com o próprio ponto de liberação de spoiler: 'min' (guias de unidade linear, como o episódio da T3; 0 = sem spoiler) ou 'films' (guias em que o leitor escolhe o que já viu). Itens além do limite do leitor não são mostrados. Fatos do mundo real (cast, facts) exigem fonte em 'src': chaves listadas no arquivo de fontes do guia.",
+      "required": ["text"],
+      "anyOf": [{ "required": ["min"] }, { "required": ["films"] }],
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "integer", "minimum": 0, "maximum": 99 },
+        "films": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/key" } },
+        "text": { "$ref": "#/$defs/localized" },
+        "src": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slug" } }
+      }
+    },
+    "xray": {
+      "type": "object",
+      "description": "Detalhes da carta, mostrados no modal 'Detalhes' (estilo X-Ray). Só apresentação: o servidor não usa. Ver docs/xray.md.",
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "array", "description": "Papel na história.", "items": { "$ref": "#/$defs/xrayItem" } },
+        "cast": {
+          "type": "array", "description": "Quem interpreta (fatos com fonte).",
+          "items": { "allOf": [{ "$ref": "#/$defs/xrayItem" }, { "required": ["src"] }] }
+        },
+        "facts": {
+          "type": "array", "description": "Curiosidades (fatos com fonte).",
+          "items": { "allOf": [{ "$ref": "#/$defs/xrayItem" }, { "required": ["src"] }] }
+        }
+      }
+    },
     "localized": {
       "type": "object", "minProperties": 1,
       "propertyNames": { "$ref": "#/$defs/lang" },
